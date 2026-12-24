@@ -101,7 +101,7 @@ The calendar itself (months, weekdays, eras, current date) is Calendarium's own 
 
 - `bts-visibility` is `gm` or `players`. Absent, `gm`, or any other value means private. A note is shared only with the exact value `players`.
 - No inheritance. A folder, a campaign note or a session never makes its children visible. Each note opts in.
-- Block hiding inside a player-visible note: a callout of type `bts-gm`, written `> [!bts-gm] Title`. The block ends where the quoted block ends. The foldable form `> [!bts-gm]- Title` starts collapsed. It is plain Markdown, it renders in Obsidian for the DM, and a publisher drops it.
+- Block hiding inside a player-visible note: a callout of type `bts-gm`, written `> [!bts-gm] Title`. The block ends where the quoted block ends. The foldable form `> [!bts-gm]- Title` starts collapsed. It is plain Markdown, it renders in Obsidian for the DM, and a publisher drops it. Write `bts-gm` callouts at the top level of the note, never nested in another callout; a publisher must drop a callout of this type at any depth.
 - Frontmatter is private by default. The publish issue (#16) defines the allowlist. The standard's input to it: `bts-player`, `bts-steps-done`, `bts-lines`, `bts-veils` and any key not named in the allowlist are never published.
 - The leak risk is GM text left outside a callout in a `players` note. The session template puts all GM material in one foldable `bts-gm` callout, and the publish issue (#16) must show the DM a preview of what leaves the vault before it does.
 - The template vault ships a CSS snippet that tints `bts-gm` callouts so the DM sees what players will not.
