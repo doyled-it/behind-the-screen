@@ -2,11 +2,10 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://github.com/doyled-it/behind-the-screen/schemas/table.schema.json",
   "title": "Behind the Screen table note frontmatter",
-  "description": "A random table. Rows live in the body.",
+  "description": "A random table. Rows live in the body. bts-campaign may be omitted on a shared table; when present it must be a quoted wikilink.",
   "type": "object",
   "required": [
-    "bts-type",
-    "bts-campaign"
+    "bts-type"
   ],
   "properties": {
     "bts-type": {
