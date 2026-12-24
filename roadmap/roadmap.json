@@ -1,13 +1,14 @@
 {
   "title": "Behind the Screen roadmap",
-  "version": "1",
+  "version": "3",
   "date": "2026-12-24",
   "agreed": true,
   "goal": "Guided pre-session and post-session walkthroughs for DMs in Obsidian, on a standard vault structure that works with the D&D plugins, with optional AI, plus dnd.doyled-it.com as showcase, guides and spoiler-controlled campaign pages.",
   "rule": "An issue starts only when it is on the agreed roadmap and its dependencies are done.",
   "forge": {
     "kind": "github",
-    "repo": "doyled-it/behind-the-screen"
+    "repo": "doyled-it/behind-the-screen",
+    "project": "doyled-it/behind-the-screen"
   },
   "gates": {
     "D": "design agreed",
@@ -66,7 +67,12 @@
       "Sidebar: start workers without --keep-open unless the owner asks to watch or talk to one, so finished workers close on their own. Before a lead reports worker_done, it closes every worker it kept open (orca terminal close --worktree <selector> --all) once that work is merged or handed on.",
       "Every lead brief and every handoff document carries these rules."
     ],
-    "rules_recorded_on": "2026-12-21"
+    "rules_recorded_on": "2026-12-21",
+    "authority": {
+      "granted_by": "the owner",
+      "granted_on": "2026-12-24",
+      "text": "Level 1 and its leads may push branches, open PRs and merge a PR once its issue's required gates pass. Releases, deploys, the Obsidian community submission and anything touching dnd.doyled-it.com still need the owner's OK."
+    }
   },
   "releases": [
     {
@@ -86,49 +92,63 @@
     {
       "id": "vault",
       "name": "Vault standard",
-      "note": "A documented structure and template vault that works with Fantasy Statblocks, Initiative Tracker, Calendarium and Dataview."
+      "note": "A documented structure and template vault that works with Fantasy Statblocks, Initiative Tracker, Calendarium and Dataview.",
+      "ref": "doyled-it/behind-the-screen#1",
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/1"
     },
     {
       "id": "walk",
       "name": "Walkthroughs",
-      "note": "Pre-session and post-session flows in the plugin, optional AI."
+      "note": "Pre-session and post-session flows in the plugin, optional AI.",
+      "ref": "doyled-it/behind-the-screen#2",
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/2"
     },
     {
       "id": "encounters",
       "name": "Encounter balance",
-      "note": "Hard but not overwhelming encounters, including homebrew, beyond Initiative Tracker's rating."
+      "note": "Hard but not overwhelming encounters, including homebrew, beyond Initiative Tracker's rating.",
+      "ref": "doyled-it/behind-the-screen#3",
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/3"
     },
     {
       "id": "site",
       "name": "Site and sync",
-      "note": "dnd.doyled-it.com: intake to vault, publishing with spoiler control, guides."
+      "note": "dnd.doyled-it.com: intake to vault, publishing with spoiler control, guides.",
+      "ref": "doyled-it/behind-the-screen#4",
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/4"
     },
     {
       "id": "creator",
       "name": "Character creator",
-      "note": "SRD-only creator on the site."
+      "note": "SRD-only creator on the site.",
+      "ref": "doyled-it/behind-the-screen#5",
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/5"
     },
     {
       "id": "release",
       "name": "Community release",
-      "note": "Obsidian community list and a guide for other DMs."
+      "note": "Obsidian community list and a guide for other DMs.",
+      "ref": "doyled-it/behind-the-screen#6",
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/6"
     }
   ],
   "issues": [
     {
       "id": "prior-art",
       "title": "Prior art check",
-      "detail": "Install and assess RPG Manager, Campaign Codex, TTRPG Campaign Manager and TTRPG Tools against the design; report what to reuse, integrate or avoid.",
+      "detail": "Install and assess RPG Manager, Campaign Codex, TTRPG Campaign Manager and TTRPG Tools against the design; survey the data formats of Fantasy Statblocks, Initiative Tracker (including its difficulty rating), Calendarium and Dataview; assess where Fantasy Statblocks and Initiative Tracker are wonky and recommend integrate, replace with our own, or a mix; report what to reuse, integrate or avoid. Then test current Initiative Tracker and Fantasy Statblocks in an isolated scratch copy of the owner's vault and list what is still wrong, so the owner can make the build-or-integrate call.",
       "epic": "vault",
-      "status": "to_do",
+      "status": "in_review",
       "depends_on": [],
       "release": "0.1",
       "gates": [
         {
           "gate": "G",
-          "passed": false
+          "passed": true
         }
-      ]
+      ],
+      "ref": "doyled-it/behind-the-screen#7",
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/7"
     },
     {
       "id": "vault-standard",
@@ -153,7 +173,9 @@
           "gate": "U",
           "passed": false
         }
-      ]
+      ],
+      "ref": "doyled-it/behind-the-screen#8",
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/8"
     },
     {
       "id": "migrate-dungeon",
@@ -174,7 +196,9 @@
           "gate": "U",
           "passed": false
         }
-      ]
+      ],
+      "ref": "doyled-it/behind-the-screen#9",
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/9"
     },
     {
       "id": "plugin-scaffold",
@@ -195,7 +219,9 @@
           "gate": "M",
           "passed": false
         }
-      ]
+      ],
+      "ref": "doyled-it/behind-the-screen#10",
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/10"
     },
     {
       "id": "post-session",
@@ -224,7 +250,9 @@
           "gate": "U",
           "passed": false
         }
-      ]
+      ],
+      "ref": "doyled-it/behind-the-screen#11",
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/11"
     },
     {
       "id": "pre-session",
@@ -253,7 +281,9 @@
           "gate": "U",
           "passed": false
         }
-      ]
+      ],
+      "ref": "doyled-it/behind-the-screen#12",
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/12"
     },
     {
       "id": "ai-optional",
@@ -282,7 +312,9 @@
           "gate": "U",
           "passed": false
         }
-      ]
+      ],
+      "ref": "doyled-it/behind-the-screen#13",
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/13"
     },
     {
       "id": "table-test",
@@ -305,7 +337,9 @@
           "gate": "U",
           "passed": false
         }
-      ]
+      ],
+      "ref": "doyled-it/behind-the-screen#14",
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/14"
     },
     {
       "id": "intake-sync",
@@ -334,7 +368,9 @@
           "gate": "M",
           "passed": false
         }
-      ]
+      ],
+      "ref": "doyled-it/behind-the-screen#15",
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/15"
     },
     {
       "id": "publish",
@@ -368,7 +404,9 @@
           "gate": "U",
           "passed": false
         }
-      ]
+      ],
+      "ref": "doyled-it/behind-the-screen#16",
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/16"
     },
     {
       "id": "site-hub",
@@ -401,7 +439,9 @@
           "gate": "U",
           "passed": false
         }
-      ]
+      ],
+      "ref": "doyled-it/behind-the-screen#17",
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/17"
     },
     {
       "id": "srd-creator",
@@ -434,7 +474,9 @@
           "gate": "U",
           "passed": false
         }
-      ]
+      ],
+      "ref": "doyled-it/behind-the-screen#18",
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/18"
     },
     {
       "id": "community",
@@ -460,7 +502,9 @@
           "gate": "U",
           "passed": false
         }
-      ]
+      ],
+      "ref": "doyled-it/behind-the-screen#19",
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/19"
     },
     {
       "id": "encounter-rules",
@@ -485,7 +529,9 @@
           "gate": "G",
           "passed": false
         }
-      ]
+      ],
+      "ref": "doyled-it/behind-the-screen#20",
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/20"
     },
     {
       "id": "homebrew-cr",
@@ -506,7 +552,9 @@
           "gate": "G",
           "passed": false
         }
-      ]
+      ],
+      "ref": "doyled-it/behind-the-screen#21",
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/21"
     },
     {
       "id": "encounter-builder",
@@ -535,6 +583,30 @@
           "gate": "U",
           "passed": false
         }
+      ],
+      "ref": "doyled-it/behind-the-screen#22",
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/22"
+    },
+    {
+      "id": "strong-start-import",
+      "title": "Import from Strong Start",
+      "detail": "One-time importer that reads Strong Start lazyCampaign notes (campaign, session, pc, npc, location, quest, monster) into the vault standard's bts- keys, leaving the originals untouched; dry run first.",
+      "epic": "vault",
+      "status": "to_do",
+      "depends_on": [
+        "vault-standard",
+        "plugin-scaffold"
+      ],
+      "release": "0.2",
+      "gates": [
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "G",
+          "passed": false
+        }
       ]
     }
   ],
@@ -550,7 +622,77 @@
       "author": "overview level 1 (claude-opus-5-5)",
       "title": "Roadmap agreed with encounter balance",
       "text": "The owner approved the design and agreed the roadmap, adding an encounter balance epic: a 2024-guidance difficulty engine, homebrew challenge estimates and an encounter builder that improves on Initiative Tracker. Its own orchestrator runs it, starting with the prior-art check."
+    },
+    {
+      "date": "2026-12-24",
+      "author": "behind-the-screen level 1 (claude-opus-5-5)",
+      "title": "Prior-art scope widened; license chosen",
+      "text": "The owner widened prior-art to survey the interop plugins' formats and to weigh replacing Fantasy Statblocks and Initiative Tracker with our own, since both were a little wonky in use. The build-or-integrate call comes back to the owner after the report; the design's non-goal on running fights stays until then. License is AGPL-3.0-or-later. Roadmap version 2."
+    },
+    {
+      "date": "2026-12-24",
+      "author": "behind-the-screen level 1 (claude-opus-5-5)",
+      "title": "Roadmap published to GitHub",
+      "text": "With the owner's approval after the dry run, the 6 epics and 16 issues are on doyled-it/behind-the-screen (#1 to #22) with epic and blocked-by links. prior-art (#7) starts next."
+    },
+    {
+      "date": "2026-12-24",
+      "author": "behind-the-screen level 1 (claude-opus-5-5)",
+      "title": "Prior-art report passed its quality gate",
+      "text": "The report recommends keeping Fantasy Statblocks and Initiative Tracker as integration targets and building our own difficulty engine; Strong Start, already in the owner's vault, overlaps difference 1. G passed. The branch is unpushed; Done waits on the owner's answers and getting the report onto main.",
+      "children": [
+        {
+          "date": "2026-12-24",
+          "author": "behind-the-screen level 1 (claude-opus-5-5)",
+          "title": "Gate G evidence",
+          "text": "docs/research/2026-12-24-prior-art.md and its evidence file on branch doyled-it/prior-art at 599abd9. A Sonnet fact-check of 43 claims confirmed 39 and fixed 4 (evidence section 7). Level 1 spot-read for private vault content and found none."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "author": "behind-the-screen level 1 (claude-opus-5-5)",
+      "title": "Owner decisions on prior-art; roadmap version 3",
+      "text": "Test current IT 13.2.1 and FS 4.10.3 in an isolated scratch copy of the vault before deciding build or integrate; prior-art stays open for that. Strong Start is superseded, with a one-time importer added as strong-start-import (0.2). The Wicked Creative plugins are third party. Standing authority: push, PR and merge after gates; releases, deploys, community submission and the live site still need the owner."
     }
   ],
-  "agreed_by": "the owner (Michael), 2026-12-24"
+  "agreed_by": "the owner (Michael), 2026-12-24",
+  "license": "AGPL-3.0-or-later",
+  "orca": {
+    "run": "run_a03615940a4c"
+  },
+  "orca_observation": {
+    "source": "live",
+    "observed_at": "2026-12-24T20:54:46.453224+00:00",
+    "coverage_complete": true,
+    "configured_runs": [
+      "run_a03615940a4c"
+    ],
+    "workers": [
+      {
+        "run": "run_a03615940a4c",
+        "task": "task_106035937950",
+        "dispatch": "ctx_c8de197606dc",
+        "activity": "working",
+        "observed_at": "2026-12-24T20:54:46.565812+00:00",
+        "owners": {}
+      },
+      {
+        "run": "run_a03615940a4c",
+        "task": "task_21e927514cfc",
+        "dispatch": "ctx_c5fe314da26d",
+        "activity": "working",
+        "observed_at": "2026-12-24T20:54:46.592896+00:00",
+        "owners": {}
+      },
+      {
+        "run": "run_a03615940a4c",
+        "task": "task_483bdbe6be0f",
+        "dispatch": "ctx_2da3b3129f50",
+        "activity": "working",
+        "observed_at": "2026-12-24T20:54:46.618410+00:00",
+        "owners": {}
+      }
+    ]
+  }
 }
