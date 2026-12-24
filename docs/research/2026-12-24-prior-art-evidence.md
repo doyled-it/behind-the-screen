@@ -133,4 +133,8 @@ Run 2026-12-24 after the owner asked to test before deciding. Level 3 worker `pr
 
 **Cleanup.** The instance was quit with `Browser.close` over its own debugging port. No process with `obsidian-profile` in its command line remained. The scratch vault copy, an empty throwaway vault and all 13 scratch home directories were deleted, and a scan of the temp directory for `obsidian-profile` found nothing.
 
-**Not tested, so UNKNOWN.** Mobile and Obsidian Sync behaviour, the layout editor's text fields (FS#535), hover previews (IT#339), players read from note frontmatter, the SRD bestiary lookup (the vault turns it off), the "Roll HP" setting through the UI. Whether an upstream issue exists for Initiative Tracker's `sync` default: we found none by title scan.
+**Not tested, so UNKNOWN.** Mobile and Obsidian Sync behaviour, the layout editor's text fields (FS#535), hover previews (IT#339), players read from note frontmatter, the SRD bestiary lookup (not enabled in the test copy), the "Roll HP" setting through the UI. Whether an upstream issue exists for Initiative Tracker's `sync` default: we found none.
+
+## 9. Scoped re-review of the section 5.7 edits
+
+A Sonnet worker (claude-sonnet-5-5, medium) got the diff and the raw scratch-test results only. It found 10 items: seven claims that went beyond the raw results (issue attributions written as "not reproduced", the "bridge stop working" clause, the title-scan method for the missing upstream issue, the mobile row that mixed in other issues, "we ship no layouts", the narrower "duplicate" claim), one setting value (SRD list off), and one omission in section 7 (Roll HP through the UI). All were fixed. Two review items were kept as written because they record facts from the lead's own session: the keychain dialog on the owner's screen was reported by level 1, and `--restore-window` was refused by the lead. A stale reference in 5.3 ("test in a scratch copy") was also updated.
