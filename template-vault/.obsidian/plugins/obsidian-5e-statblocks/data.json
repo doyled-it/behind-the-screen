@@ -1,0 +1,5 @@
+{
+  "paths": ["campaigns", "shared/creatures"],
+  "autoParse": true,
+  "layouts": []
+}

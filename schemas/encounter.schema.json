@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/doyled-it/behind-the-screen/schemas/encounter.schema.json",
+  "title": "Behind the Screen encounter note frontmatter",
+  "description": "A planned encounter. The body holds an Initiative Tracker encounter code block.",
+  "type": "object",
+  "required": [
+    "bts-type",
+    "bts-campaign"
+  ],
+  "properties": {
+    "bts-type": {
+      "const": "encounter",
+      "description": "Note type. Always encounter here."
+    },
+    "bts-campaign": {
+      "$ref": "common.schema.json#/definitions/wikilink",
+      "description": "Quoted wikilink to the campaign note. Writers always set it."
+    },
+    "bts-visibility": {
+      "$ref": "common.schema.json#/definitions/visibility"
+    },
+    "aliases": {
+      "$ref": "common.schema.json#/definitions/aliases"
+    },
+    "tags": {
+      "$ref": "common.schema.json#/definitions/tags"
+    },
+    "bts-session": {
+      "$ref": "common.schema.json#/definitions/wikilink"
+    },
+    "bts-difficulty": {
+      "type": "string",
+      "enum": [
+        "trivial",
+        "low",
+        "moderate",
+        "high"
+      ]
+    },
+    "bts-xp": {
+      "type": "number"
+    },
+    "bts-party-level": {
+      "type": "number"
+    }
+  },
+  "patternProperties": {
+    "^bts-(?!(?:type|campaign|visibility|session|difficulty|xp|party-level)$)": false
+  },
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/definitions/noBareType"
+    }
+  ]
+}

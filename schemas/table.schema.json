@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/doyled-it/behind-the-screen/schemas/table.schema.json",
+  "title": "Behind the Screen table note frontmatter",
+  "description": "A random table. Rows live in the body. bts-campaign may be omitted on a shared table; when present it must be a quoted wikilink.",
+  "type": "object",
+  "required": [
+    "bts-type"
+  ],
+  "properties": {
+    "bts-type": {
+      "const": "table",
+      "description": "Note type. Always table here."
+    },
+    "bts-campaign": {
+      "$ref": "common.schema.json#/definitions/wikilink",
+      "description": "Quoted wikilink to the campaign note. Writers always set it."
+    },
+    "bts-visibility": {
+      "$ref": "common.schema.json#/definitions/visibility"
+    },
+    "aliases": {
+      "$ref": "common.schema.json#/definitions/aliases"
+    },
+    "tags": {
+      "$ref": "common.schema.json#/definitions/tags"
+    },
+    "bts-table-id": {
+      "$ref": "common.schema.json#/definitions/slug",
+      "description": "Kebab id, defaults to the file name."
+    }
+  },
+  "patternProperties": {
+    "^bts-(?!(?:type|campaign|visibility|table-id)$)": false
+  },
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/definitions/noBareType"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "note": "Plugin versions and source commits the interop fixtures were checked against. Facts are from source reading, not from a live Obsidian run.",
+  "plugins": {
+    "obsidian-5e-statblocks": {
+      "name": "Fantasy Statblocks",
+      "version": "4.10.3",
+      "commit": "f248f4af8a3d748c2f64534f15e01c2d846e8b12",
+      "repo": "https://github.com/Obsidian-TTRPG-Community/fantasy-statblocks"
+    },
+    "initiative-tracker": {
+      "name": "Initiative Tracker",
+      "version": "13.2.1",
+      "commit": "e3b7e08515712056372a383d55120a521afa05dd",
+      "repo": "https://github.com/Obsidian-TTRPG-Community/initiative-tracker"
+    },
+    "calendarium": {
+      "name": "Calendarium",
+      "version": "2.1.0",
+      "commit": "388d66d1f62580e6ab18fefa8d2b2787fe9961cf",
+      "repo": "https://github.com/javalent/calendarium"
+    },
+    "dataview": {
+      "name": "Dataview",
+      "version": "0.5.68",
+      "commit": "5ad0994ff384cbb797de382e7edff2388141b73a",
+      "repo": "https://github.com/blacksmithgu/obsidian-dataview"
+    }
+  }
+}
