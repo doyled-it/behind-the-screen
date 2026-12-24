@@ -1,0 +1,556 @@
+{
+  "title": "Behind the Screen roadmap",
+  "version": "1",
+  "date": "2026-12-24",
+  "agreed": true,
+  "goal": "Guided pre-session and post-session walkthroughs for DMs in Obsidian, on a standard vault structure that works with the D&D plugins, with optional AI, plus dnd.doyled-it.com as showcase, guides and spoiler-controlled campaign pages.",
+  "rule": "An issue starts only when it is on the agreed roadmap and its dependencies are done.",
+  "forge": {
+    "kind": "github",
+    "repo": "doyled-it/behind-the-screen"
+  },
+  "gates": {
+    "D": "design agreed",
+    "R": "independent review",
+    "G": "quality gate with recorded evidence",
+    "S": "screen gate",
+    "M": "merged and released",
+    "U": "owner approval"
+  },
+  "orchestration": {
+    "levels": {
+      "program": {
+        "model": "claude-opus-5-5",
+        "effort": "high"
+      },
+      "epic": {
+        "model": "claude-sonnet-5-5",
+        "effort": "high"
+      },
+      "worker": {
+        "implementer": {
+          "model": "claude-sonnet-5-5",
+          "effort": "medium"
+        },
+        "mechanical": {
+          "model": "claude-haiku-5-5",
+          "note": "exact or same-shape edits"
+        },
+        "reviewer": {
+          "model": "claude-opus-4-8",
+          "effort": "medium",
+          "note": "prepared diff package; claude -p or an Orca worker, never the Agent opus alias"
+        },
+        "security_reviewer": {
+          "model": "claude-opus-4-8",
+          "effort": "high",
+          "note": "tokens, keys, the intake endpoint and anything published"
+        },
+        "final_reviewer": {
+          "model": "claude-opus-4-8",
+          "effort": "high"
+        },
+        "rereviewer": {
+          "model": "claude-sonnet-5-5",
+          "note": "scoped fix-round re-review; Haiku for a one-file fix"
+        }
+      },
+      "parallel_epics": 2,
+      "answered_by": "the owner",
+      "answered_on": "2026-12-14"
+    },
+    "rules": [
+      "Fresh lead per issue: level 1 starts a new Sonnet lead session for each issue and closes it when that issue is done. Never re-brief one lead with issue after issue. Durable state stays in roadmap.json and report files, so the next lead starts from those. A lead that has already handled more than one issue is closed once its current issue is done.",
+      "Review cap: at most 2 Opus 4.8 review rounds per issue (the first review plus one re-review). Later rounds on that issue go to Sonnet, or Haiku for a one-file fix. Security, credential and privacy issues may take a third Opus 4.8 round.",
+      "Sub-sessions are nested Orca workers: leads, implementers and reviewers start with `orca orchestration worker-start --environment local --worktree new-child --name <short-name> --agent claude --model <id> --effort <level>` from the starting session's checkout, not the Agent tool or claude -p (except a quick read-only lookup within one turn). Leads follow the same rule for their workers.",
+      "Sidebar: start workers without --keep-open unless the owner asks to watch or talk to one, so finished workers close on their own. Before a lead reports worker_done, it closes every worker it kept open (orca terminal close --worktree <selector> --all) once that work is merged or handed on.",
+      "Every lead brief and every handoff document carries these rules."
+    ],
+    "rules_recorded_on": "2026-12-21"
+  },
+  "releases": [
+    {
+      "id": "0.1",
+      "note": "Vault standard and walkthroughs, used at the owner's table"
+    },
+    {
+      "id": "0.2",
+      "note": "Intake, publishing and the site"
+    },
+    {
+      "id": "0.3",
+      "note": "Character creator and community release"
+    }
+  ],
+  "epics": [
+    {
+      "id": "vault",
+      "name": "Vault standard",
+      "note": "A documented structure and template vault that works with Fantasy Statblocks, Initiative Tracker, Calendarium and Dataview."
+    },
+    {
+      "id": "walk",
+      "name": "Walkthroughs",
+      "note": "Pre-session and post-session flows in the plugin, optional AI."
+    },
+    {
+      "id": "encounters",
+      "name": "Encounter balance",
+      "note": "Hard but not overwhelming encounters, including homebrew, beyond Initiative Tracker's rating."
+    },
+    {
+      "id": "site",
+      "name": "Site and sync",
+      "note": "dnd.doyled-it.com: intake to vault, publishing with spoiler control, guides."
+    },
+    {
+      "id": "creator",
+      "name": "Character creator",
+      "note": "SRD-only creator on the site."
+    },
+    {
+      "id": "release",
+      "name": "Community release",
+      "note": "Obsidian community list and a guide for other DMs."
+    }
+  ],
+  "issues": [
+    {
+      "id": "prior-art",
+      "title": "Prior art check",
+      "detail": "Install and assess RPG Manager, Campaign Codex, TTRPG Campaign Manager and TTRPG Tools against the design; report what to reuse, integrate or avoid.",
+      "epic": "vault",
+      "status": "to_do",
+      "depends_on": [],
+      "release": "0.1",
+      "gates": [
+        {
+          "gate": "G",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "vault-standard",
+      "title": "Vault standard and template",
+      "detail": "Folder layout and frontmatter for campaigns, sessions, PCs, NPCs, locations, factions, threads, loot and calendar, compatible with the named plugins; template vault in the repo; doc page.",
+      "epic": "vault",
+      "status": "to_do",
+      "depends_on": [
+        "prior-art"
+      ],
+      "release": "0.1",
+      "gates": [
+        {
+          "gate": "D",
+          "passed": false
+        },
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "migrate-dungeon",
+      "title": "Move the-dungeon-games onto the standard",
+      "detail": "Migrate the owner's private vault to the standard structure without losing content; a checklist the owner approves.",
+      "epic": "vault",
+      "status": "to_do",
+      "depends_on": [
+        "vault-standard"
+      ],
+      "release": "0.1",
+      "gates": [
+        {
+          "gate": "G",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "plugin-scaffold",
+      "title": "Plugin scaffold and CI",
+      "detail": "TypeScript Obsidian plugin, Vitest against a fixture vault, lint, CI, build artifacts, campaign selection.",
+      "epic": "walk",
+      "status": "to_do",
+      "depends_on": [
+        "vault-standard"
+      ],
+      "release": "0.1",
+      "gates": [
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "M",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "post-session",
+      "title": "Post-session walkthrough",
+      "detail": "Guided steps that capture what happened and update sessions, NPCs, threads, loot and calendar; each step skippable; step list agreed with the owner first.",
+      "epic": "walk",
+      "status": "to_do",
+      "depends_on": [
+        "plugin-scaffold"
+      ],
+      "release": "0.1",
+      "gates": [
+        {
+          "gate": "D",
+          "passed": false
+        },
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "S",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "pre-session",
+      "title": "Pre-session prep walkthrough",
+      "detail": "Guided prep from open threads and last session: strong start, scenes, secrets and clues, NPCs, encounters linked to Initiative Tracker; step list agreed first. Encounters come from the encounter builder.",
+      "epic": "walk",
+      "status": "to_do",
+      "depends_on": [
+        "post-session"
+      ],
+      "release": "0.1",
+      "gates": [
+        {
+          "gate": "D",
+          "passed": false
+        },
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "S",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "ai-optional",
+      "title": "Optional AI",
+      "detail": "Model choice per DM: OpenAI-compatible or Anthropic key, local model, or a harness CLI (Claude Code, Codex, OpenCode, Pi) on desktop; drafts recaps, threads and NPC updates for the DM to accept; nothing sent without opt-in.",
+      "epic": "walk",
+      "status": "to_do",
+      "depends_on": [
+        "post-session"
+      ],
+      "release": "0.1",
+      "gates": [
+        {
+          "gate": "D",
+          "passed": false
+        },
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "S",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "table-test",
+      "title": "Use it at the table",
+      "detail": "The owner runs Session Zero and a session with the walkthroughs; fixes from what they find.",
+      "epic": "walk",
+      "status": "to_do",
+      "depends_on": [
+        "pre-session",
+        "migrate-dungeon",
+        "encounter-builder"
+      ],
+      "release": "0.1",
+      "gates": [
+        {
+          "gate": "G",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "intake-sync",
+      "title": "Intake to vault",
+      "detail": "Site stores signed submissions; the plugin pulls them per campaign with a token and writes PC notes.",
+      "epic": "site",
+      "status": "to_do",
+      "depends_on": [
+        "plugin-scaffold"
+      ],
+      "release": "0.2",
+      "gates": [
+        {
+          "gate": "D",
+          "passed": false
+        },
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "S",
+          "passed": false
+        },
+        {
+          "gate": "M",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "publish",
+      "title": "Spoiler-controlled publishing",
+      "detail": "Plugin exports player-visible notes to a bundle; site builds public campaign pages from it; private by default.",
+      "epic": "site",
+      "status": "to_do",
+      "depends_on": [
+        "vault-standard",
+        "plugin-scaffold"
+      ],
+      "release": "0.2",
+      "gates": [
+        {
+          "gate": "D",
+          "passed": false
+        },
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "S",
+          "passed": false
+        },
+        {
+          "gate": "M",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "site-hub",
+      "title": "dnd.doyled-it.com hub and guides",
+      "detail": "The intake site becomes the Behind the Screen showcase: tools, guides, the vault standard, and the owner's campaigns.",
+      "epic": "site",
+      "status": "to_do",
+      "depends_on": [
+        "publish"
+      ],
+      "release": "0.2",
+      "gates": [
+        {
+          "gate": "D",
+          "passed": false
+        },
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "S",
+          "passed": false
+        },
+        {
+          "gate": "M",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "srd-creator",
+      "title": "SRD character creator",
+      "detail": "Character builder on SRD 5.2 (CC-BY-4.0) plus homebrew peoples, attribution included, output as a PC note and intake submission; closes intake issue #5.",
+      "epic": "creator",
+      "status": "to_do",
+      "depends_on": [
+        "intake-sync"
+      ],
+      "release": "0.3",
+      "gates": [
+        {
+          "gate": "D",
+          "passed": false
+        },
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "S",
+          "passed": false
+        },
+        {
+          "gate": "M",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "community",
+      "title": "Release 0.3 to the community",
+      "detail": "README, guide for other DMs, Obsidian community plugin submission, 0.3 release.",
+      "epic": "release",
+      "status": "to_do",
+      "depends_on": [
+        "table-test",
+        "site-hub"
+      ],
+      "release": "0.3",
+      "gates": [
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "M",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "encounter-rules",
+      "title": "Encounter difficulty engine",
+      "detail": "Difficulty from the 2024 encounter-building guidance (XP budget per character level, Low, Moderate, High), with what drives the rating; tested against published examples; compared with Initiative Tracker's current rating.",
+      "epic": "encounters",
+      "status": "to_do",
+      "depends_on": [
+        "plugin-scaffold"
+      ],
+      "release": "0.1",
+      "gates": [
+        {
+          "gate": "D",
+          "passed": false
+        },
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "G",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "homebrew-cr",
+      "title": "Homebrew challenge estimate",
+      "detail": "Estimate challenge for homebrew stat blocks (Fantasy Statblocks format) from the published creation guidance: defensive and offensive estimates, legendary and lair actions, with its reasoning shown.",
+      "epic": "encounters",
+      "status": "to_do",
+      "depends_on": [
+        "encounter-rules"
+      ],
+      "release": "0.1",
+      "gates": [
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "G",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "encounter-builder",
+      "title": "Encounter builder",
+      "detail": "Builder in the plugin: party, monsters (including homebrew), environment and hazards; difficulty read plus suggested dials (numbers, HP, terrain, lair actions); writes an Initiative Tracker encounter; optional AI suggestions.",
+      "epic": "encounters",
+      "status": "to_do",
+      "depends_on": [
+        "homebrew-cr"
+      ],
+      "release": "0.1",
+      "gates": [
+        {
+          "gate": "D",
+          "passed": false
+        },
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "S",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-12-24",
+      "author": "overview level 1 (claude-opus-5-5)",
+      "title": "Roadmap drafted",
+      "text": "Drafted in the overview walk-through from the owner's answers: Obsidian plugin plus a standard vault, dnd.doyled-it.com as showcase and campaigns with spoiler control, optional AI through keys or harnesses, new public repo. Awaiting agreement."
+    },
+    {
+      "date": "2026-12-24",
+      "author": "overview level 1 (claude-opus-5-5)",
+      "title": "Roadmap agreed with encounter balance",
+      "text": "The owner approved the design and agreed the roadmap, adding an encounter balance epic: a 2024-guidance difficulty engine, homebrew challenge estimates and an encounter builder that improves on Initiative Tracker. Its own orchestrator runs it, starting with the prior-art check."
+    }
+  ],
+  "agreed_by": "the owner (Michael), 2026-12-24"
+}
