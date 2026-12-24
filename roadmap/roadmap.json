@@ -1,6 +1,6 @@
 {
   "title": "Behind the Screen roadmap",
-  "version": "3",
+  "version": "4",
   "date": "2026-12-24",
   "agreed": true,
   "goal": "Guided pre-session and post-session walkthroughs for DMs in Obsidian, on a standard vault structure that works with the D&D plugins, with optional AI, plus dnd.doyled-it.com as showcase, guides and spoiler-controlled campaign pages.",
@@ -138,7 +138,7 @@
       "title": "Prior art check",
       "detail": "Install and assess RPG Manager, Campaign Codex, TTRPG Campaign Manager and TTRPG Tools against the design; survey the data formats of Fantasy Statblocks, Initiative Tracker (including its difficulty rating), Calendarium and Dataview; assess where Fantasy Statblocks and Initiative Tracker are wonky and recommend integrate, replace with our own, or a mix; report what to reuse, integrate or avoid. Then test current Initiative Tracker and Fantasy Statblocks in an isolated scratch copy of the owner's vault and list what is still wrong, so the owner can make the build-or-integrate call.",
       "epic": "vault",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [],
       "release": "0.1",
       "gates": [
@@ -148,12 +148,13 @@
         }
       ],
       "ref": "doyled-it/behind-the-screen#7",
-      "url": "https://github.com/doyled-it/behind-the-screen/issues/7"
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/7",
+      "merge_request": "https://github.com/doyled-it/behind-the-screen/pull/24"
     },
     {
       "id": "vault-standard",
       "title": "Vault standard and template",
-      "detail": "Folder layout and frontmatter for campaigns, sessions, PCs, NPCs, locations, factions, threads, loot and calendar, compatible with the named plugins; template vault in the repo; doc page.",
+      "detail": "Folder layout and frontmatter for campaigns, sessions, PCs, NPCs, locations, factions, threads, loot and calendar, compatible with the named plugins; template vault in the repo; doc page. Interop fixtures pinned to Fantasy Statblocks 4.10.x, Initiative Tracker 13.2.x and Calendarium 2.1.x; bts- key prefix; documented warnings for the two traps found in the prior-art test (FS layout names with parentheses; IT note creatures need sync with Fantasy Statblocks on).",
       "epic": "vault",
       "status": "to_do",
       "depends_on": [
@@ -180,7 +181,7 @@
     {
       "id": "migrate-dungeon",
       "title": "Move the-dungeon-games onto the standard",
-      "detail": "Migrate the owner's private vault to the standard structure without losing content; a checklist the owner approves.",
+      "detail": "Migrate the owner's private vault to the standard structure without losing content; a checklist the owner approves. Includes updating the vault's Initiative Tracker and Fantasy Statblocks to the pinned versions, as part of the checklist the owner approves.",
       "epic": "vault",
       "status": "to_do",
       "depends_on": [
@@ -319,7 +320,7 @@
     {
       "id": "table-test",
       "title": "Use it at the table",
-      "detail": "The owner runs Session Zero and a session with the walkthroughs; fixes from what they find.",
+      "detail": "The owner runs Session Zero and a session with the walkthroughs; fixes from what they find. Tripwire: if Fantasy Statblocks or Initiative Tracker misbehave at the table, reopen the keep-or-build decision.",
       "epic": "walk",
       "status": "to_do",
       "depends_on": [
@@ -559,7 +560,7 @@
     {
       "id": "encounter-builder",
       "title": "Encounter builder",
-      "detail": "Builder in the plugin: party, monsters (including homebrew), environment and hazards; difficulty read plus suggested dials (numbers, HP, terrain, lair actions); writes an Initiative Tracker encounter; optional AI suggestions.",
+      "detail": "Builder in the plugin: party, monsters (including homebrew), environment and hazards; difficulty read plus suggested dials (numbers, HP, terrain, lair actions); writes an Initiative Tracker encounter; optional AI suggestions. Emits an Initiative Tracker encounter block with per-creature xp and warns when IT's sync with Fantasy Statblocks is off.",
       "epic": "encounters",
       "status": "to_do",
       "depends_on": [
@@ -654,6 +655,20 @@
       "author": "behind-the-screen level 1 (claude-opus-5-5)",
       "title": "Owner decisions on prior-art; roadmap version 3",
       "text": "Test current IT 13.2.1 and FS 4.10.3 in an isolated scratch copy of the vault before deciding build or integrate; prior-art stays open for that. Strong Start is superseded, with a one-time importer added as strong-start-import (0.2). The Wicked Creative plugins are third party. Standing authority: push, PR and merge after gates; releases, deploys, community submission and the live site still need the owner."
+    },
+    {
+      "date": "2026-12-24",
+      "author": "behind-the-screen level 1 (claude-opus-5-5)",
+      "title": "Prior-art done: keep Fantasy Statblocks and Initiative Tracker",
+      "text": "The isolated test found current IT 13.2.1 and FS 4.10.3 mostly sound, with two traps. The owner chose to keep both as integration targets, with warnings for the traps in vault-standard and encounter-builder and a tripwire in table-test. The combat-runner non-goal stands. Report merged in PR #24. Roadmap version 4; vault-standard (#8) starts next.",
+      "children": [
+        {
+          "date": "2026-12-24",
+          "author": "behind-the-screen level 1 (claude-opus-5-5)",
+          "title": "Keychain dialog during the test",
+          "text": "The first isolated Obsidian launches raised a macOS keychain dialog on the owner's screen because the scratch HOME has no keychain. Level 1 stopped that instance; relaunches use --use-mock-keychain --password-store=basic. Real vault unchanged; no real-home files attributable to the sandbox."
+        }
+      ]
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",

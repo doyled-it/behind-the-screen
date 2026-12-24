@@ -37,7 +37,7 @@ The Obsidian community list already has campaign managers: RPG Manager, Campaign
 - interoperating with the established plugins instead of replacing them;
 - the player-site link (intake, creator, spoiler-controlled publishing).
 
-The prior-art check (`docs/research/2026-12-24-prior-art.md`, issue #7) found one plugin with a guided prep flow: Strong Start, which keeps its state under a single `lazyCampaign` key and does not interoperate with the other plugins. The owner decided on 2026-12-24 that Behind the Screen supersedes it, with a one-time importer (`strong-start-import`). Whether to keep Fantasy Statblocks and Initiative Tracker or replace them waits on a test of their current versions.
+The prior-art check (`docs/research/2026-12-24-prior-art.md`, issue #7) found one plugin with a guided prep flow: Strong Start, which keeps its state under a single `lazyCampaign` key and does not interoperate with the other plugins. The owner decided on 2026-12-24 that Behind the Screen supersedes it, with a one-time importer (`strong-start-import`). A test of the current versions (report section 5.7) found Fantasy Statblocks and Initiative Tracker mostly sound, and the owner decided to keep both as integration targets, with warnings for the two traps the test found and a tripwire in the table test.
 
 ## Approaches considered
 
