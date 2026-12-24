@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/doyled-it/behind-the-screen/schemas/npc.schema.json",
+  "title": "Behind the Screen npc note frontmatter",
+  "description": "A non-player character. An NPC that needs stats is also a creature note (statblock true and the Fantasy Statblocks fields on the same note); only then is a bare type allowed.",
+  "type": "object",
+  "required": [
+    "bts-type",
+    "bts-campaign"
+  ],
+  "properties": {
+    "bts-type": {
+      "const": "npc",
+      "description": "Note type. Always npc here."
+    },
+    "bts-campaign": {
+      "$ref": "common.schema.json#/definitions/wikilink",
+      "description": "Quoted wikilink to the campaign note. Writers always set it."
+    },
+    "bts-visibility": {
+      "$ref": "common.schema.json#/definitions/visibility"
+    },
+    "aliases": {
+      "$ref": "common.schema.json#/definitions/aliases"
+    },
+    "tags": {
+      "$ref": "common.schema.json#/definitions/tags"
+    },
+    "bts-role": {
+      "type": "string"
+    },
+    "bts-location": {
+      "$ref": "common.schema.json#/definitions/wikilink"
+    },
+    "bts-factions": {
+      "$ref": "common.schema.json#/definitions/wikilinkList"
+    },
+    "bts-status": {
+      "type": "string",
+      "enum": [
+        "alive",
+        "dead",
+        "missing",
+        "unknown"
+      ]
+    },
+    "bts-first-seen": {
+      "$ref": "common.schema.json#/definitions/wikilink"
+    }
+  },
+  "patternProperties": {
+    "^bts-(?!(?:type|campaign|visibility|role|location|factions|status|first-seen)$)": false
+  },
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/definitions/noBareType"
+    }
+  ]
+}

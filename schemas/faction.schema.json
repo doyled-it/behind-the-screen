@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/doyled-it/behind-the-screen/schemas/faction.schema.json",
+  "title": "Behind the Screen faction note frontmatter",
+  "description": "A faction.",
+  "type": "object",
+  "required": [
+    "bts-type",
+    "bts-campaign"
+  ],
+  "properties": {
+    "bts-type": {
+      "const": "faction",
+      "description": "Note type. Always faction here."
+    },
+    "bts-campaign": {
+      "$ref": "common.schema.json#/definitions/wikilink",
+      "description": "Quoted wikilink to the campaign note. Writers always set it."
+    },
+    "bts-visibility": {
+      "$ref": "common.schema.json#/definitions/visibility"
+    },
+    "aliases": {
+      "$ref": "common.schema.json#/definitions/aliases"
+    },
+    "tags": {
+      "$ref": "common.schema.json#/definitions/tags"
+    },
+    "bts-goal": {
+      "type": "string"
+    },
+    "bts-status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "dormant",
+        "destroyed"
+      ]
+    }
+  },
+  "patternProperties": {
+    "^bts-(?!(?:type|campaign|visibility|goal|status)$)": false
+  },
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/definitions/noBareType"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/doyled-it/behind-the-screen/schemas/thread.schema.json",
+  "title": "Behind the Screen thread note frontmatter",
+  "description": "A quest, mystery, threat or hook. Relationships live on the child, so the thread names its sessions.",
+  "type": "object",
+  "required": [
+    "bts-type",
+    "bts-campaign"
+  ],
+  "properties": {
+    "bts-type": {
+      "const": "thread",
+      "description": "Note type. Always thread here."
+    },
+    "bts-campaign": {
+      "$ref": "common.schema.json#/definitions/wikilink",
+      "description": "Quoted wikilink to the campaign note. Writers always set it."
+    },
+    "bts-visibility": {
+      "$ref": "common.schema.json#/definitions/visibility"
+    },
+    "aliases": {
+      "$ref": "common.schema.json#/definitions/aliases"
+    },
+    "tags": {
+      "$ref": "common.schema.json#/definitions/tags"
+    },
+    "bts-kind": {
+      "type": "string",
+      "enum": [
+        "quest",
+        "mystery",
+        "threat",
+        "hook",
+        "other"
+      ]
+    },
+    "bts-status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "dormant",
+        "resolved"
+      ]
+    },
+    "bts-opened": {
+      "$ref": "common.schema.json#/definitions/wikilink"
+    },
+    "bts-closed": {
+      "$ref": "common.schema.json#/definitions/wikilink"
+    }
+  },
+  "patternProperties": {
+    "^bts-(?!(?:type|campaign|visibility|kind|status|opened|closed)$)": false
+  },
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/definitions/noBareType"
+    }
+  ]
+}

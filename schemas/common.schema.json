@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/doyled-it/behind-the-screen/schemas/common.schema.json",
+  "title": "Behind the Screen vault standard: shared definitions",
+  "description": "Shared definitions for the per-type note schemas. Each type schema describes the parsed YAML frontmatter object of one note. Runtime readers stay lenient; these schemas are a lint for CI and for a vault check.",
+  "definitions": {
+    "wikilink": {
+      "description": "A quoted Obsidian wikilink, such as \"[[Note name]]\" or \"[[folder/Note name]]\". An unquoted [[...]] parses as nested YAML and fails the string type.",
+      "type": "string",
+      "pattern": "^\\[\\[[^\\[\\]\\n]+\\]\\]$"
+    },
+    "wikilinkList": {
+      "description": "A list of quoted wikilinks.",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/wikilink"
+      }
+    },
+    "stringList": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "isoDate": {
+      "description": "A real calendar date as a quoted YYYY-MM-DD string. An unquoted date parses as a Date object and fails the string type.",
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+    },
+    "inWorldDate": {
+      "description": "An in-world date for Calendarium (fc-date, fc-end) as a quoted YYYY-MM-DD string. Month and day are two digits but are not range checked, because the in-world calendar defines its own months and days. An unquoted date parses as a Date object and fails the string type.",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "slug": {
+      "description": "Lowercase kebab-case identifier.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "visibility": {
+      "description": "Who may read this note once published. Only the exact value players shares the note. Absent, gm, or any other value means private: readers treat anything else as private. There is no inheritance from folders, campaigns or sessions.",
+      "type": "string",
+      "enum": [
+        "gm",
+        "players"
+      ]
+    },
+    "aliases": {
+      "description": "Obsidian aliases.",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/definitions/stringList"
+        }
+      ]
+    },
+    "tags": {
+      "description": "Obsidian tags.",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/definitions/stringList"
+        }
+      ]
+    },
+    "creatureFlag": {
+      "description": "The values Fantasy Statblocks indexes as a note creature.",
+      "enum": [
+        true,
+        "true",
+        "inline"
+      ]
+    },
+    "noBareType": {
+      "description": "A bare type key is reserved for the Fantasy Statblocks creature type. On a note with bts-type it is an error unless the note is also a creature (statblock true, \"true\" or \"inline\").",
+      "if": {
+        "required": [
+          "statblock"
+        ],
+        "properties": {
+          "statblock": {
+            "$ref": "#/definitions/creatureFlag"
+          }
+        }
+      },
+      "then": {},
+      "else": {
+        "properties": {
+          "type": false
+        }
+      }
+    }
+  }
+}

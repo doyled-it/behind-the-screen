@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/doyled-it/behind-the-screen/schemas/event.schema.json",
+  "title": "Behind the Screen event note frontmatter",
+  "description": "An in-world dated happening that is not a session. Read by Calendarium through the fc- keys.",
+  "type": "object",
+  "required": [
+    "bts-type",
+    "bts-campaign",
+    "fc-date"
+  ],
+  "properties": {
+    "bts-type": {
+      "const": "event",
+      "description": "Note type. Always event here."
+    },
+    "bts-campaign": {
+      "$ref": "common.schema.json#/definitions/wikilink",
+      "description": "Quoted wikilink to the campaign note. Writers always set it."
+    },
+    "bts-visibility": {
+      "$ref": "common.schema.json#/definitions/visibility"
+    },
+    "aliases": {
+      "$ref": "common.schema.json#/definitions/aliases"
+    },
+    "tags": {
+      "$ref": "common.schema.json#/definitions/tags"
+    },
+    "fc-date": {
+      "$ref": "common.schema.json#/definitions/inWorldDate"
+    },
+    "fc-end": {
+      "$ref": "common.schema.json#/definitions/inWorldDate"
+    },
+    "fc-calendar": {
+      "type": "string",
+      "description": "A single string; an array is unsupported."
+    },
+    "fc-display-name": {
+      "type": "string"
+    },
+    "fc-category": {
+      "type": "string"
+    },
+    "fc-description": {
+      "type": "string"
+    },
+    "fc-ignore": {
+      "type": "boolean"
+    },
+    "bts-session": {
+      "$ref": "common.schema.json#/definitions/wikilink"
+    }
+  },
+  "patternProperties": {
+    "^bts-(?!(?:type|campaign|visibility|session)$)": false
+  },
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/definitions/noBareType"
+    }
+  ]
+}
