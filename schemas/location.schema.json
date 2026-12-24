@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/doyled-it/behind-the-screen/schemas/location.schema.json",
+  "title": "Behind the Screen location note frontmatter",
+  "description": "A place. bts-parent builds region to settlement to site.",
+  "type": "object",
+  "required": [
+    "bts-type",
+    "bts-campaign"
+  ],
+  "properties": {
+    "bts-type": {
+      "const": "location",
+      "description": "Note type. Always location here."
+    },
+    "bts-campaign": {
+      "$ref": "common.schema.json#/definitions/wikilink",
+      "description": "Quoted wikilink to the campaign note. Writers always set it."
+    },
+    "bts-visibility": {
+      "$ref": "common.schema.json#/definitions/visibility"
+    },
+    "aliases": {
+      "$ref": "common.schema.json#/definitions/aliases"
+    },
+    "tags": {
+      "$ref": "common.schema.json#/definitions/tags"
+    },
+    "bts-parent": {
+      "$ref": "common.schema.json#/definitions/wikilink"
+    },
+    "bts-kind": {
+      "type": "string"
+    }
+  },
+  "patternProperties": {
+    "^bts-(?!(?:type|campaign|visibility|parent|kind)$)": false
+  },
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/definitions/noBareType"
+    }
+  ]
+}

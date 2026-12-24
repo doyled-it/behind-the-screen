@@ -1,0 +1,294 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/doyled-it/behind-the-screen/schemas/creature.schema.json",
+  "title": "Behind the Screen creature note frontmatter",
+  "description": "A Fantasy Statblocks note creature. statblock is true, \"true\" or \"inline\"; with true or \"true\" name is required for the note to index. Bare type is the creature type here. bts-type creature is optional on a note that already has statblock; tools treat both as creatures. bts-campaign may be omitted on a shared bestiary note.",
+  "type": "object",
+  "required": [
+    "statblock"
+  ],
+  "properties": {
+    "bts-type": {
+      "const": "creature",
+      "description": "Optional on a note with statblock."
+    },
+    "bts-campaign": {
+      "$ref": "common.schema.json#/definitions/wikilink",
+      "description": "Quoted wikilink to the campaign note. Writers always set it."
+    },
+    "bts-visibility": {
+      "$ref": "common.schema.json#/definitions/visibility"
+    },
+    "aliases": {
+      "$ref": "common.schema.json#/definitions/aliases"
+    },
+    "tags": {
+      "$ref": "common.schema.json#/definitions/tags"
+    },
+    "statblock": {
+      "$ref": "common.schema.json#/definitions/creatureFlag"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "size": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "subtype": {
+      "type": "string"
+    },
+    "alignment": {
+      "type": "string"
+    },
+    "ac": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "hp": {
+      "type": "number"
+    },
+    "hit_dice": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object"
+        }
+      ]
+    },
+    "speed": {
+      "type": "string"
+    },
+    "stats": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "number"
+      }
+    },
+    "saves": {
+      "description": "A list of single-key maps, such as - dexterity: 9.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "minProperties": 1,
+        "maxProperties": 1
+      }
+    },
+    "skillsaves": {
+      "description": "A list of single-key maps, such as - dexterity: 9.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "minProperties": 1,
+        "maxProperties": 1
+      }
+    },
+    "cr": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "traits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "desc"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "desc"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "bonus_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "desc"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "reactions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "desc"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "legendary_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "desc"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "mythic_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "desc"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "lair_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "desc"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "spells": {
+      "type": "array"
+    },
+    "source": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "common.schema.json#/definitions/stringList"
+        }
+      ]
+    },
+    "modifier": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      ]
+    },
+    "player": {
+      "type": "boolean"
+    },
+    "bestiary": {
+      "type": "boolean"
+    }
+  },
+  "patternProperties": {
+    "^bts-(?!(?:type|campaign|visibility)$)": false
+  },
+  "allOf": [
+    {
+      "description": "With statblock true the whole frontmatter is the creature, so name is required. With statblock inline the name lives in the first statblock code block in the body.",
+      "if": {
+        "required": [
+          "statblock"
+        ],
+        "properties": {
+          "statblock": {
+            "enum": [
+              true,
+              "true"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "name"
+        ]
+      }
+    }
+  ]
+}

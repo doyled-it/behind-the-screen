@@ -1,0 +1,94 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/doyled-it/behind-the-screen/schemas/pc.schema.json",
+  "title": "Behind the Screen pc note frontmatter",
+  "description": "A player character. name, hp, ac, level, modifier and statblock-link are the keys Initiative Tracker reads from a linked player note.",
+  "type": "object",
+  "required": [
+    "bts-type",
+    "bts-campaign"
+  ],
+  "properties": {
+    "bts-type": {
+      "const": "pc",
+      "description": "Note type. Always pc here."
+    },
+    "bts-campaign": {
+      "$ref": "common.schema.json#/definitions/wikilink",
+      "description": "Quoted wikilink to the campaign note. Writers always set it."
+    },
+    "bts-visibility": {
+      "$ref": "common.schema.json#/definitions/visibility"
+    },
+    "aliases": {
+      "$ref": "common.schema.json#/definitions/aliases"
+    },
+    "tags": {
+      "$ref": "common.schema.json#/definitions/tags"
+    },
+    "name": {
+      "type": "string"
+    },
+    "hp": {
+      "type": "number"
+    },
+    "ac": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "level": {
+      "type": "number"
+    },
+    "modifier": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      ]
+    },
+    "statblock-link": {
+      "type": "string"
+    },
+    "bts-player": {
+      "type": "string",
+      "description": "The person's name. Never shareable."
+    },
+    "bts-class": {
+      "type": "string"
+    },
+    "bts-ancestry": {
+      "type": "string"
+    },
+    "bts-role": {
+      "type": "string"
+    },
+    "bts-status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "retired",
+        "dead"
+      ]
+    }
+  },
+  "patternProperties": {
+    "^bts-(?!(?:type|campaign|visibility|player|class|ancestry|role|status)$)": false
+  },
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/definitions/noBareType"
+    }
+  ]
+}

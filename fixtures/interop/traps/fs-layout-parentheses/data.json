@@ -1,0 +1,14 @@
+{
+  "layouts": [
+    {
+      "name": "Compact (small)",
+      "id": "layout-compact-small",
+      "cssProperties": {
+        "primaryColor": "#7a1f1f"
+      },
+      "blocks": []
+    }
+  ],
+  "paths": ["campaigns", "shared/creatures"],
+  "autoParse": true
+}

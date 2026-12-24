@@ -1,0 +1,224 @@
+{
+  "autoParse": true,
+  "askedToMoveFC": false,
+  "askedAboutSync": false,
+  "calendars": [
+    {
+      "id": "example-calendar",
+      "name": "Example Calendar",
+      "description": "A neutral starter calendar: twelve 30 day months and a seven day week. Replace it with your own.",
+      "static": {
+        "firstWeekDay": 0,
+        "overflow": true,
+        "incrementDay": false,
+        "displayMoons": true,
+        "displayDayNumber": false,
+        "weekdays": [
+          {
+            "type": "day",
+            "id": "wd-1",
+            "name": "Firstday",
+            "abbreviation": "D1"
+          },
+          {
+            "type": "day",
+            "id": "wd-2",
+            "name": "Seconday",
+            "abbreviation": "D2"
+          },
+          {
+            "type": "day",
+            "id": "wd-3",
+            "name": "Thirdday",
+            "abbreviation": "D3"
+          },
+          {
+            "type": "day",
+            "id": "wd-4",
+            "name": "Fourthday",
+            "abbreviation": "D4"
+          },
+          {
+            "type": "day",
+            "id": "wd-5",
+            "name": "Fifthday",
+            "abbreviation": "D5"
+          },
+          {
+            "type": "day",
+            "id": "wd-6",
+            "name": "Sixthday",
+            "abbreviation": "D6"
+          },
+          {
+            "type": "day",
+            "id": "wd-7",
+            "name": "Seventhday",
+            "abbreviation": "D7"
+          }
+        ],
+        "months": [
+          {
+            "type": "month",
+            "id": "mo-1",
+            "name": "Icemonth",
+            "length": 30,
+            "interval": 1,
+            "offset": 0
+          },
+          {
+            "type": "month",
+            "id": "mo-2",
+            "name": "Thawmonth",
+            "length": 30,
+            "interval": 1,
+            "offset": 0
+          },
+          {
+            "type": "month",
+            "id": "mo-3",
+            "name": "Sowmonth",
+            "length": 30,
+            "interval": 1,
+            "offset": 0
+          },
+          {
+            "type": "month",
+            "id": "mo-4",
+            "name": "Bloommonth",
+            "length": 30,
+            "interval": 1,
+            "offset": 0
+          },
+          {
+            "type": "month",
+            "id": "mo-5",
+            "name": "Greenmonth",
+            "length": 30,
+            "interval": 1,
+            "offset": 0
+          },
+          {
+            "type": "month",
+            "id": "mo-6",
+            "name": "Sunmonth",
+            "length": 30,
+            "interval": 1,
+            "offset": 0
+          },
+          {
+            "type": "month",
+            "id": "mo-7",
+            "name": "Heatmonth",
+            "length": 30,
+            "interval": 1,
+            "offset": 0
+          },
+          {
+            "type": "month",
+            "id": "mo-8",
+            "name": "Reapmonth",
+            "length": 30,
+            "interval": 1,
+            "offset": 0
+          },
+          {
+            "type": "month",
+            "id": "mo-9",
+            "name": "Fallmonth",
+            "length": 30,
+            "interval": 1,
+            "offset": 0
+          },
+          {
+            "type": "month",
+            "id": "mo-10",
+            "name": "Mistmonth",
+            "length": 30,
+            "interval": 1,
+            "offset": 0
+          },
+          {
+            "type": "month",
+            "id": "mo-11",
+            "name": "Darkmonth",
+            "length": 30,
+            "interval": 1,
+            "offset": 0
+          },
+          {
+            "type": "month",
+            "id": "mo-12",
+            "name": "Longnight",
+            "length": 30,
+            "interval": 1,
+            "offset": 0
+          }
+        ],
+        "leapDays": [],
+        "moons": [],
+        "eras": []
+      },
+      "seasonal": {
+        "seasons": [],
+        "offset": 0,
+        "type": "Periodic",
+        "displayColors": true,
+        "interpolateColors": true,
+        "weather": {
+          "enabled": false,
+          "seed": 1,
+          "tempUnits": "Imperial",
+          "windUnits": "Imperial",
+          "primaryWindDirection": "E",
+          "freezingPoint": 0
+        }
+      },
+      "locations": {
+        "locations": [],
+        "defaultLocation": ""
+      },
+      "events": [],
+      "categories": [],
+      "current": {
+        "year": 1203,
+        "month": 3,
+        "day": 14
+      },
+      "path": [
+        "campaigns/salt-road"
+      ],
+      "supportInlineEvents": false,
+      "inlineEventTag": "#inline-events",
+      "showIntercalarySeparately": true
+    }
+  ],
+  "configDirectory": null,
+  "dailyNotes": false,
+  "dateFormat": "YYYY-MM-DD",
+  "debug": false,
+  "defaultCalendar": "example-calendar",
+  "eventFrontmatter": false,
+  "eventPreview": false,
+  "exit": {
+    "saving": false,
+    "savingEvent": false,
+    "event": false,
+    "calendar": false
+  },
+  "inlineEventsTag": null,
+  "parseDates": false,
+  "syncBehavior": "Ask",
+  "paths": [
+    [
+      "campaigns/salt-road",
+      "example-calendar"
+    ]
+  ],
+  "version": {
+    "major": 2,
+    "minor": 1,
+    "patch": 0,
+    "beta": null
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/doyled-it/behind-the-screen/schemas/campaign.schema.json",
+  "title": "Behind the Screen campaign note frontmatter",
+  "description": "The campaign note, a folder note. Carries the stable bts-id that the site, the intake token and the publisher use.",
+  "type": "object",
+  "required": [
+    "bts-type",
+    "bts-id",
+    "bts-standard"
+  ],
+  "properties": {
+    "bts-type": {
+      "const": "campaign",
+      "description": "Note type. Always campaign here."
+    },
+    "bts-campaign": {
+      "$ref": "common.schema.json#/definitions/wikilink",
+      "description": "Quoted wikilink to the campaign note. Writers always set it."
+    },
+    "bts-visibility": {
+      "$ref": "common.schema.json#/definitions/visibility"
+    },
+    "aliases": {
+      "$ref": "common.schema.json#/definitions/aliases"
+    },
+    "tags": {
+      "$ref": "common.schema.json#/definitions/tags"
+    },
+    "bts-id": {
+      "$ref": "common.schema.json#/definitions/slug",
+      "description": "Stable campaign id. Renaming the note never changes it."
+    },
+    "bts-standard": {
+      "const": 1,
+      "description": "Vault standard major version."
+    },
+    "bts-system": {
+      "type": "string",
+      "description": "Advisory string, such as dnd5e-2024."
+    },
+    "bts-status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "paused",
+        "archived"
+      ]
+    },
+    "bts-calendar": {
+      "type": "string",
+      "description": "Name of the Calendarium calendar this campaign uses."
+    }
+  },
+  "patternProperties": {
+    "^bts-(?!(?:type|campaign|visibility|id|standard|system|status|calendar)$)": false
+  },
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/definitions/noBareType"
+    }
+  ]
+}

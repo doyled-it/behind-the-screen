@@ -1,0 +1,10 @@
+/* Tints Behind the Screen GM callouts so the DM can see what players will not. */
+.callout[data-callout="bts-gm"] {
+  --callout-color: 160, 60, 60;
+  --callout-icon: lucide-eye-off;
+  background-color: rgba(160, 60, 60, 0.12);
+}
+
+.callout[data-callout="bts-gm"] .callout-title {
+  color: rgb(160, 60, 60);
+}

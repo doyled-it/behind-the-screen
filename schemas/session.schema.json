@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/doyled-it/behind-the-screen/schemas/session.schema.json",
+  "title": "Behind the Screen session note frontmatter",
+  "description": "One session. bts-session is the ordering key.",
+  "type": "object",
+  "required": [
+    "bts-type",
+    "bts-campaign",
+    "bts-session"
+  ],
+  "properties": {
+    "bts-type": {
+      "const": "session",
+      "description": "Note type. Always session here."
+    },
+    "bts-campaign": {
+      "$ref": "common.schema.json#/definitions/wikilink",
+      "description": "Quoted wikilink to the campaign note. Writers always set it."
+    },
+    "bts-visibility": {
+      "$ref": "common.schema.json#/definitions/visibility"
+    },
+    "aliases": {
+      "$ref": "common.schema.json#/definitions/aliases"
+    },
+    "tags": {
+      "$ref": "common.schema.json#/definitions/tags"
+    },
+    "bts-session": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Session number, the ordering key."
+    },
+    "bts-status": {
+      "type": "string",
+      "enum": [
+        "planned",
+        "prepped",
+        "played"
+      ]
+    },
+    "bts-played": {
+      "$ref": "common.schema.json#/definitions/isoDate",
+      "description": "Real-world date the session was played."
+    },
+    "fc-date": {
+      "$ref": "common.schema.json#/definitions/inWorldDate"
+    },
+    "fc-end": {
+      "$ref": "common.schema.json#/definitions/inWorldDate"
+    },
+    "fc-calendar": {
+      "type": "string",
+      "description": "Calendarium calendar name. A single string; Calendarium calls trim() on it, so an array is unsupported."
+    },
+    "bts-steps-done": {
+      "$ref": "common.schema.json#/definitions/stringList",
+      "description": "Walkthrough step ids. Never published."
+    },
+    "bts-pcs-present": {
+      "$ref": "common.schema.json#/definitions/wikilinkList"
+    },
+    "bts-npcs": {
+      "$ref": "common.schema.json#/definitions/wikilinkList"
+    },
+    "bts-locations": {
+      "$ref": "common.schema.json#/definitions/wikilinkList"
+    },
+    "bts-threads": {
+      "$ref": "common.schema.json#/definitions/wikilinkList"
+    },
+    "bts-encounters": {
+      "$ref": "common.schema.json#/definitions/wikilinkList"
+    }
+  },
+  "patternProperties": {
+    "^bts-(?!(?:type|campaign|visibility|session|status|played|steps-done|pcs-present|npcs|locations|threads|encounters)$)": false
+  },
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/definitions/noBareType"
+    }
+  ]
+}

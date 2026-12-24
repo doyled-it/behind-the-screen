@@ -4,6 +4,10 @@ Guided pre-session and post-session walkthroughs for Dungeon Masters in Obsidian
 
 Early planning. See the [design](docs/superpowers/specs/2026-12-24-behind-the-screen-design.md) and the [roadmap](roadmap/roadmap.json).
 
+## Vault standard
+
+The [vault standard](docs/vault-standard.md) defines the folder layout and frontmatter the walkthroughs rely on. A [template vault](template-vault/) shows it in use.
+
 ## License
 
 AGPL-3.0-or-later. See [LICENSE](LICENSE).
