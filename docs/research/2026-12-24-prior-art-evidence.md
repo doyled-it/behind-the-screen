@@ -53,7 +53,7 @@ The private vault was read as the brief allows: `manifest.json` of each of 19 pl
 **Plugin metadata.**
 - `gh repo view <repo> --json stargazerCount,isArchived,licenseInfo,pushedAt,issues,latestRelease` for each repo in section 2 and for the competitors in report 3.6.
 - `gh api repos/<repo> --jq .open_issues_count` for RPG Manager (37 including pull requests; 34 issues by `gh repo view`), Campaign Codex (3), Fantasy Statblocks (72 including pull requests) and Initiative Tracker (24 including pull requests).
-- `gh release list -R <repo> -L 100` for RPG Manager, Campaign Codex, TTRPG Campaign Manager, Fantasy Statblocks and Initiative Tracker. Counts after the owner's versions: `gh release list -R Obsidian-TTRPG-Community/initiative-tracker -L 100` gave 15 releases after v13.0.10; the Fantasy Statblocks list gave 22 after v4.3.5 (4.4.0, 4.4.1, 4.4.2, 4.5.0, 4.6.0, nine 4.7.x, 4.8.0, 4.8.1, 4.9.0, 4.9.1, four 4.10.x).
+- `gh release list -R <repo> -L 100` for RPG Manager, Campaign Codex, TTRPG Campaign Manager, Fantasy Statblocks and Initiative Tracker. Counts after the owner's versions (the vault is about 31 months behind, 2024-05 to 2026-12): `gh release list -R Obsidian-TTRPG-Community/initiative-tracker -L 100` gave 15 releases after v13.0.10; the Fantasy Statblocks list gave 22 after v4.3.5 (4.4.0, 4.4.1, 4.4.2, 4.5.0, 4.6.0, nine 4.7.x, 4.8.0, 4.8.1, 4.9.0, 4.9.1, four 4.10.x).
 - `gh release view <tag> -R Obsidian-TTRPG-Community/initiative-tracker` for 13.0.19, 13.0.20, 13.0.21, 13.1.0, 13.1.1, 13.2.0, 13.2.1.
 - `gh api repos/<repo>/commits?per_page=30` for Fantasy Statblocks (last maintainer commit 2025-09-27, last non-bot commits 2026-01-21) and Initiative Tracker (author counts, Dec 2026).
 - `gh pr list -R Obsidian-TTRPG-Community/fantasy-statblocks --state open -L 100 --json number,author,createdAt,reviewDecision,comments`: 15 open pull requests, none with comments or a review decision.
@@ -106,4 +106,10 @@ Marked UNKNOWN in the report unless noted here.
 
 ## 7. Fact-check result
 
-Pending. To be recorded after the Sonnet fact-check worker returns.
+Worker `prior-art-factcheck` (claude-sonnet-5-5, medium) checked 43 claims against clones at the commits above and public `gh` reads on 2026-12-24. Full table: not committed (scratch file); summary here.
+
+- 39 confirmed (line numbers within 0 to 2 lines). Covered Initiative Tracker difficulty (10), Fantasy Statblocks (6), Calendarium and Dataview (5), issue and release claims in section 5, and competitor numbers in section 3. The summary table agrees with the body.
+- 1 wrong: report 5.3 said the vault was "19 months behind"; it is about 31 months (2024-05 to 2026-12). Fixed. The release counts (15 IT, 22 FS) were confirmed.
+- 3 partly wrong, all fixed: (a) 13.1.1 and 13.2.0 were dated 2026-12-14; they are 2026-12-09 and 2026-12-12; (b) the XP-per-CR table also holds a 0.25 key, so the "only 0.125 and 0.5" remark was reworded; (c) RPG Manager #365 asks whether the README Discord still exists, not whether the project is alive; the claim now says that and section 3.7 cites the release gap instead.
+- Also tightened: "closed on 2026-12-08 or later" became "closed on 2026-12-08".
+- Not checked by the fact-checker: Campaign Codex source lines, Jareika repos beyond star count, Wicked Creative and vault claims (the vault is off limits to the checker), the 3.6 scan table, and the wording of the 13.1.0 "six calculators" change note.
