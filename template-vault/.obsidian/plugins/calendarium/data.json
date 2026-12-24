@@ -181,12 +181,12 @@
       "events": [],
       "categories": [],
       "current": {
-        "year": 1402,
-        "month": 2,
+        "year": 1203,
+        "month": 3,
         "day": 14
       },
       "path": [
-        "campaigns/example-campaign"
+        "campaigns/salt-road"
       ],
       "supportInlineEvents": false,
       "inlineEventTag": "#inline-events",
@@ -211,7 +211,7 @@
   "syncBehavior": "Ask",
   "paths": [
     [
-      "campaigns/example-campaign",
+      "campaigns/salt-road",
       "example-calendar"
     ]
   ],
