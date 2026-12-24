@@ -33,11 +33,11 @@ The owner runs D&D campaigns from an Obsidian vault and a player site at dnd.doy
 
 The Obsidian community list already has campaign managers: RPG Manager, Campaign Codex, TTRPG Campaign Manager and the TTRPG Tools family. Behind the Screen differs on three points:
 
-- guided session walkthroughs rather than an entity database;
+- walkthroughs that write into the notes, plugins and calendar a DM already uses, before and after the session, rather than an entity database;
 - interoperating with the established plugins instead of replacing them;
 - the player-site link (intake, creator, spoiler-controlled publishing).
 
-The first build step checks the closest ones in depth so we don't rebuild what exists.
+The prior-art check (`docs/research/2026-12-24-prior-art.md`, issue #7) found one plugin with a guided prep flow: Strong Start, which keeps its state under a single `lazyCampaign` key and does not interoperate with the other plugins. The owner decided on 2026-12-24 that Behind the Screen supersedes it, with a one-time importer (`strong-start-import`). Whether to keep Fantasy Statblocks and Initiative Tracker or replace them waits on a test of their current versions.
 
 ## Approaches considered
 
