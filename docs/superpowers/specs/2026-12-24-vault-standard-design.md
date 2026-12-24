@@ -1,6 +1,6 @@
 # Vault standard: design
 
-Issue: doyled-it/behind-the-screen#8 (`vault-standard`). Date: 2026-12-24. Status: draft for gate D.
+Issue: doyled-it/behind-the-screen#8 (`vault-standard`). Date: 2026-12-24. Status: gate D passed 2026-12-24 (owner approved the design and all four decisions below).
 
 Inputs: the approved [design](2026-12-24-behind-the-screen-design.md) and the [prior-art report](../../research/2026-12-24-prior-art.md) (sections 3.2, 3.5, 4, 4.5, 4.6, 5.7, 8). Plugin facts below were re-checked against source at FS 4.10.3 (f248f4a), IT 13.2.1 (e3b7e08), CAL 2.1.0 (388d66d) and DV 0.5.68 (5ad0994).
 
@@ -153,10 +153,12 @@ The campaign note's `bts-standard` is `1`. Within a major version the standard i
 
 ## Decisions for the owner
 
-1. **Flag name.** `bts-visibility: players` (recommended) versus keeping the bare `visibility: players` from the design. The bare name conflicts with the prefix rule and with Campaign Codex.
-2. **Per-block hiding syntax.** The `bts-gm` callout (recommended: plain Markdown, visible to the DM, foldable) versus Player Facing Notes' `::pf` markers (which mark the player-visible part, the opposite polarity, and need that plugin's conventions).
-3. **One layout for all vaults.** Always `campaigns/<slug>/`, even for a single campaign (recommended: one code path, adding a second campaign never moves files) versus campaign notes at the vault root for single-campaign vaults.
-4. **Template ships plugin settings.** The template vault includes settings files for the three plugins so the two traps are off by default (recommended) versus shipping no `.obsidian/` plugin settings and relying on the guide.
+All four were put to the owner on 2026-12-24 and approved as recommended.
+
+1. **Flag name.** `bts-visibility: players`, not the bare `visibility: players` from the design. The bare name conflicts with the prefix rule and with Campaign Codex.
+2. **Per-block hiding syntax.** The `bts-gm` callout, not Player Facing Notes' `::pf` markers (opposite polarity, needs that plugin's conventions).
+3. **One layout for all vaults.** Always `campaigns/<slug>/`, even for a single campaign, so one code path serves every vault and adding a second campaign never moves files.
+4. **Template ships plugin settings.** The template vault includes settings files for the three plugins so the two traps are off by default.
 
 ## Calls I made (check these)
 
