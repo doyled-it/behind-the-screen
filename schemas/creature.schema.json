@@ -266,7 +266,7 @@
     }
   },
   "patternProperties": {
-    "^bts-(?!(?:type|campaign|visibility|type)$)": false
+    "^bts-(?!(?:type|campaign|visibility)$)": false
   },
   "allOf": [
     {

@@ -151,14 +151,14 @@ An in-world dated happening that is not a session.
 |---|---|
 | `bts-session` | quoted link to the session it is planned for |
 | `bts-difficulty` | `trivial`, `low`, `moderate`, `high` |
-| `bts-xp` | number |
+| `bts-xp` | number: the total XP of the creatures in the encounter block, with no count multiplier (the 2024 rules use none) |
 | `bts-party-level` | number |
 
 The body holds an Initiative Tracker `encounter` code block. Later issues may add keys.
 
 ### creature
 
-A Fantasy Statblocks note: `statblock: true` and `name`, plus the fields of its `Monster` interface (`cr`, `ac`, `hp`, `stats`, `traits`, `actions` and others). `bts-type: creature` is optional on a note that already has `statblock: true`; tools treat both the same. Keep creatures in `campaigns/<slug>/creatures/` (campaign homebrew) or `shared/creatures/`. Set the Fantasy Statblocks `paths` setting to include both.
+A Fantasy Statblocks note: `statblock: true` and `name`, plus the fields of its `Monster` interface (`cr`, `ac`, `hp`, `stats`, `traits`, `actions` and others). `bts-type: creature` is optional on a note that already has `statblock: true`; tools treat both the same. Keep creatures in `campaigns/<slug>/creatures/` (campaign homebrew) or `shared/creatures/`. Fantasy Statblocks indexes only notes whose path starts with an entry in its `paths` setting, and an NPC with stats is a creature note that lives under `npcs/`. Set `paths` to `campaigns` and `shared/creatures`, as the template vault does, so every creature note is indexed.
 
 ### table
 
@@ -187,7 +187,7 @@ Do not use these for our data.
 
 Calendarium keeps the calendar (months, weekdays, eras, current date) in its own `data.json`, not in notes. The standard stores no copy of the current date. A campaign's "now" is the `fc-end` of its latest played session, or its `fc-date` when there is no `fc-end`.
 
-Calendarium picks a note's calendar from `fc-calendar`, else from a calendar whose `path` is a prefix of the note's path, else the default calendar. The template vault binds its calendar to the campaign folder, so notes need no `fc-calendar`. In a vault where campaigns share or mix calendars, write `fc-calendar` on every dated note. Write one name; an array is not supported by Calendarium 2.1.0. Dates use the fixed `YYYY-MM-DD` form, with months counted from 1.
+Calendarium picks a note's calendar from `fc-calendar`, else from its top-level `paths` setting, a list of folder and calendar pairs matched by path prefix, else the default calendar. The template vault binds its calendar to the campaign folder through `paths`, so notes need no `fc-calendar`. In a vault where campaigns share or mix calendars, write `fc-calendar` on every dated note. Write one name; an array is not supported by Calendarium 2.1.0. Dates use the fixed `YYYY-MM-DD` form, with months counted from 1.
 
 ## Spoiler control
 
@@ -195,7 +195,7 @@ Calendarium picks a note's calendar from `fc-calendar`, else from a calendar who
 |---|---|
 | Private by default | `bts-visibility` is `gm` or `players`. A note is shared only when it is exactly `players`. Absent, `gm` or any other value means private. |
 | No inheritance | A folder, a campaign note or a session never makes other notes visible. Each note opts in. |
-| Hide a block | Write a callout of type `bts-gm`: `> [!bts-gm] Title`. The block ends where the quoted block ends. `> [!bts-gm]- Title` starts folded. The DM sees it in Obsidian; a publisher drops it. |
+| Hide a block | Write a callout of type `bts-gm`: `> [!bts-gm] Title`. The block ends where the quoted block ends. `> [!bts-gm]- Title` starts folded. The DM sees it in Obsidian; a publisher drops it. Write `bts-gm` callouts at the top level of the note, never nested inside another callout. A publisher must drop a callout of this type at any depth. |
 | Frontmatter | Private unless the publish issue allowlists a key. `bts-player`, `bts-steps-done`, `bts-lines` and `bts-veils` are never published. |
 | Leak risk | GM text outside a callout in a `players` note is published. The session template puts all GM material in one foldable `bts-gm` callout. |
 
@@ -230,13 +230,13 @@ Input for the one-time importer (`strong-start-import`). Strong Start keeps its 
 | Strong Start type | Standard type | Mapping |
 |---|---|---|
 | `campaign` | `campaign` | `id` becomes `bts-id` (the `c-` prefix dropped), `system` to `bts-system`, `status` to `bts-status`. Body sections are copied unchanged. |
-| `session` | `session` | `session` to `bts-session`, `date` to `bts-played`, `status` (prep or played) to `bts-status` (prepped or played), `stepsDone` to `bts-steps-done`, `npcs` and `locations` to `bts-npcs` and `bts-locations` for links (ad-hoc strings stay in the body), `monsters` to a body list. Secrets become the checklist above. |
+| `session` | `session` | `session` to `bts-session`, `date` to `bts-played`, `status` (prep or played) to `bts-status` (prepped or played), `stepsDone` to `bts-steps-done`, `npcs` and `locations` to `bts-npcs` and `bts-locations` for links (ad-hoc strings stay in the body), `monsters` to a body list. Secrets become the checklist above. A secret's reveal `note` is appended to its checklist line. An `archived` secret is not imported, which keeps it from carrying forward again. |
 | `session-zero` | `session-zero` | `lines` and `veils` to `bts-lines` and `bts-veils`. `done` ids become checked items in the body. |
 | `pc` | `pc` | `player` to `bts-player`, `role` to `bts-role`, `level` to `level`. |
 | `npc` | `npc` | `role`, `location`, `status` to `bts-role`, `bts-location`, `bts-status`. |
 | `location` | `location` | The `## Aspects` section is copied. |
 | `quest` | `thread` with `bts-kind: quest` | `status` open or done to `bts-status` open or resolved. |
-| `monster` | `creature` | `statblock: true`, `name`, `cr`, `ac`, `hp` from the Strong Start fields; `flavor` splits into `size` and `type` where it parses. The stat block in the body is kept. `role`, `dc`, `profBonus`, `attacks`, `damagePerAttack` and `features` have no standard key and stay in the body. |
+| `monster` | `creature` | `statblock: true`, `name`, `cr`, `ac`, `hp` from the Strong Start fields; `flavor` splits into `size` and `type` where it parses. The stat block in the body is kept. `role`, `dc`, `profBonus`, `attacks`, `damagePerAttack`, `damageDice`, `damageTypes`, `abilities`, `features` and `template` have no standard key. The importer writes them into a `## Strong Start fields` list in the body so nothing is lost. `name` comes from the note title, because Strong Start has no `name` field. |
 | `table` | `table` | `tableId` to `bts-table-id`. Rows are unchanged. |
 
 Every imported note also gets `bts-campaign`, from its `campaign` link.

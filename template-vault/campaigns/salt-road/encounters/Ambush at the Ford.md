@@ -2,8 +2,8 @@
 bts-type: encounter
 bts-campaign: "[[The Salt Road]]"
 bts-session: "[[Session 1]]"
-bts-difficulty: moderate
-bts-xp: 450
+bts-difficulty: high
+bts-xp: 800
 bts-party-level: 3
 ---
 

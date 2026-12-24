@@ -83,7 +83,7 @@ All keys optional unless marked required. Link values are quoted wikilinks. Date
 - **thread**: `bts-kind` (`quest | mystery | threat | hook | other`), `bts-status` (`open | dormant | resolved`), `bts-opened`, `bts-closed` (session links).
 - **loot**: `bts-status` (`unclaimed | held | used | lost`), `bts-holder` (link to a PC, NPC or location), `bts-found` (session link), `bts-value` (string), `bts-rarity` (string).
 - **event**: an in-world dated happening that is not a session. `fc-date` (required), `fc-end`, `fc-calendar`, `fc-display-name`, `fc-category`, `fc-description`, `bts-session` (link). `fc-ignore` is allowed.
-- **encounter**: `bts-session` (link, session it is planned for), `bts-difficulty` (`trivial | low | moderate | high`), `bts-xp` (number), `bts-party-level` (number). #20 to #22 may add keys. The body holds an Initiative Tracker `encounter` code block.
+- **encounter**: `bts-session` (link, session it is planned for), `bts-difficulty` (`trivial | low | moderate | high`), `bts-xp` (number, total creature XP with no count multiplier), `bts-party-level` (number). #20 to #22 may add keys. The body holds an Initiative Tracker `encounter` code block.
 - **creature**: Fantasy Statblocks frontmatter (`statblock: true`, `name`, `cr`, `ac`, `hp`, `stats`, `traits`, `actions` and the rest of the `Monster` interface). `bts-type: creature` is optional on a note that already has `statblock: true`; tools treat both as creatures.
 - **table**: `bts-table-id` (kebab id, defaults to the file name). Rows live in the body.
 
@@ -95,7 +95,7 @@ Enum values are lowercase. Readers accept other values and treat them as unknown
 
 ### Calendar
 
-The calendar itself (months, weekdays, eras, current date) is Calendarium's own `data.json`, not notes. The standard keeps one rule: no copy of the current date. The campaign's "now" is the `fc-end` of its latest played session (or `fc-date` if there is no `fc-end`). The template vault ships a starter Calendarium config bound to the campaign folder through its `path` setting, so notes resolve to the right calendar without `fc-calendar`. Vaults with several campaigns sharing one calendar or mixing calendars write `fc-calendar` on every dated note.
+The calendar itself (months, weekdays, eras, current date) is Calendarium's own `data.json`, not notes. The standard keeps one rule: no copy of the current date. The campaign's "now" is the `fc-end` of its latest played session (or `fc-date` if there is no `fc-end`). The template vault ships a starter Calendarium config bound to the campaign folder through its top-level `paths` setting, so notes resolve to the right calendar without `fc-calendar`. Vaults with several campaigns sharing one calendar or mixing calendars write `fc-calendar` on every dated note.
 
 ### Spoiler control
 
@@ -115,13 +115,13 @@ The approved design wrote the flag as `visibility: players`. This standard write
 | Strong Start type | Target | Key mapping |
 |---|---|---|
 | campaign | `campaign` | `id` becomes `bts-id` (`c-` prefix dropped, slugified), `system` to `bts-system`, `status` to `bts-status`. Body sections (pitch, truths, fronts, house rules) are copied unchanged. |
-| session | `session` | `session` to `bts-session`, `date` to `bts-played`, `status` (prep or played) to `bts-status` (prepped or played), `stepsDone` to `bts-steps-done`, `npcs`, `locations` to `bts-npcs`, `bts-locations` (links kept, ad-hoc strings stay in the body), `monsters` to a body list, `campaign` to `bts-campaign`. Secrets become the body checklist below. |
+| session | `session` | `session` to `bts-session`, `date` to `bts-played`, `status` (prep or played) to `bts-status` (prepped or played), `stepsDone` to `bts-steps-done`, `npcs`, `locations` to `bts-npcs`, `bts-locations` (links kept, ad-hoc strings stay in the body), `monsters` to a body list, `campaign` to `bts-campaign`. Secrets become the body checklist below; a secret's reveal `note` is appended to its line and an `archived` secret is not imported. |
 | session-zero | `session-zero` | `lines`, `veils` to `bts-lines`, `bts-veils`. `done` ids become checked `- [x]` items in the body. |
 | pc | `pc` | `player` to `bts-player`, `role` to `bts-role`, `level` to `level`. |
 | npc | `npc` | `role`, `location`, `status` to `bts-role`, `bts-location`, `bts-status`. |
 | location | `location` | `campaign` only. The `## Aspects` section is copied. |
 | quest | `thread` with `bts-kind: quest` | `status` open or done to `bts-status` open or resolved. |
-| monster | `creature` | A Fantasy Statblocks note: `statblock: true`, `name`, `cr`, `ac`, `hp` from the Strong Start fields; `flavor` splits into `size` and `type` where it parses. The rendered stat block in the body is kept. `role`, `dc`, `profBonus`, `attacks`, `damagePerAttack` and `features` have no standard key and stay in the body. |
+| monster | `creature` | A Fantasy Statblocks note: `statblock: true`, `name`, `cr`, `ac`, `hp` from the Strong Start fields; `flavor` splits into `size` and `type` where it parses. The rendered stat block in the body is kept. `role`, `dc`, `profBonus`, `attacks`, `damagePerAttack`, `damageDice`, `damageTypes`, `abilities`, `features` and `template` have no standard key; the importer keeps them in a `## Strong Start fields` list in the body. `name` comes from the note title. |
 | table | `table` | `tableId` to `bts-table-id`. Rows are unchanged. |
 
 Secrets: a session body section `## Secrets and clues` holds one task per secret, `- [ ] text ^s-1a2b3c`. The block id is the stable identity (replacing Strong Start's `id`), `[x]` means revealed, and carry-over copies unrevealed items forward with the same id. The section sits inside a `bts-gm` callout. This keeps the frontmatter flat and editable, and works without our plugin.
@@ -143,7 +143,7 @@ JSON Schema (draft-07) per note type in `schemas/`, with `common.schema.json` fo
 
 ### Template vault and fixtures
 
-- `template-vault/`: one example campaign with invented, setting-neutral notes (a session zero, two sessions, two PCs, three NPCs, three locations, two factions, three threads, two loot items, two events, one encounter, one homebrew creature), `_templates/` skeletons, and `.obsidian/` limited to plugin settings (Fantasy Statblocks `paths` and `autoParse`, Initiative Tracker `sync: true`, a starter Calendarium calendar bound by `path`) and the callout CSS snippet. No plugin binaries.
+- `template-vault/`: one example campaign with invented, setting-neutral notes (a session zero, two sessions, two PCs, three NPCs, three locations, two factions, three threads, two loot items, two events, one encounter, one homebrew creature), `_templates/` skeletons, and `.obsidian/` limited to plugin settings (Fantasy Statblocks `paths` and `autoParse`, Initiative Tracker `sync: true`, a starter Calendarium calendar bound to the campaign folder by its `paths` setting) and the callout CSS snippet. No plugin binaries.
 - `fixtures/interop/`: per plugin and pinned version, notes and settings files that must validate (and a few that must not), with a `versions.json` recording the pinned versions and source commits. Includes the two traps as failing cases.
 - `fixtures/vaults/multi-campaign/`: two campaigns in one vault with same-named session notes, to test campaign resolution and the path-form links.
 
