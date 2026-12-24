@@ -40,7 +40,7 @@ _templates/                note skeletons
 
 | Item | Rule |
 |---|---|
-| `bts-campaign` | Quoted wikilink to the campaign note. Required on every note except `campaign`. Optional on creature notes in `shared/creatures/`. |
+| `bts-campaign` | Quoted wikilink to the campaign note. Required on every note except `campaign`. Optional on creature and table notes under `shared/`, which belong to no campaign. |
 | `bts-id` | On the campaign note. A lowercase kebab slug that never changes. The site, the intake token and the publisher use it, so renaming the note breaks nothing. |
 | Reader resolution | `bts-campaign`, else the nearest ancestor folder holding a campaign note, else the only campaign in the vault. |
 | Writer rule | Always write `bts-campaign`. |

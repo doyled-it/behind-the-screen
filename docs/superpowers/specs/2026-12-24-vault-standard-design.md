@@ -48,7 +48,7 @@ Give every Behind the Screen feature one agreed shape for campaign notes, so the
 ### Identity and campaign tie
 
 - Every note the standard covers carries `bts-type`. A note without `bts-type` is not ours and tools leave it alone (SRD spell and bestiary notes, maps, handouts).
-- Every note except `campaign` carries `bts-campaign: "[[Campaign note name]]"`. Creature notes in a shared bestiary may omit it (see Creatures).
+- Every note except `campaign` carries `bts-campaign: "[[Campaign note name]]"`. Creature and table notes under `shared/` belong to no campaign and may omit it.
 - The campaign note has a stable `bts-id` (a lowercase kebab slug). The site, the intake token and the publisher refer to a campaign by that id, so renaming the note never breaks them.
 - Reader rule (lenient): resolve the campaign from `bts-campaign`; if absent, from the nearest ancestor folder holding a campaign note; if absent and the vault holds exactly one campaign, that one. Writer rule (strict): always write `bts-campaign`.
 - Obsidian rewrites frontmatter links on rename. Same-named notes in different campaigns (for example two notes called `Session 1`) are legal; plugins write links with Obsidian's link generator, which adds a path when a name is ambiguous. People writing links by hand in a multi-campaign vault use the path form.
