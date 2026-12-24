@@ -12,6 +12,7 @@ Companion to [2026-12-24-prior-art.md](2026-12-24-prior-art.md). All reads and q
 | 4 Owner's vault plugins | Level 2 lead | claude-sonnet-5-5, high |
 | Report and edit pass | Level 2 lead | claude-sonnet-5-5, high |
 | Fact-check | Level 3 worker `prior-art-factcheck` | claude-sonnet-5-5, medium (result in section 7) |
+| Scratch test of current IT and FS (report 5.7) | Level 3 worker `prior-art-scratch-test` | claude-sonnet-5-5, medium (method in section 8) |
 
 The lead read both workers' notes in full, corrected the gaps it found (Strong Start was missing from part 1; Initiative Tracker's December 2026 calculator work was found during part 2), and re-ran counts it quoted (open pull requests, release counts) before writing.
 
@@ -92,7 +93,7 @@ Marked UNKNOWN in the report unless noted here.
 9. Whether Calendarium accepts a JavaScript Date from an unquoted ISO `fc-date`; whether `fc-calendar` accepts arrays (the docs say yes, the source calls `.trim()`).
 10. Whether any other plugin uses a `bts-` prefix: not searched exhaustively.
 11. Which Initiative Tracker bug fixes landed in which release: closure dates and release notes were used; no fix was tested.
-12. Whether the owner is the person behind Wicked Creative Systems ("Bananafest Destiny" in the manifest): the manifests do not say. The report treats the plugins as third-party.
+12. Resolved: the owner confirmed on 2026-12-24 (through level 1) that the Wicked Creative Systems plugins are not their own work. Earlier this was UNKNOWN.
 13. Whether Fantasy Statblocks can import a layout from a file we ship (the data.json shape is known; the import route was not read).
 14. Commit dates for the Wicked Creative, Player Facing Notes, OneDnD and DM Compendium clones were not recorded.
 15. All "chunks" cost figures in report 5.5 are the lead's estimates, not measurements.
@@ -113,3 +114,23 @@ Worker `prior-art-factcheck` (claude-sonnet-5-5, medium) checked 43 claims again
 - 3 partly wrong, all fixed: (a) 13.1.1 and 13.2.0 were dated 2026-12-14; they are 2026-12-09 and 2026-12-12; (b) the XP-per-CR table also holds a 0.25 key, so the "only 0.125 and 0.5" remark was reworded; (c) RPG Manager #365 asks whether the README Discord still exists, not whether the project is alive; the claim now says that and section 3.7 cites the release gap instead.
 - Also tightened: "closed on 2026-12-08 or later" became "closed on 2026-12-08".
 - Not checked by the fact-checker: Campaign Codex source lines, Jareika repos beyond star count, Wicked Creative and vault claims (the vault is off limits to the checker), the 3.6 scan table, and the wording of the 13.1.0 "six calculators" change note.
+
+## 8. Scratch test of Initiative Tracker 13.2.1 and Fantasy Statblocks 4.10.3 (report section 5.7)
+
+Run 2026-12-24 after the owner asked to test before deciding. Level 3 worker `prior-art-scratch-test`, claude-sonnet-5-5, medium. The raw results table and screenshots stay in the lead's scratchpad and are not committed. Findings in the report are generic: no vault note text, creature, NPC or player names, or setting values.
+
+**Method.**
+- The vault was copied with `rsync`, excluding `.git` and `.obsidian/workspace*`, into a scratchpad folder outside the real vault. In the copy only: a 68 MB code index folder was removed, and `community-plugins.json` was set to the two plugins under test (the other 17 off).
+- Release assets (`main.js`, `manifest.json`, `styles.css`) came from `gh release download` (tags `13.2.1` and `4.10.3`, without `v`) into empty directories, were checked (manifest versions 13.2.1 and 4.10.3), then copied over the old plugin folders in the copy. Nothing downloaded was built or run.
+- Obsidian was launched from the roadmap skill's sandbox block: `env -i HOME=<scratch>` with the HOME check, a stamp, and a final `find` of the real home. The profile was `--user-data-dir=<scratch>/obsidian-profile`, with `obsidian.json` pre-seeded to register the copy. The window title showed Obsidian 1.15.0 (the owner's own instance is 1.15.1).
+- Three changes to the block were needed. (1) `--use-mock-keychain --password-store=basic`: without them the scratch home has no login keychain, the app hangs on the loading screen, and macOS shows "A keychain cannot be found to store Obsidian Key" on the owner's screen. That dialog did appear for the owner during the first launches (reported by level 1 and fixed at once). (2) `TMPDIR`, `USER` and `LANG` added to the `env -i` line, with `HOME` unchanged. (3) `--remote-debugging-port` bound to 127.0.0.1 plus flags against background throttling, so the instance could be driven over the DevTools protocol, because synthetic clicks into a background window did not land. `--restore-window` was refused (it would have taken the owner's screen).
+- The owner's running instance was never targeted. Every sandboxed instance's command line showed the scratch `--user-data-dir`.
+- Limits: no real mouse or keyboard events. State changes went through the plugins' own objects (`saveSettings`, `saveMonster`, `executeCommandById`) or DOM clicks on their buttons.
+
+**Real-home change listing.** The sandbox block's `find "$HOME" -newer <stamp>` ran after each of 13 launches (including the ones that hung). The home directory is busy with other tools, so raw listings were 8k to 15k lines, mostly container volume paths. The only paths mentioning Obsidian were the caches of the owner's own running Obsidian (the GPU, Dawn and Local Storage files under the real Obsidian profile folder, which that instance writes continuously) and git files of a separate vault of the owner's, written by that instance's git plugin. There was no `Saved Application State` or `Library/Logs` entry for Obsidian. Verdict: no file under the real home is attributable to the sandboxed instances; the real-profile cache writes cannot be proven unrelated from modification times alone, but each sandboxed instance ran with the scratch profile. The final launch's `find` was stopped early because it was slow on the container volumes, after its listing was written and after the instance had quit.
+
+**Real vault check.** `find <real vault> -newer <stamp taken before the first launch> -not -path '*/.git/*'` returned 0 lines.
+
+**Cleanup.** The instance was quit with `Browser.close` over its own debugging port. No process with `obsidian-profile` in its command line remained. The scratch vault copy, an empty throwaway vault and all 13 scratch home directories were deleted, and a scan of the temp directory for `obsidian-profile` found nothing.
+
+**Not tested, so UNKNOWN.** Mobile and Obsidian Sync behaviour, the layout editor's text fields (FS#535), hover previews (IT#339), players read from note frontmatter, the SRD bestiary lookup (the vault turns it off), the "Roll HP" setting through the UI. Whether an upstream issue exists for Initiative Tracker's `sync` default: we found none by title scan.
