@@ -15,7 +15,7 @@
 - Our keys carry a `bts-` prefix; never a bare `type` except on creature notes (`statblock: true`).
 - Dates are quoted `YYYY-MM-DD` strings; links are quoted wikilinks; omit empty values; keys are lowercase kebab-case.
 - `bts-visibility` is `gm` or `players`; absent or any other value is private; no inheritance; block hiding is a `> [!bts-gm]` callout.
-- Pinned plugins: Fantasy Statblocks 4.10.3 (f248f4a), Initiative Tracker 13.2.1 (e3b7e08), Calendarium 2.1.0 (388d66d), Dataview 0.5.68 (5ad0994). Source clones are under `/private/tmp/claude-501/s/366052297435/scratchpad/src/{fs,it,cal,dv}`.
+- Pinned plugins: Fantasy Statblocks 4.10.3 (f248f4a), Initiative Tracker 13.2.1 (e3b7e08), Calendarium 2.1.0 (388d66d), Dataview 0.5.68 (5ad0994). Read them from shallow clones at the pinned commits.
 - Public repo. No em or en dashes. All content invented and setting-neutral. Nothing from the owner's private vault.
 - No plugin binaries, no new dependencies, no build files in the repo.
 
