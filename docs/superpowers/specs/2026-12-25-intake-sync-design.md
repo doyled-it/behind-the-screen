@@ -125,8 +125,8 @@ The success panel adds one sentence from the reply's `stored` flag: either "A co
 
 1. `wrangler d1 create dnd-intake`, then put the returned id in `wrangler.toml` under the commented `[[d1_databases]]` block and uncomment it.
 2. `wrangler d1 migrations apply dnd-intake --remote`.
-3. `npx tsx scripts/intake-keys.ts keygen`, then `wrangler pages secret put INTAKE_SIGNING_KEY --project-name dnd` with the private JWK.
-4. `npx tsx scripts/intake-keys.ts token the-dungeon-games --pub <public JWK file>`, run the printed SQL with `wrangler d1 execute dnd-intake --remote --command ...`, and give the DM the connection string.
+3. `npm run intake:keys -- keygen`, then `wrangler pages secret put INTAKE_SIGNING_KEY --project-name dnd` with the private JWK.
+4. `npm run intake:keys -- token the-dungeon-games --pub <public JWK file>`, run the printed SQL with `wrangler d1 execute dnd-intake --remote --command ...`, and give the DM the connection string.
 5. Add a Cloudflare rate limiting rule on `/the-dungeon-games/intake/api/pull` and `/ack`.
 6. `npm run deploy`.
 
@@ -150,3 +150,17 @@ Challenges.
 Concessions: the throttle is per campaign, not per client, so a flood of bad tokens fills the failure counter; it cannot lock out a valid token. The dashboard rate limit rule is the real brake.
 
 Revised recommendation: unchanged.
+
+## Implementation notes (deviations found while building)
+
+- Miniflare 5 changed its option shape, so the site's local D1 tests go through `convertV4MiniflareOptions`.
+- The site keeps a minimal `D1Database` type of its own instead of pulling in the Workers types package.
+- Local `wrangler d1 migrations apply --local` needs a throwaway config while the binding is commented out in `wrangler.toml`.
+- A failed token for an unknown campaign counts against a shared `_unknown` throttle bucket, so campaign names cannot be probed through response differences.
+- A throttled attempt gets 429 with its own message. A valid token is checked first and always passes, so a flood of bad tokens cannot lock the DM out.
+- The lazy purge also deletes `auth_failures` rows older than 6 hours.
+- `pcNotePath` treats only paths in the same pull as taken; a path that already exists in the vault becomes a conflict, not a renamed note.
+- Obsidian `SecretStorage` has no delete call, so Remove writes an empty secret.
+- A failed apply returns no ids to acknowledge.
+- Token storage lives in `src/ui/intake-connection.ts`, outside `src/core/`, because it needs the Obsidian API.
+- Screen check (S): the pull modal was driven in a sandboxed Obsidian against a local mock site. Four records gave 2 create, 1 conflict with a diff, 1 rejected (bad signature). Apply without Replace wrote two notes, kept the conflicting note, and acknowledged only the two written ids. A hostile payload (links, embeds, tags, template syntax, a fake frontmatter fence, a code span) came out as inert text.
