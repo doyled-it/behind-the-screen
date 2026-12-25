@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   addSecrets,
@@ -172,5 +173,27 @@ describe("setOpenSection", () => {
   it("keeps CRLF", () => {
     const out = setOpenSection(session2.replace(/\n/g, "\r\n"), "Recap", "Hi");
     expect(out).not.toMatch(/[^\r]\n/);
+  });
+});
+
+function walk(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const full = join(dir, name);
+    return statSync(full).isDirectory() ? walk(full) : [full];
+  });
+}
+
+describe("no-op body edits", () => {
+  it("return every template-vault note byte-identical", () => {
+    const files = walk("template-vault").filter((f) => f.endsWith(".md"));
+    expect(files.length).toBeGreaterThan(10);
+    for (const file of files) {
+      const text = readFileSync(file, "utf8");
+      expect(appendToSection(text, "Log", [])).toBe(text);
+      expect(appendToSection(text, "Log", ["", "  "])).toBe(text);
+      expect(setOpenSection(text, "Recap", "")).toBe(text);
+      expect(addSecrets(text, [])).toBe(text);
+      expect(tickSecrets(text, [])).toBe(text);
+    }
   });
 });

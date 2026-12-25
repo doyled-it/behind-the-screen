@@ -126,6 +126,46 @@ describe("undoJournal", () => {
   });
 });
 
+class FailingVault extends InMemoryWritableVault {
+  writes = 0;
+  constructor(
+    files: Record<string, string>,
+    private readonly failOn: number,
+    private readonly failRollback = false,
+  ) {
+    super(files);
+  }
+  private tick(): void {
+    this.writes++;
+    if (this.writes === this.failOn) throw new Error("disk went away");
+  }
+  override create(path: string, text: string): Promise<void> {
+    this.tick();
+    return super.create(path, text);
+  }
+  override modify(path: string, expectedBefore: string, after: string): Promise<void> {
+    if (this.failRollback && this.writes >= this.failOn) {
+      return Promise.reject(new Error("rollback refused"));
+    }
+    this.tick();
+    return super.modify(path, expectedBefore, after);
+  }
+}
+
+describe("applyChangeSet partial failure", () => {
+  it("rolls back files already written and reports the failing path as stale", async () => {
+    const vault = new FailingVault(START, 2);
+    const res = await applyChangeSet(vault, set());
+    expect(res).toEqual({ ok: false, stale: ["c.md"] });
+    expect(vault.snapshot()).toEqual(START);
+  });
+
+  it("throws an error naming the file when the rollback itself fails", async () => {
+    const vault = new FailingVault(START, 2, true);
+    await expect(applyChangeSet(vault, set())).rejects.toThrow(/a\.md/);
+  });
+});
+
 describe("InMemoryWritableVault", () => {
   it("rejects create on an existing path and modify on a mismatch", async () => {
     const vault = new InMemoryWritableVault(START);

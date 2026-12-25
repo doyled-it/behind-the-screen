@@ -101,7 +101,19 @@ export async function findStale(vault: WritableVault, set: ChangeSet): Promise<s
   return stale;
 }
 
-/** Apply every change, or none when any path is stale. Returns the journal for undo. */
+/** Undo the writes of a failed apply, newest first. Throws an error naming a file that cannot be restored. */
+async function rollBack(vault: WritableVault, written: JournalFile[]): Promise<void> {
+  for (const file of [...written].reverse()) {
+    try {
+      if (file.kind === "create") await vault.remove(file.path);
+      else await vault.modify(file.path, file.after, file.before ?? "");
+    } catch {
+      throw new Error(`Could not restore ${file.path} after a failed write. Check that note.`);
+    }
+  }
+}
+
+/** Apply every change, or none when any path is stale or a write fails. Returns the journal for undo. */
 export async function applyChangeSet(
   vault: WritableVault,
   set: ChangeSet,
@@ -111,13 +123,18 @@ export async function applyChangeSet(
   if (stale.length > 0) return { ok: false, stale };
   const files: JournalFile[] = [];
   for (const change of set.changes) {
-    if (change.kind === "create") {
-      await vault.create(change.path, change.after);
-      files.push({ path: change.path, kind: "create", after: change.after });
-    } else {
-      const before = change.before ?? "";
-      await vault.modify(change.path, before, change.after);
-      files.push({ path: change.path, kind: "modify", before, after: change.after });
+    try {
+      if (change.kind === "create") {
+        await vault.create(change.path, change.after);
+        files.push({ path: change.path, kind: "create", after: change.after });
+      } else {
+        const before = change.before ?? "";
+        await vault.modify(change.path, before, change.after);
+        files.push({ path: change.path, kind: "modify", before, after: change.after });
+      }
+    } catch {
+      await rollBack(vault, files);
+      return { ok: false, stale: [change.path] };
     }
   }
   return { ok: true, journal: { at: now().toISOString(), label: set.label, files } };
