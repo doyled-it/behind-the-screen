@@ -23,14 +23,20 @@ export const FRONTMATTER_ALLOWLIST: Record<string, readonly string[]> = {
 /** The note types a bundle may hold, in the order the bundle sorts them. */
 export const BUNDLE_TYPES: readonly string[] = Object.keys(FRONTMATTER_ALLOWLIST);
 
-const MAX_VALUE_LENGTH = 200;
+export const MAX_VALUE_LENGTH = 200;
+/** C0 controls, DEL, zero width and direction marks, bidi embeddings and isolates, and the BOM. */
 // eslint-disable-next-line no-control-regex -- the point is to match control characters
-const CONTROL = /[\u0000-\u001f\u007f]/;
+const CONTROL = /[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/;
+
+/** The rule for every string in a bundle: 200 characters at most, no control or bidi characters. */
+export function isSafeText(value: string): boolean {
+  return value.length <= MAX_VALUE_LENGTH && !CONTROL.test(value);
+}
 
 function allowedValue(value: unknown): FrontmatterValue | undefined {
   if (typeof value === "number") return Number.isFinite(value) ? value : undefined;
   if (typeof value !== "string") return undefined;
-  if (value.trim() === "" || value.length > MAX_VALUE_LENGTH || CONTROL.test(value)) {
+  if (value.trim() === "" || !isSafeText(value)) {
     return undefined;
   }
   return value;

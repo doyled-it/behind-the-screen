@@ -442,6 +442,45 @@ describe("buildExport refusals", () => {
     expect(text).toContain("PUBLIC-maro");
   });
 
+  it.each([
+    ["a name over 200 characters", `Demo ${"x".repeat(200)}`],
+    ["a name with a control character", "Demo\u0007bell"],
+    ["a name with a bidi override", "Demo\u202Egnp"],
+    ["a name with a zero width space", "Demo\u200Bx"],
+    ["a name with a byte order mark", "Demo\uFEFFx"],
+  ])("refuses a campaign with %s", async (_label, name) => {
+    const file = `c/${name}.md`;
+    const vault = new InMemoryVault({ [file]: campaignNote("bts-publish: true\n") });
+    const { bundle, report } = await buildExport(vault, file);
+    expect(bundle).toBeNull();
+    expect(report.refusal).toBe("unsafe-name");
+  });
+
+  it.each([
+    ["longer than 200 characters", "N".repeat(201)],
+    ["with a control character", "Bell\u0007"],
+    ["with a bidi isolate", "Rev\u2066x"],
+    ["with a left-to-right mark", "Mark\u200Ex"],
+  ])("leaves out a note whose title is %s", async (_label, title) => {
+    const vault = new InMemoryVault({
+      "c/Demo.md": campaignNote("bts-publish: true\n"),
+      ...npc(title),
+      ...npc("Wren"),
+    });
+    const { bundle, report } = await buildExport(vault, "c/Demo.md");
+    expect(report.excluded).toEqual([{ path: `c/${title}.md`, reason: "failed-self-check" }]);
+    expect(bundle!.notes.map((n) => n.title)).toEqual(["Demo", "Wren"]);
+  });
+
+  it("keeps a campaign name and title of exactly 200 characters", async () => {
+    const name = "D".repeat(200);
+    const vault = new InMemoryVault({
+      [`c/${name}.md`]: campaignNote("bts-publish: true\n"),
+    });
+    const { bundle } = await buildExport(vault, `c/${name}.md`);
+    expect(bundle!.campaign.name).toBe(name);
+  });
+
   it("exports only the requested campaign when two opt in", async () => {
     const vault = new InMemoryVault({
       "a/Alpha.md": campaignNote("bts-publish: true\n", "alpha"),

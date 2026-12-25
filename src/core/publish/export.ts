@@ -2,7 +2,7 @@ import { findCampaigns, resolveCampaign, type Campaign } from "../campaigns";
 import { FRONTMATTER_BLOCK, parseNote, type ParsedNote } from "../frontmatter";
 import { indexFromSources, isIndexablePath, type NoteEntry } from "../note-index";
 import type { VaultAdapter } from "../vault-adapter";
-import { BUNDLE_TYPES, pickFrontmatter } from "./allowlist";
+import { BUNDLE_TYPES, isSafeText, pickFrontmatter } from "./allowlist";
 import { cleanup, rewriteLinks, selfCheck, type LinkContext, type LinkTarget } from "./links";
 import type { ExcludedNote, ExportReport, IncludedNote } from "./report";
 import { sanitizeBody } from "./strip";
@@ -25,7 +25,6 @@ const STRUCTURAL_KEYS: ReadonlySet<string> = new Set([
   "bts-campaign",
   "bts-visibility",
 ]);
-const ADVISORY_MAX = 200;
 const BATCH = 64;
 
 /** The file name of a bundle. */
@@ -75,11 +74,8 @@ function isOptedIn(text: string, frontmatter: Record<string, unknown>): boolean 
 }
 
 function advisory(value: string | undefined): string | undefined {
-  if (value === undefined || value.length > ADVISORY_MAX || selfCheck(value) !== null) {
-    return undefined;
-  }
-  // eslint-disable-next-line no-control-regex -- the point is to match control characters
-  return /[\u0000-\u001f\u007f]/.test(value) ? undefined : value;
+  if (value === undefined || !isSafeText(value) || selfCheck(value) !== null) return undefined;
+  return value;
 }
 
 interface Source {
@@ -182,6 +178,7 @@ function render(
   const linked = rewriteLinks(stripped.text, { sourcePath: candidate.path, resolve });
   const markdown = cleanup(linked.text);
   if (selfCheck(markdown) !== null || selfCheck(candidate.title) !== null) return null;
+  if (!isSafeText(candidate.title)) return null;
 
   const picked = pickFrontmatter(candidate.type, candidate.frontmatter);
   const frontmatter: Record<string, FrontmatterValue> = {};
@@ -264,7 +261,9 @@ export async function buildExport(
   }
   if (campaign.missingId || !SLUG.test(campaign.id)) return refused(campaign, "missing-id");
   if (campaign.duplicateId) return refused(campaign, "duplicate-id");
-  if (selfCheck(campaign.name) !== null) return refused(campaign, "unsafe-name");
+  if (!isSafeText(campaign.name) || selfCheck(campaign.name) !== null) {
+    return refused(campaign, "unsafe-name");
+  }
 
   const inFolder = (path: string): boolean =>
     campaign.folder === "" || path.startsWith(`${campaign.folder}/`);
