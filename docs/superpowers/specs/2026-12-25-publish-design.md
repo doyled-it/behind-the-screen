@@ -131,7 +131,20 @@ Concessions: the allowlist is small, which is a product cost (no HP, no AC, no s
 
 ## Screen gate (S)
 
-To be filled in after the site build: screenshots at desktop and phone widths for the campaigns index, a campaign home and a note page, light theme only (the site has no dark theme), with the result of each check.
+Run on 2026-12-25 by the lead. The site was built from the golden bundle (`fixtures/publish/lantern-coast.bundle.json`, copied into a scratch `bundles/` folder that was removed afterwards), served from `dist/` with `python3 -m http.server` on 127.0.0.1 under `env -i HOME=<scratch>`, and viewed in Orca's browser. Nothing was deployed and Cloudflare was not touched. The site has no dark theme, so only the light theme was checked.
+
+| Check | Result |
+|---|---|
+| Campaigns index at 375 px (`publish-screens/phone-index.png`) | Pass. One card, readable, no horizontal scroll (scroll width 375). |
+| Campaign home at 1200 px (`publish-screens/desktop-home.png`) | Pass. Breadcrumb, one h1, notes grouped by type, sessions in order with dates. |
+| Note page at 1200 px (`publish-screens/desktop-note.png`) | Pass. Metadata card, headings, internal and external links, a quoted callout. Dropped links leave plain gaps only. |
+| Note page at 375 px (`publish-screens/phone-note.png`) | Pass. Metadata card stacks, text wraps, no horizontal scroll. |
+| Scroll width equals client width on index, home, a session and an event at 375 px | Pass. |
+| Private markers | No `SECRET` string in any of the 20 built pages (also asserted by `test/publish-golden.test.ts`). |
+
+Defect found and fixed during the check: a note body that opens with its own title as a level 1 heading repeated the title under the page h1. The site now drops that first heading when it equals the title.
+
+Left for the owner: a look at the visual design (type scale, colour, the empty gaps where a link was dropped). A later issue (site hub) integrates these pages into the hub navigation.
 
 ## Gates
 
