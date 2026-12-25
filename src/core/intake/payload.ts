@@ -40,9 +40,16 @@ const INTS = {
   age: [1, 999],
 } as const;
 
-/** Collapse every run of whitespace (newlines included) to one space and trim. */
-function flatten(text: string): string {
-  return text.replace(/\s+/g, " ").trim();
+// Characters with no visible glyph or that reorder text: NEL, soft hyphen, Arabic letter mark, Mongolian
+// vowel separator, zero-width and directional marks and overrides, word joiner and invisible operators,
+// deprecated format controls, directional isolates, the byte order mark and the tag block. They can
+// spoof what the DM reads or make two file names look the same.
+export const INVISIBLE =
+  /[\u0085\u00AD\u061C\u180E\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF\u{E0000}-\u{E007F}]/gu;
+
+/** Drop invisible characters, collapse every run of whitespace (newlines included) to one space and trim. */
+export function flatten(text: string): string {
+  return text.replace(INVISIBLE, "").replace(/\s+/g, " ").trim();
 }
 
 /**

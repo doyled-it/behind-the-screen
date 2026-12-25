@@ -1,21 +1,11 @@
 import { stringify } from "yaml";
 import type { Campaign } from "../campaigns";
+import { flatten, INVISIBLE } from "./payload";
 import type { IntakeCharacter } from "./types";
 
 const ESCAPE = /[\\`*_[\]<>#|~$%{}=^!]/g;
 const NAME_MAX = 80;
 const RESERVED = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\..*)?$/i;
-
-// Characters with no visible glyph or that reorder text: NEL, soft hyphen, Arabic letter mark, Mongolian
-// vowel separator, zero-width and directional marks and overrides, word joiner and invisible operators,
-// directional isolates, and the byte order mark. They can spoof what the DM reads or make two file
-// names look the same.
-const INVISIBLE =
-  /[\u0085\u00AD\u061C\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]/g;
-
-function flatten(text: string): string {
-  return text.replace(INVISIBLE, "").replace(/\s+/g, " ").trim();
-}
 
 /**
  * Make player text safe for one line of Markdown body: whitespace flattened, and every character

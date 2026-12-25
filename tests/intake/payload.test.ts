@@ -27,6 +27,17 @@ describe("parsePayload", () => {
     }
   });
 
+  it("removes invisible and directional characters so the dry run shows what the note will hold", () => {
+    const r = parsePayload(
+      text({ ...base, character: "Ev\u202Eil\u200B\u206A\u{E0041}Name", bond: "a\u2066b" }),
+    );
+    expect(r.ok).toBe(true);
+    if (r.ok) {
+      expect(r.value.character).toBe("EvilName");
+      expect(r.value.bond).toBe("ab");
+    }
+  });
+
   it("rejects extra and missing keys and a wrong version", () => {
     expect(parsePayload(text({ ...base, spark: "x" })).ok).toBe(false);
     expect(parsePayload(text({ ...base, secret: "x" })).ok).toBe(false);
