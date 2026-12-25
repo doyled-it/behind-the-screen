@@ -1,0 +1,44 @@
+/*
+Behind the Screen styles. Use Obsidian CSS variables (for example var(--text-normal)).
+No custom fonts.
+*/
+
+.bts-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-2-2);
+}
+
+.bts-status-icon {
+  display: inline-flex;
+}
+
+.bts-status-icon .svg-icon {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+.bts-status-clickable {
+  cursor: pointer;
+}
+
+.bts-status-clickable:hover {
+  color: var(--text-normal);
+}
+
+.bts-status-clickable:focus-visible {
+  outline: 2px solid var(--background-modifier-border-focus);
+  outline-offset: -2px;
+  border-radius: var(--radius-s);
+}
+
+.bts-suggest-current {
+  margin-left: var(--size-4-2);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.bts-suggest-folder {
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}

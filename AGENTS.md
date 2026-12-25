@@ -1,0 +1,51 @@
+# Agent instructions
+
+Behind the Screen is an Obsidian plugin for Dungeon Masters, plus the vault standard it relies on. The plugin lives at the repo root. See `docs/vault-standard.md` for the vault format and `docs/superpowers/plans/` for the current plan.
+
+## Layout
+
+```
+manifest.json  versions.json  package.json  esbuild.config.mjs  tsconfig.json
+eslint.config.mjs  vitest.config.ts  styles.css  .nvmrc
+.github/workflows/ci.yml
+src/main.ts                  plugin entry (thin, uses the Obsidian API)
+src/core/                    pure code, no obsidian import
+src/ui/                      campaign picker modal, status bar
+tests/helpers/               InMemoryVault, NodeFsVault
+tests/mocks/obsidian.ts      minimal stand-in for the obsidian module
+tests/**/*.test.ts
+schemas/                     JSON Schemas, the single source for note frontmatter
+template-vault/  fixtures/   sample data read by tests
+```
+
+## Commands
+
+- `npm ci` to install, `npm run dev` to watch-build, `npm run build` to typecheck and bundle.
+- `npm test`, `npm run lint`, `npm run typecheck`, `npm run format:check`.
+
+Run lint, typecheck, test and build before claiming work is done.
+
+## Campaign selection
+
+`src/core/campaigns.ts` finds campaign notes (`bts-type: campaign`) in a note index and resolves a note to its campaign by the standard's reader rule: `bts-campaign` link, else nearest ancestor folder, else the only campaign. `getActiveCampaign` picks the active one: the only campaign automatically, otherwise the stored `activeCampaignId`, and none when that id no longer exists (the stored id is kept, not cleared). The plugin indexes from `metadataCache` after `onLayoutReady` and refreshes on `resolved`, `changed`, `deleted` and rename (debounced). The command `select-campaign` and the status bar item share one `FuzzySuggestModal`. Keep logic in core; `src/ui/` only wires Obsidian.
+
+## Rules
+
+- Code in `src/core/` never imports `obsidian`. Read the vault through `VaultAdapter`.
+- The files in `schemas/` are the single source of truth. Code imports them; it does not copy them.
+- Write tests first (red, green, refactor).
+- No em dashes in code, comments, docs or commit messages.
+- The repo is public: no private paths, private vault content or credentials.
+- Use Conventional Commits.
+- Do not push or merge without explicit authorisation.
+
+## Validator
+
+`src/core/validator.ts` lints notes against the schemas in `schemas/` (loaded in `src/core/schemas.ts`). It never throws and never blocks reading.
+
+- `validateNote(path, text): NoteReport` and `validateVault(vault): Promise<VaultReport>`. An `Issue` is `{ path, severity, code, message, pointer? }`.
+- `checkStatblocksSettings(json)` and `checkInitiativeTrackerSettings(json)` are pure checks on the two plugin `data.json` files, which `validateVault` reads when present.
+- Schema choice: `bts-type` names the schema, or `creature` when `statblock` is `true`, `"true"` or `"inline"`. A note with neither is skipped. A note that is both (an NPC with a statblock) also runs the creature schema, which owns only the creature fields.
+- Skipped paths: non-`.md` files, any segment named `_templates`, any dot-directory.
+- Error codes: `schema-violation`, `unknown-bts-key`, `unknown-bts-type`, `yaml-parse-error`.
+- Warning codes: `layout-name-parentheses`, `tracker-sync-off`, `settings-parse-error`.

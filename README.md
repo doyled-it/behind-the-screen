@@ -8,6 +8,24 @@ Early planning. See the [design](docs/superpowers/specs/2026-12-24-behind-the-sc
 
 The [vault standard](docs/vault-standard.md) defines the folder layout and frontmatter the walkthroughs rely on. A [template vault](template-vault/) shows it in use.
 
+## Build and test
+
+Use the Node version in `.nvmrc` (22). Then:
+
+- `npm ci` installs the locked dependencies.
+- `npm run dev` rebuilds `main.js` on every change.
+- `npm test` runs the Vitest suite.
+- `npm run lint` runs ESLint with the Obsidian plugin rules.
+- `npm run typecheck` runs `tsc --noEmit`.
+- `npm run build` typechecks, then writes a minified `main.js`.
+- `npm run format:check` checks formatting with Prettier.
+
+To try the built plugin, copy `main.js`, `manifest.json` and `styles.css` into `<vault>/.obsidian/plugins/behind-the-screen/` and enable it under Settings, Community plugins.
+
+`minAppVersion` is `0.15.0`, the same floor as the official sample plugin. The newest API the plugin needs is `FuzzySuggestModal` (0.9.20); `Plugin`, `addStatusBarItem`, `loadData` and `saveData` (0.9.7) are older.
+
+CI runs on every pull request and on pushes to `main`. It runs lint, typecheck, tests and the build, then uploads `main.js`, `manifest.json` and `styles.css` as the `plugin-build` artifact.
+
 ## License
 
 AGPL-3.0-or-later. See [LICENSE](LICENSE).
