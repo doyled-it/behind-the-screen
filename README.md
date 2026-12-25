@@ -8,6 +8,10 @@ Early planning. See the [design](docs/superpowers/specs/2026-12-24-behind-the-sc
 
 The [vault standard](docs/vault-standard.md) defines the folder layout and frontmatter the walkthroughs rely on. A [template vault](template-vault/) shows it in use.
 
+## Intake
+
+Players can submit characters on your intake site, and the plugin collects them into PC notes. Run **Set up intake connection** once, then **Pull new characters from the intake site**. You get a dry run first, and nothing is written until you press Apply. See [intake sync](docs/intake.md).
+
 ## Build and test
 
 Use the Node version in `.nvmrc` (22). Then:

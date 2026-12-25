@@ -76,3 +76,57 @@ No custom fonts.
   order: -1;
   display: inline-flex;
 }
+
+.bts-intake-input {
+  width: 100%;
+}
+
+.bts-intake-warning {
+  color: var(--text-muted);
+  font-size: var(--font-smaller);
+}
+
+.bts-intake-error {
+  color: var(--text-error);
+}
+
+.bts-intake-report {
+  max-height: 50vh;
+  overflow: auto;
+  padding: var(--size-4-2);
+  background: var(--background-secondary);
+  border-radius: var(--radius-s);
+  font-family: var(--font-monospace);
+  font-size: var(--font-smaller);
+  white-space: pre-wrap;
+}
+
+.bts-intake-choice {
+  display: flex;
+  align-items: center;
+  gap: var(--size-2-3);
+  margin-top: var(--size-4-2);
+}
+
+.bts-intake-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--size-4-2);
+  margin-top: var(--size-4-3);
+}
+
+.bts-intake-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-2-2);
+}
+
+.bts-intake-icon {
+  order: -1;
+  display: inline-flex;
+}
+
+.bts-intake-result {
+  margin-top: var(--size-4-3);
+  color: var(--text-normal);
+}
