@@ -5,7 +5,7 @@ You are the level 1 orchestrator (Opus 5.5, high effort) for Behind the Screen. 
 ## Read first
 - docs/superpowers/specs/2026-12-24-behind-the-screen-design.md (approved; check the "Calls made by level 1" with the owner as they come up).
 - roadmap/roadmap.json (agreed version 1; you own it and are its only writer). Tiers are in `orchestration.levels`.
-- The two existing repos: /Users/mdoyle/projects/the-dungeon-games (the owner's private campaign vault; never publish its content) and /Users/mdoyle/projects/dungeon-games-intake (the private site at dnd.doyled-it.com that grows into the hub).
+- The two existing repos, checked out beside this one: `the-dungeon-games` (the owner's private campaign vault; never publish its content) and `dungeon-games-intake` (the site at dnd.doyled-it.com that grows into the hub).
 
 ## Notes
 - This repo is public. Nothing from the private vault (setting canon, players, notes) goes in it. Fixtures use invented content.
