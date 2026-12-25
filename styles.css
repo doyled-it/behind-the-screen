@@ -120,6 +120,20 @@ No custom fonts.
   width: 100%;
   height: var(--size-4-2);
   accent-color: var(--interactive-accent);
+  appearance: none;
+  border: 0;
+  border-radius: var(--radius-s);
+  background-color: var(--background-modifier-border);
+  overflow: hidden;
+}
+
+.bts-walk-progress::-webkit-progress-bar {
+  background-color: var(--background-modifier-border);
+}
+
+.bts-walk-progress::-webkit-progress-value {
+  background-color: var(--interactive-accent);
+  border-radius: var(--radius-s);
 }
 
 /* The body scrolls. The header and footer stay put. */

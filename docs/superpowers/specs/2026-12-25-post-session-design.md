@@ -135,6 +135,24 @@ Acceptance criteria, each checked at desktop width and at about 390 px wide in S
 8. Empty states read clearly: a campaign with no NPCs, no threads, no PCs.
 9. Light and dark themes both read correctly (CSS variables only).
 
+### Gate S results (run 2026-12-25)
+
+Run in a sandboxed Obsidian 1.15.0 on a scratch copy of `template-vault/` (separate user data dir, scratch HOME), driven through the debug port. Desktop at 1024 px wide, phone at 390 px wide with Obsidian's mobile emulation (`is-mobile`), dark and light themes. Screenshots are in `docs/screens/post-session/` (invented template content only): `desktop-1-when` to `desktop-9-review`, `phone-1-when` to `phone-9-review`, `light-3-secrets`, `light-9-review`.
+
+1. Pass on screen: the command opened on Session 2 (the lowest unplayed session). The no-campaign path is covered by tests only.
+2. Pass: every step shows its one-line help under the title.
+3. Pass for draft: the draft was autosaved to `data.json` while stepping. Skip and Back are covered by tests, not screened.
+4. Pass: header and footer stay put while the body scrolls, at both widths. Buttons and checkboxes are large on the phone.
+5. Pass: native checkboxes with visible labels in the attendance, secrets, NPC, thread and place lists.
+6. Pass: five files in the review (`3 notes changed, 2 created`), each with a Created or Modified badge, an include box and +/- markers.
+7. Pass: Apply wrote the notes shown in the review (checked by reading Session 2 and Session 3 back). Undo restored the vault byte for byte against the template (`diff -r` empty) and removed the created notes.
+8. Not screened. Empty states are covered by `tests/post-session/walkthrough.test.ts`.
+9. Pass: both themes read correctly. S found the progress track dark in the light theme; fixed in `styles.css` with `--background-modifier-border`.
+
+Observations, not blockers: the modal changes height between steps because it sizes to its content; the add-item cards on the loot step put labels above short inputs, which is dense but readable.
+
+Gate R round 1 and the scoped re-review are done. Re-review findings 1, 2, 3 and 5 are fixed (rollback now continues past one failure and names every file it could not restore, a created file edited since is not deleted, a write error shows its real cause instead of the "changed while you were working" notice, a multi-line draft on a one-line field is shown as stored). Finding 4 is deferred: a write that throws after it partly wrote is not restored, because the adapter cannot tell us what it wrote.
+
 ## Approaches considered
 
 1. **Preview everything, apply once (chosen).** Steps collect answers; one diff screen; one undo. Costs a plan layer, but every step is a pure function and the DM sees all writes before any happens.
