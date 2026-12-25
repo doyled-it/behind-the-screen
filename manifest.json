@@ -1,0 +1,10 @@
+{
+  "id": "behind-the-screen",
+  "name": "Behind the Screen",
+  "version": "0.0.1",
+  "minAppVersion": "0.15.0",
+  "description": "Guided pre-session and post-session walkthroughs for Dungeon Masters, built on a standard vault structure.",
+  "author": "doyled-it",
+  "authorUrl": "https://github.com/doyled-it",
+  "isDesktopOnly": false
+}

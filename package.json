@@ -1,0 +1,37 @@
+{
+  "name": "behind-the-screen",
+  "version": "0.0.1",
+  "description": "Guided pre-session and post-session walkthroughs for Dungeon Masters in Obsidian.",
+  "license": "AGPL-3.0-or-later",
+  "author": "doyled-it",
+  "private": true,
+  "main": "main.js",
+  "engines": {
+    "node": "^22.13.0 || >=24"
+  },
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit && node esbuild.config.mjs production",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "eslint-plugin-obsidianmd": "^0.6.0",
+    "obsidian": "^1.16.0",
+    "prettier": "^3.10.3",
+    "tslib": "^2.9.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  },
+  "type": "module"
+}
