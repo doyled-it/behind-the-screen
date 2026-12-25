@@ -34,3 +34,14 @@ Run lint, typecheck, test and build before claiming work is done.
 - The repo is public: no private paths, private vault content or credentials.
 - Use Conventional Commits.
 - Do not push or merge without explicit authorisation.
+
+## Validator
+
+`src/core/validator.ts` lints notes against the schemas in `schemas/` (loaded in `src/core/schemas.ts`). It never throws and never blocks reading.
+
+- `validateNote(path, text): NoteReport` and `validateVault(vault): Promise<VaultReport>`. An `Issue` is `{ path, severity, code, message, pointer? }`.
+- `checkStatblocksSettings(json)` and `checkInitiativeTrackerSettings(json)` are pure checks on the two plugin `data.json` files, which `validateVault` reads when present.
+- Schema choice: `bts-type` names the schema, or `creature` when `statblock` is `true`, `"true"` or `"inline"`. A note with neither is skipped. A note that is both (an NPC with a statblock) also runs the creature schema, which owns only the creature fields.
+- Skipped paths: non-`.md` files, any segment named `_templates`, any dot-directory.
+- Error codes: `schema-violation`, `unknown-bts-key`, `unknown-bts-type`, `yaml-parse-error`.
+- Warning codes: `layout-name-parentheses`, `tracker-sync-off`, `settings-parse-error`.
