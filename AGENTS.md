@@ -39,6 +39,10 @@ Run lint, typecheck, test and build before claiming work is done.
 - Use Conventional Commits.
 - Do not push or merge without explicit authorisation.
 
+## Encounter rules
+
+`src/core/encounters/` rates an encounter: `rateEncounter(input, options)` returns budget, XP, band, drivers and warnings and never throws. Numbers come only from the SRD 5.2.1 (CC-BY-4.0, attribution in `srd.ts`); never copy DMG numbers or prose. The band is a ceiling reading. See `docs/encounter-rules.md`.
+
 ## Validator
 
 `src/core/validator.ts` lints notes against the schemas in `schemas/` (loaded in `src/core/schemas.ts`). It never throws and never blocks reading.

@@ -26,6 +26,12 @@ To try the built plugin, copy `main.js`, `manifest.json` and `styles.css` into `
 
 CI runs on every pull request and on pushes to `main`. It runs lint, typecheck, tests and the build, then uploads `main.js`, `manifest.json` and `styles.css` as the `plugin-build` artifact.
 
+## Encounter rules
+
+The encounter engine rates an encounter against the 2024 XP budget. See [encounter rules](docs/encounter-rules.md).
+
+This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+
 ## License
 
 AGPL-3.0-or-later. See [LICENSE](LICENSE).
