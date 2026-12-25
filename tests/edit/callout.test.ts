@@ -1,0 +1,176 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import {
+  addSecrets,
+  appendToSection,
+  listSecrets,
+  newSecretId,
+  setOpenSection,
+  tickSecrets,
+} from "../../src/core/edit/callout";
+
+const SALT = "template-vault/campaigns/salt-road/sessions";
+const session1 = readFileSync(`${SALT}/Session 1.md`, "utf8");
+const session2 = readFileSync(`${SALT}/Session 2.md`, "utf8");
+
+describe("listSecrets", () => {
+  it("reads ids and done state from Session 1", () => {
+    const secrets = listSecrets(session1);
+    expect(secrets.map((s) => [s.id, s.done])).toEqual([
+      ["s-a1b2c3", true],
+      ["s-d4e5f6", false],
+    ]);
+    expect(secrets[1]?.text).toBe("The flood was timed to the ambush.");
+  });
+
+  it("lists a secret without an id as null", () => {
+    const text = "> [!bts-gm]- GM notes\n> ## Secrets and clues\n>\n> - [ ] Plain one\n";
+    const [s] = listSecrets(text);
+    expect(s).toMatchObject({ id: null, text: "Plain one", done: false, line: 3 });
+  });
+
+  it("returns nothing when there is no callout", () => {
+    expect(listSecrets("# Note\n- [ ] not a secret\n")).toEqual([]);
+  });
+});
+
+describe("tickSecrets", () => {
+  it("flips only the named id", () => {
+    const out = tickSecrets(session2, ["s-0d1e2f"]);
+    const a = session2.split("\n");
+    const b = out.split("\n");
+    const diff = a.map((l, i) => [l, b[i]]).filter(([x, y]) => x !== y);
+    expect(diff).toEqual([
+      [
+        "> - [ ] The Wardens were paid to look away during the ambush. ^s-0d1e2f",
+        "> - [x] The Wardens were paid to look away during the ambush. ^s-0d1e2f",
+      ],
+    ]);
+  });
+
+  it("ticks an id-less task by line number", () => {
+    const text = "> [!bts-gm]- GM notes\n> ## Secrets and clues\n>\n> - [ ] Plain one\n";
+    const out = tickSecrets(text, [], [3]);
+    expect(out).toContain("> - [x] Plain one");
+  });
+});
+
+describe("addSecrets", () => {
+  it("skips an existing id and appends a new one", () => {
+    const out = addSecrets(session2, [
+      { id: "s-7a8b9c", text: "dup" },
+      { id: "s-111111", text: "Brand new clue." },
+    ]);
+    expect(out).not.toContain("dup");
+    expect(out).toContain("> - [ ] Brand new clue. ^s-111111");
+    const ids = listSecrets(out).map((s) => s.id);
+    expect(ids).toEqual(["s-7a8b9c", "s-0d1e2f", "s-3a4b5c", "s-111111"]);
+  });
+
+  it("gives an id-less secret a new id, once", () => {
+    const once = addSecrets(session2, [{ id: null, text: "No id here." }]);
+    const added = listSecrets(once).at(-1);
+    expect(added?.id).toMatch(/^s-[0-9a-f]{6}$/);
+    expect(addSecrets(once, [{ id: null, text: "No id here." }])).toBe(once);
+  });
+
+  it("creates the section when the callout lacks it", () => {
+    const text = "# S\n\n> [!bts-gm]- GM notes\n> ## Log\n>\n> Hello\n";
+    const out = addSecrets(text, [{ id: "s-aaaaaa", text: "X" }]);
+    expect(out.startsWith(text.trimEnd())).toBe(true);
+    expect(listSecrets(out)).toHaveLength(1);
+  });
+});
+
+describe("newSecretId", () => {
+  it("is deterministic and avoids taken ids", () => {
+    const a = newSecretId(new Set(), "seed");
+    expect(a).toMatch(/^s-[0-9a-f]{6}$/);
+    expect(newSecretId(new Set(), "seed")).toBe(a);
+    const b = newSecretId(new Set([a]), "seed");
+    expect(b).not.toBe(a);
+    expect(b).toMatch(/^s-[0-9a-f]{6}$/);
+  });
+});
+
+describe("appendToSection", () => {
+  it("replaces the Not yet played placeholder in Log", () => {
+    const out = appendToSection(session2, "Log", ["The party searched the toll house."]);
+    expect(out).toContain("> ## Log\n>\n> The party searched the toll house.\n");
+    expect(out).not.toContain("> Not yet played.");
+    expect(out).toContain("## Recap\n\nNot yet played.");
+  });
+
+  it("is idempotent", () => {
+    const once = appendToSection(session2, "Log", ["The party searched the toll house."]);
+    expect(appendToSection(once, "Log", ["The party searched the toll house."])).toBe(once);
+  });
+
+  it("appends after existing text with a blank callout line", () => {
+    const out = appendToSection(session1, "Log", ["Next day."]);
+    expect(out).toContain("lost two horses doing it.\n>\n> Next day.\n");
+  });
+
+  it("continues a list without a blank line", () => {
+    const out = appendToSection(session2, "Scenes", ["- Another scene."]);
+    expect(out).toContain(
+      "> - Decide whether to press on or wait for the water to drop.\n> - Another scene.\n",
+    );
+  });
+
+  it("changes nothing outside the section", () => {
+    const out = appendToSection(session2, "Log", ["x"]);
+    const a = session2.split("\n");
+    const b = out.split("\n");
+    expect(b.filter((l) => !a.includes(l))).toEqual(["> x"]);
+  });
+
+  it("adds a callout to a note without one", () => {
+    const out = appendToSection("---\nbts-type: session\n---\n\n# S\n", "Log", ["Hi"]);
+    expect(out).toBe(
+      "---\nbts-type: session\n---\n\n# S\n\n> [!bts-gm]- GM notes\n> ## Log\n>\n> Hi\n",
+    );
+  });
+
+  it("adds a missing heading to an existing callout and moves nothing else", () => {
+    const text = "# S\n\n> [!bts-gm]- GM notes\n> ## Scenes\n>\n> - one\n\n## Recap\n\nHi\n";
+    const out = appendToSection(text, "Log", ["Went well."]);
+    expect(out).toBe(
+      "# S\n\n> [!bts-gm]- GM notes\n> ## Scenes\n>\n> - one\n>\n> ## Log\n>\n> Went well.\n\n## Recap\n\nHi\n",
+    );
+  });
+
+  it("keeps CRLF line endings", () => {
+    const crlf = session2.replace(/\n/g, "\r\n");
+    const out = appendToSection(crlf, "Log", ["Hi"]);
+    expect(out).not.toMatch(/[^\r]\n/);
+    expect(out).toContain("> Hi\r\n");
+  });
+
+  it("keeps a missing trailing newline missing", () => {
+    const out = appendToSection("# S\n\n> [!bts-gm]- GM notes\n> ## Log\n>\n> a", "Log", ["b"]);
+    expect(out.endsWith("> b")).toBe(true);
+  });
+});
+
+describe("setOpenSection", () => {
+  it("replaces the Recap placeholder", () => {
+    const out = setOpenSection(session2, "Recap", "They searched.");
+    expect(out.endsWith("## Recap\n\nThey searched.\n")).toBe(true);
+  });
+
+  it("appends a paragraph to an existing recap, idempotently", () => {
+    const once = setOpenSection(session1, "Recap", "Later, more happened.");
+    expect(once).toContain("had not been forced.\n\nLater, more happened.\n");
+    expect(setOpenSection(once, "Recap", "Later, more happened.")).toBe(once);
+  });
+
+  it("adds the heading when missing", () => {
+    expect(setOpenSection("# S\n", "Recap", "Hi")).toBe("# S\n\n## Recap\n\nHi\n");
+  });
+
+  it("keeps CRLF", () => {
+    const out = setOpenSection(session2.replace(/\n/g, "\r\n"), "Recap", "Hi");
+    expect(out).not.toMatch(/[^\r]\n/);
+  });
+});
