@@ -101,24 +101,54 @@ export async function findStale(vault: WritableVault, set: ChangeSet): Promise<s
   return stale;
 }
 
-/** Undo the writes of a failed apply, newest first. Throws an error naming a file that cannot be restored. */
-async function rollBack(vault: WritableVault, written: JournalFile[]): Promise<void> {
+/**
+ * Undo the writes of a failed apply, newest first. A file that was edited since is left alone.
+ * Keeps going past a file it cannot restore, then throws one error naming every such file.
+ */
+async function rollBack(
+  vault: WritableVault,
+  written: JournalFile[],
+  cause: unknown,
+): Promise<void> {
+  const stuck: string[] = [];
   for (const file of [...written].reverse()) {
     try {
-      if (file.kind === "create") await vault.remove(file.path);
-      else await vault.modify(file.path, file.after, file.before ?? "");
+      if (file.kind === "create") {
+        if ((await readOrNull(vault, file.path)) !== file.after) {
+          stuck.push(file.path);
+          continue;
+        }
+        await vault.remove(file.path);
+      } else {
+        await vault.modify(file.path, file.after, file.before ?? "");
+      }
     } catch {
-      throw new Error(`Could not restore ${file.path} after a failed write. Check that note.`);
+      stuck.push(file.path);
     }
+  }
+  if (stuck.length > 0) {
+    const names = stuck.join(", ");
+    const noun = stuck.length === 1 ? "that note" : "those notes";
+    throw Object.assign(
+      new Error(`Could not restore ${names} after a failed write. Check ${noun}.`),
+      { cause },
+    );
   }
 }
 
-/** Apply every change, or none when any path is stale or a write fails. Returns the journal for undo. */
+export type ApplyResult =
+  | { ok: true; journal: Journal }
+  | { ok: false; stale: string[]; failed?: { path: string; message: string } };
+
+/**
+ * Apply every change, or none. A stale path is reported in `stale`; a write that throws is
+ * reported in `failed` (with `stale` empty) after the earlier writes are rolled back.
+ */
 export async function applyChangeSet(
   vault: WritableVault,
   set: ChangeSet,
   now: () => Date = () => new Date(),
-): Promise<{ ok: true; journal: Journal } | { ok: false; stale: string[] }> {
+): Promise<ApplyResult> {
   const stale = await findStale(vault, set);
   if (stale.length > 0) return { ok: false, stale };
   const files: JournalFile[] = [];
@@ -132,9 +162,10 @@ export async function applyChangeSet(
         await vault.modify(change.path, before, change.after);
         files.push({ path: change.path, kind: "modify", before, after: change.after });
       }
-    } catch {
-      await rollBack(vault, files);
-      return { ok: false, stale: [change.path] };
+    } catch (error) {
+      await rollBack(vault, files, error);
+      const message = error instanceof Error ? error.message : String(error);
+      return { ok: false, stale: [], failed: { path: change.path, message } };
     }
   }
   return { ok: true, journal: { at: now().toISOString(), label: set.label, files } };

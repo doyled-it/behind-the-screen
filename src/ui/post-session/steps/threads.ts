@@ -52,6 +52,7 @@ export const renderThreads: StepRender = (el, env) => {
         value: item.note ?? "",
         kind: "thread-update",
         rows: 2,
+        normalise: oneLine,
         onChange: (v) => ((item.note = oneLine(v)), changed()),
       });
     },

@@ -317,6 +317,24 @@ describe("update rows and add buttons", () => {
   });
 });
 
+describe("draft on one-line fields", () => {
+  it("shows a multi-line provider draft as the single line that is stored", async () => {
+    const provider: DraftProvider = {
+      id: "stub",
+      isAvailable: () => true,
+      draft: () => Promise.resolve("First line.\nSecond line."),
+    };
+    const h = await open({ provider });
+    for (let i = 0; i < 3; i++) await next(h);
+    await click(h.el.findAll("bts-walk-update-toggle")[0]);
+    await click(h.el.findByText("Draft with stub"));
+    expect(h.el.findTag("textarea").some((t) => t.value === "First line. Second line.")).toBe(true);
+    expect(h.el.findTag("textarea").some((t) => t.value.includes("\n"))).toBe(false);
+    await toReview(h);
+    expect(lastDraft().npcs?.updates[0]?.note).toBe("First line. Second line.");
+  });
+});
+
 describe("review and apply", () => {
   async function reviewWithLog() {
     const h = await open();
@@ -370,7 +388,7 @@ describe("review and apply", () => {
     expect((h.modal as unknown as { opened: boolean }).opened).toBe(true);
   });
 
-  it("shows the stale notice and rebuilds when a write fails after the pre-check", async () => {
+  it("shows the real cause, not the stale notice, when a write fails after the pre-check", async () => {
     const h = await reviewWithLog();
     const real = h.vault.create.bind(h.vault);
     h.vault.create = () => Promise.reject(new Error("disk went away"));
@@ -379,8 +397,10 @@ describe("review and apply", () => {
     h.vault.create = real;
     expect(h.vault.snapshot()).toEqual(before);
     expect(h.applied).toHaveLength(0);
-    expect(notices.join(" ")).toMatch(/New.*changed while you were working/);
-    expect(vi.mocked(buildChangeSet)).toHaveBeenCalledTimes(2);
+    expect(notices.join(" ")).toMatch(/Could not write New.*disk went away.*Nothing was changed/);
+    expect(notices.join(" ")).not.toMatch(/changed while you were working/);
+    expect(vi.mocked(buildChangeSet)).toHaveBeenCalledTimes(1);
+    expect((h.modal as unknown as { opened: boolean }).opened).toBe(true);
   });
 
   it("reads clearly when nothing changed and disables Apply", async () => {

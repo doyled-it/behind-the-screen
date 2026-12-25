@@ -156,8 +156,65 @@ describe("applyChangeSet partial failure", () => {
   it("rolls back files already written and reports the failing path as stale", async () => {
     const vault = new FailingVault(START, 2);
     const res = await applyChangeSet(vault, set());
-    expect(res).toEqual({ ok: false, stale: ["c.md"] });
+    expect(res).toEqual({
+      ok: false,
+      stale: [],
+      failed: { path: "c.md", message: "disk went away" },
+    });
     expect(vault.snapshot()).toEqual(START);
+  });
+
+  it("keeps rolling back past a file it cannot restore and names every failure", async () => {
+    // a.md, b.md modified, c.md created, then d.md fails. b.md is edited before the rollback.
+    const files = { "a.md": "a0", "b.md": "b0" };
+    const set3: ChangeSet = {
+      label: "x",
+      notes: [],
+      changes: [
+        { path: "a.md", kind: "modify", before: "a0", after: "a1" },
+        { path: "b.md", kind: "modify", before: "b0", after: "b1" },
+        { path: "c.md", kind: "create", after: "c1" },
+        { path: "d.md", kind: "create", after: "d1" },
+      ],
+    };
+    class V extends InMemoryWritableVault {
+      override async create(path: string, text: string): Promise<void> {
+        if (path === "d.md") {
+          await super.modify("b.md", "b1", "b edited meanwhile");
+          throw new Error("disk went away");
+        }
+        return super.create(path, text);
+      }
+    }
+    const vault = new V(files);
+    await expect(applyChangeSet(vault, set3)).rejects.toThrow(/b\.md/);
+    // a.md and c.md were still restored; b.md keeps the user's text.
+    expect(vault.snapshot()["a.md"]).toBe("a0");
+    expect("c.md" in vault.snapshot()).toBe(false);
+    expect(vault.snapshot()["b.md"]).toBe("b edited meanwhile");
+  });
+
+  it("does not delete a created file the user edited before the rollback", async () => {
+    const set2: ChangeSet = {
+      label: "x",
+      notes: [],
+      changes: [
+        { path: "c.md", kind: "create", after: "c1" },
+        { path: "d.md", kind: "create", after: "d1" },
+      ],
+    };
+    class V extends InMemoryWritableVault {
+      override async create(path: string, text: string): Promise<void> {
+        if (path === "d.md") {
+          await super.modify("c.md", "c1", "my edit");
+          throw new Error("disk went away");
+        }
+        return super.create(path, text);
+      }
+    }
+    const vault = new V({});
+    await expect(applyChangeSet(vault, set2)).rejects.toThrow(/c\.md/);
+    expect(vault.snapshot()["c.md"]).toBe("my edit");
   });
 
   it("throws an error naming the file when the rollback itself fails", async () => {

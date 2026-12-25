@@ -69,6 +69,7 @@ export const renderNpcs: StepRender = (el, env) => {
         value: item.note ?? "",
         kind: "npc-update",
         rows: 2,
+        normalise: oneLine,
         onChange: (v) => ((item.note = oneLine(v)), changed()),
       });
     },

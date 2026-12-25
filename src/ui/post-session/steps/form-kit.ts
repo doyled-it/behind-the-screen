@@ -40,6 +40,8 @@ export function textArea(
     kind?: DraftKind;
     /** Visible rows; defaults to a tall field for prose. */
     rows?: number;
+    /** Applied to a provider draft before it is shown, so the box matches what is stored. */
+    normalise?: (v: string) => string;
     onChange: (v: string) => void;
   },
 ): void {
@@ -73,8 +75,9 @@ export function textArea(
         .then((text) => {
           if (text === null) new Notice("The provider returned no draft.");
           else if (area) {
-            area.value = text;
-            o.onChange(text);
+            const shown = o.normalise ? o.normalise(text) : text;
+            area.value = shown;
+            o.onChange(shown);
           }
         })
         .catch(() => new Notice("Drafting failed. Your text is unchanged."))

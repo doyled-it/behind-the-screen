@@ -273,6 +273,12 @@ export class WalkthroughModal extends Modal {
         changes: review.set.changes.filter((c) => review.included.has(c.path)),
       };
       const result = await applyChangeSet(this.opts.vault, chosen);
+      if (!result.ok && result.failed) {
+        new Notice(
+          `Could not write ${fileName(result.failed.path)}: ${result.failed.message}. Nothing was changed.`,
+        );
+        return;
+      }
       if (!result.ok) {
         const names = result.stale.map(fileName).join(", ");
         new Notice(`${names} changed while you were working. The review has been rebuilt.`);
