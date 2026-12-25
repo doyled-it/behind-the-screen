@@ -29,6 +29,10 @@ Run lint, typecheck, test and build before claiming work is done.
 
 `src/core/campaigns.ts` finds campaign notes (`bts-type: campaign`) in a note index and resolves a note to its campaign by the standard's reader rule: `bts-campaign` link, else nearest ancestor folder, else the only campaign. `getActiveCampaign` picks the active one: the only campaign automatically, otherwise the stored `activeCampaignId`, and none when that id no longer exists (the stored id is kept, not cleared). The plugin indexes from `metadataCache` after `onLayoutReady` and refreshes on `resolved`, `changed`, `deleted` and rename (debounced). The command `select-campaign` and the status bar item share one `FuzzySuggestModal`. Keep logic in core; `src/ui/` only wires Obsidian.
 
+## Post-session walkthrough
+
+`docs/post-session.md` is the user guide; the design is `docs/superpowers/specs/2026-12-25-post-session-design.md`. Answers collect into a serialisable `Draft` (`src/core/post-session/draft.ts`); `buildChangeSet` (`plan.ts`) turns it into a `ChangeSet` of per-file diffs; `applyChangeSet` writes it once through a `WritableVault` and returns a `Journal` that `undoJournal` reverses. Generic helpers live in `src/core/edit/`: `patchFrontmatter` (keeps untouched YAML as written), `callout.ts` (`bts-gm` sections and secret tasks), `linkFor`, `changes.ts`. Step ids are `post-when`, `post-log`, `post-secrets`, `post-npcs`, `post-threads`, `post-loot`, `post-places`, `post-next`. The modal in `src/ui/post-session/` only collects answers and shows the review. Commands: `post-session`, `post-session-undo`. The optional AI seam is `DraftProvider` in `draft-provider.ts` (`plugin.draftProvider`, `setDraftProvider`); the issue `ai-optional` supplies a provider.
+
 ## Rules
 
 - Code in `src/core/` never imports `obsidian`. Read the vault through `VaultAdapter`.
