@@ -19,7 +19,7 @@ No custom fonts.
 }
 
 .bts-status-clickable {
-  cursor: var(--cursor-link);
+  cursor: pointer;
 }
 
 .bts-status-clickable:hover {

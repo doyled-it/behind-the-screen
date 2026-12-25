@@ -258,6 +258,16 @@ describe("resolveCampaign", () => {
     );
   });
 
+  it("stops at an ambiguous nearest folder instead of binding to a farther campaign", async () => {
+    const { campaigns, find } = await setup({
+      "campaigns/world/World.md": campaignNote("world"),
+      "campaigns/world/arc/A.md": campaignNote("arc-a"),
+      "campaigns/world/arc/B.md": campaignNote("arc-b"),
+      "campaigns/world/arc/deep/n.md": sessionNote(),
+    });
+    expect(resolveCampaign(find("campaigns/world/arc/deep/n.md"), campaigns)).toBeNull();
+  });
+
   it("uses the only campaign for a note outside any campaign folder", async () => {
     const { campaigns, find } = await setup({
       "campaigns/alpha/Alpha.md": campaignNote("alpha"),

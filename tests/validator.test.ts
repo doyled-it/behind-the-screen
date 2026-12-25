@@ -44,6 +44,10 @@ describe("valid interop fixtures", () => {
     for (const { group, file } of await groups("valid")) {
       const report = validateNote(`${group}/valid/${file}`, await read(group, "valid", file));
       expect(report.issues, `${group}/${file}`).toEqual([]);
+      // A note that lost its marker would be skipped as not ours and pass vacuously.
+      if (file !== "note-not-ours.md") {
+        expect(report.schema, `${group}/${file} was validated`).not.toBeNull();
+      }
     }
   });
 

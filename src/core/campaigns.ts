@@ -106,7 +106,8 @@ function byFolder(path: string, campaigns: readonly Campaign[]): Campaign | unde
     const self = here.find((c) => c.path === path);
     if (self) return self;
     if (here.length === 1) return here[0];
-    if (dir === "") return undefined;
+    // Two campaign notes in the nearest folder: that folder is ambiguous, so do not climb past it.
+    if (here.length > 1 || dir === "") return undefined;
     dir = dirname(dir);
   }
 }
