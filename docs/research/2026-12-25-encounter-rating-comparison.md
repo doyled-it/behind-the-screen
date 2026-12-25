@@ -74,4 +74,11 @@ Where the bands agree on a case, both tools use the same budget numbers. The mix
 
 ## Evidence
 
-Recorded when gate G was run on this branch. The test counts and the check output are in the pull request. The IT results above were produced by running both IT calculators on every case in the table; the harness lived in a scratch directory and is not part of this repository.
+Gate G, run on branch `doyled-it/encounter-rules`.
+
+- **Tests.** 278 pass in 15 files (99 existed before this work, 179 are new in `tests/encounters/`): cr 31, creatures 6, drivers 28, golden 26, it-comparison 28, levels 14, party 6, rate 33, srd 5, vault 2.
+- **Golden cases.** SRD 5.2.1 Combat Encounters, Worked Examples 1 to 3 (document p.202): four level 1 characters against 6 giant rats (150 XP, Low 200) and a bugbear warrior (200 XP, Low); five level 3 characters against 2 druids and 9 stirges (1,125 XP, Moderate exactly) and a wight, a warhorse skeleton and 6 skeletons (1,100 XP, Moderate); six level 15 characters against 2 adult red dragons and 2 fire giants (46,000 XP, High). Both tables are checked cell by cell against the SRD text (budget p.202, XP by CR p.256). The SRD guideline that one monster of CR equal to level is Low for four characters is tested per level: it holds at level 1 and levels 5 to 20, and fails at levels 2, 3 and 4, so those are asserted as failing.
+- **Hand cases.** `rate.test.ts` records the arithmetic beside each case, for example a mixed party of levels 1, 5 and 20 with a budget of 6,950, 14,025 and 23,200, and the band edges at 300, 600, 601, 900, 901, 1,600 and 1,601 XP for four level 3 characters.
+- **Initiative Tracker.** The table above, with one test per row in `it-comparison.test.ts`. IT 13.2.1 results were produced by running both of its calculators on every case, in a scratch directory.
+- **Review (gate R).** One Opus 4.8 review at medium effort checked every table cell, recomputed every golden and hand case, and checked licensing, attribution, totality and em dashes. One minor finding (the level 3 High budget written as 1,875 here instead of 2,000), fixed in the next commit. No other findings.
+- **Checks.** `npm run lint`, `typecheck`, `test`, `build` and `format:check` all exit 0. gitleaks found no leaks across the branch commits.
