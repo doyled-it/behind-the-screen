@@ -25,6 +25,10 @@ template-vault/  fixtures/   sample data read by tests
 
 Run lint, typecheck, test and build before claiming work is done.
 
+## Campaign selection
+
+`src/core/campaigns.ts` finds campaign notes (`bts-type: campaign`) in a note index and resolves a note to its campaign by the standard's reader rule: `bts-campaign` link, else nearest ancestor folder, else the only campaign. `getActiveCampaign` picks the active one: the only campaign automatically, otherwise the stored `activeCampaignId`, and none when that id no longer exists (the stored id is kept, not cleared). The plugin indexes from `metadataCache` after `onLayoutReady` and refreshes on `resolved`, `changed`, `deleted` and rename (debounced). The command `select-campaign` and the status bar item share one `FuzzySuggestModal`. Keep logic in core; `src/ui/` only wires Obsidian.
+
 ## Rules
 
 - Code in `src/core/` never imports `obsidian`. Read the vault through `VaultAdapter`.
