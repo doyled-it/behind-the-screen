@@ -241,6 +241,18 @@ Input for the one-time importer (`strong-start-import`). Strong Start keeps its 
 
 Every imported note also gets `bts-campaign`, from its `campaign` link.
 
+### How the importer reads the table
+
+The importer adds keys and body sections and never deletes. The `lazyCampaign` key and every existing line stay, and a note that already has `bts-type` is left alone, so a second run changes nothing. The table leaves some points open. The importer takes these readings, each of which loses nothing (level 1 defaults, owner to confirm):
+
+- An absent Strong Start status stays absent. `bts-status` is not written for it.
+- A secret with no `id` gets the id Strong Start derives from its text, so carried copies keep one id. A reveal `note` is appended to the line as ` (revealed: <note>)`.
+- Ad-hoc `npcs` and `locations` strings, all session `monsters`, session zero `done` ids and the monster fields with no standard key go in a `## Strong Start fields` list at the end of the body. A `flavor` that does not parse as `<Size> <type>` goes there too.
+- A session with no usable `session` number takes the number from its file name, else it is skipped with a warning.
+- A campaign with no `id`, or a duplicate one, gets a generated `bts-id` and a warning.
+- A `level` outside 1 to 20 is dropped with a warning.
+- A note that would not pass `validateNote` after the import is skipped with a warning and not changed.
+
 ## Dataview
 
 Dataview's expression grammar accepts hyphens in field names, so `bts-type` works in a query as written. Sample queries, each checked against Dataview's parser, are in [`fixtures/interop/dataview-queries.md`](../fixtures/interop/dataview-queries.md).

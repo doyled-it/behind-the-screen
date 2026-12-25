@@ -29,6 +29,10 @@ Run lint, typecheck, test and build before claiming work is done.
 
 `src/core/campaigns.ts` finds campaign notes (`bts-type: campaign`) in a note index and resolves a note to its campaign by the standard's reader rule: `bts-campaign` link, else nearest ancestor folder, else the only campaign. `getActiveCampaign` picks the active one: the only campaign automatically, otherwise the stored `activeCampaignId`, and none when that id no longer exists (the stored id is kept, not cleared). The plugin indexes from `metadataCache` after `onLayoutReady` and refreshes on `resolved`, `changed`, `deleted` and rename (debounced). The command `select-campaign` and the status bar item share one `FuzzySuggestModal`. Keep logic in core; `src/ui/` only wires Obsidian.
 
+## Strong Start import
+
+`src/core/import/strong-start/` is the one-time importer for Strong Start `lazyCampaign` notes (design: `docs/superpowers/specs/2026-12-25-strong-start-import-design.md`). `planStrongStartImport(vault)` returns an `ImportPlan` (a dry run); `formatImportReport` renders it; `applyImportPlan` writes it through a `WritableVault` with a per-note guard and rollback. The command `import-strong-start` shows the report in `StrongStartImportModal` and writes only on Apply. The importer only adds lines: it inserts `bts-` frontmatter before the closing `---` and appends body sections, never deleting or rewriting anything, and a note with `bts-type` is left alone, so a second run changes nothing. Every planned note is re-parsed and run through `validateNote`; one that fails is skipped. Fixtures are in `fixtures/strong-start/` (`before/` and `after/`, invented content). `applyImportPlan` is a minimal writer; it should move to the shared edit layer when that is on main.
+
 ## Rules
 
 - Code in `src/core/` never imports `obsidian`. Read the vault through `VaultAdapter`.
