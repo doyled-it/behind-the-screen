@@ -134,6 +134,27 @@ function delimitedRanges(
 const FENCE_OPEN = /^((?:[ \t]|>|[-*+](?=[ \t])|\d{1,9}[.)](?=[ \t]))*)(`{3,}|~{3,})(.*)$/;
 const FENCE_CLOSE = /^((?:[ \t]*>)*)([ \t]*)(`{3,}|~{3,})[ \t]*$/;
 
+/** Where the fence that opens on line `i` ends: the closing line, or the last line. */
+function fenceClose(
+  lines: Line[],
+  i: number,
+  prefix: string,
+  run: string,
+): { last: number; unterminated: boolean } {
+  const depth = countQuotes(prefix);
+  const nested = depth > 0 || /[-*+\d]/.test(prefix);
+  for (let k = i + 1; k < lines.length; k++) {
+    const close = FENCE_CLOSE.exec((lines[k] as Line).text);
+    if (!close) continue;
+    const fence = close[3] ?? "";
+    if (fence[0] !== run[0] || fence.length < run.length) continue;
+    if (countQuotes(close[1] ?? "") !== depth) continue;
+    if (!nested && !/^ {0,3}$/.test(close[2] ?? "")) continue;
+    return { last: k, unterminated: false };
+  }
+  return { last: lines.length - 1, unterminated: true };
+}
+
 /**
  * Fenced code blocks, also inside quotes and list items. A fence that sits inside a quote closes
  * only on a fence at the same quote depth; a top-level fence closes only on a fence indented by
@@ -160,21 +181,9 @@ function fenceRanges(text: string, lines: Line[]): Range[] {
       i++;
       continue;
     }
-    const depth = countQuotes(prefix);
-    const nested = depth > 0 || /[-*+\d]/.test(prefix);
-    let last = lines.length - 1;
-    unterminated = true;
-    for (let k = i + 1; k < lines.length; k++) {
-      const close = FENCE_CLOSE.exec((lines[k] as Line).text);
-      if (!close) continue;
-      const fence = close[3] ?? "";
-      if (fence[0] !== run[0] || fence.length < run.length) continue;
-      if (countQuotes(close[1] ?? "") !== depth) continue;
-      if (!nested && !/^ {0,3}$/.test(close[2] ?? "")) continue;
-      last = k;
-      unterminated = false;
-      break;
-    }
+    const found = fenceClose(lines, i, prefix, run);
+    const last = found.last;
+    unterminated = found.unterminated;
     ranges.push({
       start: line.start,
       end: Math.min((lines[last] as Line).next, text.length),
@@ -183,6 +192,69 @@ function fenceRanges(text: string, lines: Line[]): Range[] {
     i = last + 1;
   }
   return failClosed(ranges, unterminated, text.length);
+}
+
+/**
+ * Obsidian comments read the way Obsidian does: `%%` inside a fenced block or an inline code span
+ * is literal, the other `%%` pair left to right, and an unterminated one runs to the end. A
+ * comment hides everything up to the next `%%`, including a fence opener or a backtick. With
+ * `escapes`, a `%%` after a backslash is literal too. It also returns the fences it saw, which
+ * can differ from the position-only fence pass when a comment swallowed an opener or a closer.
+ */
+function codeAwareRanges(
+  text: string,
+  lines: Line[],
+  escapes: boolean,
+): { comments: Range[]; fences: Range[] } {
+  const starts = new Map<number, number>(lines.map((l, idx) => [l.start, idx]));
+  const ranges: Range[] = [];
+  const fences: Range[] = [];
+  let open = -1;
+  let i = 0;
+  while (i < text.length) {
+    const li = starts.get(i);
+    if (open < 0 && li !== undefined) {
+      const m = FENCE_OPEN.exec((lines[li] as Line).text);
+      if (m && !((m[2] ?? "").startsWith("`") && (m[3] ?? "").includes("`"))) {
+        const found = fenceClose(lines, li, m[1] ?? "", m[2] ?? "```");
+        const end = Math.min((lines[found.last] as Line).next, text.length);
+        fences.push({ start: i, end, kind: "codeBlocks" });
+        i = end;
+        continue;
+      }
+    }
+    if (text.startsWith("%%", i) && !(escapes && i > 0 && text[i - 1] === "\\")) {
+      if (open < 0) {
+        open = i;
+      } else {
+        ranges.push({ start: open, end: i + 2, kind: "comments" });
+        open = -1;
+      }
+      i += 2;
+      continue;
+    }
+    if (open < 0 && text[i] === "`") {
+      let n = 0;
+      while (text[i + n] === "`") n++;
+      const spanEnd = inlineCodeEnd(text, i + n, n);
+      i = spanEnd < 0 ? i + n : spanEnd;
+      continue;
+    }
+    i++;
+  }
+  if (open >= 0) ranges.push({ start: open, end: text.length, kind: "comments" });
+  return { comments: ranges, fences };
+}
+
+/** The offset past the backtick run of exactly `n` that closes a span, within one paragraph. */
+function inlineCodeEnd(text: string, from: number, n: number): number {
+  const runs = /`+/g;
+  runs.lastIndex = from;
+  for (let m = runs.exec(text); m; m = runs.exec(text)) {
+    if (/\n[ \t]*\n/.test(text.slice(from, m.index))) return -1;
+    if (m[0].length === n) return m.index + n;
+  }
+  return -1;
 }
 
 function endOfLine(text: string, from: number): number {
@@ -229,14 +301,40 @@ function covered(range: Range, by: readonly { start: number; end: number }[]): b
   return by.some((c) => c.start <= range.start && c.end >= range.end);
 }
 
+/**
+ * The position-only pairing and two code-aware readings (with and without backslash escapes),
+ * merged. A note removes at least what any one reading removes, fences included.
+ */
+function commentAndFenceRanges(
+  text: string,
+  lines: Line[],
+): { comments: Range[]; fences: Range[] } {
+  const plain = delimitedRanges(text, "%%", "%%", "comments", true);
+  const readings = [codeAwareRanges(text, lines, false), codeAwareRanges(text, lines, true)];
+  const comments = merge([...plain, ...readings.flatMap((r) => r.comments)]).map((r) => ({
+    ...r,
+    kind: "comments" as const,
+  }));
+  const fences = fenceRanges(text, lines);
+  const known = new Set(fences.map((r) => `${r.start}:${r.end}`));
+  for (const r of readings.flatMap((x) => x.fences)) {
+    if (!known.has(`${r.start}:${r.end}`)) {
+      known.add(`${r.start}:${r.end}`);
+      fences.push(r);
+    }
+  }
+  return { comments, fences };
+}
+
 /** Every removal range the passes find on one text, and their counts. */
 function findRanges(text: string): { all: Range[]; counts: StripCounts } {
   const lines = splitLines(text);
+  const commentsAndFences = commentAndFenceRanges(text, lines);
   const byKind: Record<Kind, Range[]> = {
     callouts: calloutRanges(text, lines),
-    comments: delimitedRanges(text, "%%", "%%", "comments", true),
+    comments: commentsAndFences.comments,
     htmlComments: delimitedRanges(text, "<!--", "-->", "htmlComments", false),
-    codeBlocks: fenceRanges(text, lines),
+    codeBlocks: commentsAndFences.fences,
     dynamic: dynamicRanges(text),
   };
   const counts = emptyCounts();

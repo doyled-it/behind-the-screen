@@ -429,6 +429,19 @@ describe("buildExport refusals", () => {
     expect(report.refusal).toBe("unsafe-name");
   });
 
+  it("hides a trailing comment after a code block that holds a lone %%", async () => {
+    const vault = new InMemoryVault({
+      "c/Demo.md": campaignNote("bts-publish: true\n"),
+      ...npc("Wren", "players", "PUBLIC-wren\n\n```\n%%\n```\n%%\nSECRET-bundle leak"),
+      ...npc("Maro", "players", "PUBLIC-maro `%%` here\n\n%% SECRET-inline note"),
+    });
+    const { bundle } = await buildExport(vault, "c/Demo.md");
+    const text = serializeBundle(bundle!);
+    expect(text).not.toContain("SECRET-");
+    expect(text).toContain("PUBLIC-wren");
+    expect(text).toContain("PUBLIC-maro");
+  });
+
   it("exports only the requested campaign when two opt in", async () => {
     const vault = new InMemoryVault({
       "a/Alpha.md": campaignNote("bts-publish: true\n", "alpha"),

@@ -498,3 +498,87 @@ describe("sanitizeBody: properties", () => {
     }
   });
 });
+
+describe("sanitizeBody: %% inside code", () => {
+  const noSecret = (input: string): void => {
+    const out = clean(input);
+    expect(out, JSON.stringify(input)).not.toContain("SECRET-");
+  };
+
+  it("hides a trailing comment after a fenced block that holds one %%", () => {
+    noSecret("```\n%%\n```\n%%\nSECRET-leak\n");
+  });
+
+  it("hides a trailing comment after inline code that holds %%", () => {
+    noSecret("The escape is `%%` here.\n\n%% GM only: SECRET-inline note continues");
+  });
+
+  it("hides a closed comment after an odd number of %% in a fence", () => {
+    noSecret("```\n%%\n```\n\n%% SECRET-closed %%\n\nPUBLIC-tail\n");
+  });
+
+  it("hides text after a comment that contains a fence opener", () => {
+    noSecret("%% note ``` more %%\n\nPUBLIC-a\n\n%% SECRET-after");
+    noSecret("%%\n```\n%%\n\n%% SECRET-two\n");
+    noSecret("%%\n```js\nx\n%%\nSECRET-in-fence-reading\n```\n");
+  });
+
+  it("hides comments around two fences with %% between them", () => {
+    noSecret("```\na\n```\n%% SECRET-between\n```\nb\n```\n%% x\n%% SECRET-end");
+    noSecret("```\n%%\n```\n%%\n```\n%%\n```\n%% SECRET-last");
+  });
+
+  it("handles inline spans of two and three backticks", () => {
+    noSecret("a ``x %% y`` b\n\n%% SECRET-double");
+    noSecret("a ```x %% y``` b\n\n%% SECRET-triple");
+    noSecret("a `` ` %% `` b\n\n%% SECRET-nested");
+    noSecret("a `unclosed %% b %%\n\n%% SECRET-unclosed-span");
+  });
+
+  it("handles escaped and tripled percent signs under either reading", () => {
+    noSecret("x \\%% y\n\n%% SECRET-escaped");
+    noSecret("x \\%% y %% SECRET-escaped-pair %%");
+    noSecret("%%% SECRET-triple %%\nmore");
+    noSecret("x %%% y %%\n\n%% SECRET-after-triple");
+    noSecret("`\\%%`\n\n%% SECRET-code-escape");
+  });
+
+  it("keeps the text before the first %%", () => {
+    const out = clean("PUBLIC-a `%%` PUBLIC-b\n\n%% SECRET-x %%\n\nPUBLIC-c\n");
+    expect(out).toContain("PUBLIC-a");
+    expect(out).not.toContain("SECRET-");
+  });
+
+  it("never leaks across 600 generated notes", () => {
+    let state = 99;
+    const rand = (): number => {
+      state = (state * 1664525 + 1013904223) % 4294967296;
+      return state / 4294967296;
+    };
+    const pick = <T>(xs: readonly T[]): T => xs[Math.floor(rand() * xs.length)] as T;
+    const marks = (): string => " %% ".repeat(Math.floor(rand() * 4)).trim();
+    const code = [
+      (): string => `\`\`\`\n${marks()}\n\`\`\``,
+      (): string => `~~~\n${marks().replace(/ /g, "\n")}\n~~~`,
+      (): string => `\`${marks()}\``,
+      (): string => `\`\`${marks()}\`\``,
+    ];
+    for (let i = 0; i < 600; i++) {
+      const parts: string[] = [];
+      const n = 1 + Math.floor(rand() * 6);
+      let secrets = 0;
+      for (let j = 0; j < n; j++) {
+        const r = rand();
+        if (r < 0.3) parts.push(`PUBLIC-${i}-${j}`);
+        else if (r < 0.6) parts.push(`text ${pick(code)()} more`);
+        else if (r < 0.75) parts.push(`%% SECRET-${i}-${secrets++} %%`);
+        else if (r < 0.85) parts.push(`> [!bts-gm]\n> SECRET-${i}-${secrets++}`);
+        else parts.push(`<!-- SECRET-${i}-${secrets++} -->`);
+      }
+      // A code-aware trailing comment, unterminated, comes last.
+      if (rand() < 0.4) parts.push(`%% SECRET-${i}-${secrets++}`);
+      const input = parts.join(pick(["\n\n", "\n"]));
+      expect(clean(input), input).not.toContain("SECRET-");
+    }
+  });
+});
