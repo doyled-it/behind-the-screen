@@ -42,9 +42,10 @@ export interface VaultReport {
   issues: Issue[];
 }
 
-// The vault standard fixes this layout, and core code has no Vault#configDir. The adapter lists the files.
-export const STATBLOCKS_SETTINGS_PATH = ".obsidian/plugins/obsidian-5e-statblocks/data.json";
-export const INITIATIVE_TRACKER_SETTINGS_PATH = ".obsidian/plugins/initiative-tracker/data.json";
+// Plugin settings live under the vault's config folder, which the user can rename. Core code has no
+// Vault#configDir, so callers pass it to validateVault. These paths are relative to that folder.
+export const STATBLOCKS_SETTINGS_PATH = "plugins/obsidian-5e-statblocks/data.json";
+export const INITIATIVE_TRACKER_SETTINGS_PATH = "plugins/initiative-tracker/data.json";
 
 const CREATURE_FLAGS: readonly unknown[] = [true, "true", "inline"];
 
@@ -160,7 +161,10 @@ function asObject(json: unknown): Record<string, unknown> {
 }
 
 /** Trap check on the Fantasy Statblocks `data.json`: layout names with parentheses. */
-export function checkStatblocksSettings(json: unknown): Issue[] {
+export function checkStatblocksSettings(
+  json: unknown,
+  path: string = STATBLOCKS_SETTINGS_PATH,
+): Issue[] {
   const layouts = asObject(json)["layouts"];
   if (!Array.isArray(layouts)) return [];
   const issues: Issue[] = [];
@@ -170,7 +174,7 @@ export function checkStatblocksSettings(json: unknown): Issue[] {
     const hasCss = cssProperties !== undefined && cssProperties !== null;
     issues.push(
       warning(
-        STATBLOCKS_SETTINGS_PATH,
+        path,
         "layout-name-parentheses",
         hasCss
           ? `Layout "${name}" has parentheses and cssProperties, so the plugin builds an invalid CSS rule and can fail to load its commands. Rename it without ( or ).`
@@ -182,11 +186,14 @@ export function checkStatblocksSettings(json: unknown): Issue[] {
 }
 
 /** Trap check on the Initiative Tracker `data.json`: `sync` must be exactly true. */
-export function checkInitiativeTrackerSettings(json: unknown): Issue[] {
+export function checkInitiativeTrackerSettings(
+  json: unknown,
+  path: string = INITIATIVE_TRACKER_SETTINGS_PATH,
+): Issue[] {
   if (asObject(json)["sync"] === true) return [];
   return [
     warning(
-      INITIATIVE_TRACKER_SETTINGS_PATH,
+      path,
       "tracker-sync-off",
       "Initiative Tracker sync is not on, so it will not read creature notes (no HP or AC). Turn on sync in its settings.",
     ),
@@ -215,8 +222,19 @@ async function checkSettingsFile(
   return check(json);
 }
 
+export interface ValidateVaultOptions {
+  /**
+   * The vault's config folder (Vault#configDir). The two plugin settings files are checked only
+   * when this is given and the adapter lists them.
+   */
+  configDir?: string;
+}
+
 /** Validate every note and the two plugin settings files in a vault. Never throws on bad content. */
-export async function validateVault(vault: VaultAdapter): Promise<VaultReport> {
+export async function validateVault(
+  vault: VaultAdapter,
+  options: ValidateVaultOptions = {},
+): Promise<VaultReport> {
   const files = await vault.listFiles();
   const report: VaultReport = {
     checked: 0,
@@ -244,14 +262,16 @@ export async function validateVault(vault: VaultAdapter): Promise<VaultReport> {
     }
   }
 
-  const settings: [string, (json: unknown) => Issue[]][] = [
+  const { configDir } = options;
+  const settings: [string, (json: unknown, path: string) => Issue[]][] = [
     [STATBLOCKS_SETTINGS_PATH, checkStatblocksSettings],
     [INITIATIVE_TRACKER_SETTINGS_PATH, checkInitiativeTrackerSettings],
   ];
-  for (const [path, check] of settings) {
+  for (const [relative, check] of configDir === undefined ? [] : settings) {
+    const path = `${configDir}/${relative}`;
     if (!files.includes(path)) continue;
     report.settingsChecked++;
-    report.issues.push(...(await checkSettingsFile(vault, path, check)));
+    report.issues.push(...(await checkSettingsFile(vault, path, (json) => check(json, path))));
   }
 
   for (const issue of report.issues) {

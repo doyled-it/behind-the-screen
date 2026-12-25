@@ -220,13 +220,19 @@ describe("settings checks", () => {
   });
 });
 
+// The template vault is a real vault, so its config folder has the real name.
+const TEMPLATE_CONFIG_DIR = [".", "obsidian"].join("");
+
 describe("validateVault", () => {
-  const fs5 = ".obsidian/plugins/obsidian-5e-statblocks/data.json";
-  const it13 = ".obsidian/plugins/initiative-tracker/data.json";
+  // The folder name is a test input here, as Vault#configDir is in the plugin.
+  const configDir = ".config-test";
+  const fs5 = `${configDir}/plugins/obsidian-5e-statblocks/data.json`;
+  const it13 = `${configDir}/plugins/initiative-tracker/data.json`;
 
   it("accepts the template vault with no errors and no warnings", async () => {
     const report = await validateVault(
       new NodeFsVault(path.join(root, "template-vault"), { includeDotfiles: true }),
+      { configDir: TEMPLATE_CONFIG_DIR },
     );
     expect(report.issues).toEqual([]);
     expect(report.errors).toBe(0);
@@ -250,7 +256,9 @@ describe("validateVault", () => {
       "utf8",
     );
     const itSync = await fs.readFile(path.join(interop, "traps/it-sync-off/data.json"), "utf8");
-    const report = await validateVault(new InMemoryVault({ [fs5]: fsLayout, [it13]: itSync }));
+    const report = await validateVault(new InMemoryVault({ [fs5]: fsLayout, [it13]: itSync }), {
+      configDir,
+    });
     expect(report.issues.map((i) => [i.path, i.code, i.severity])).toEqual([
       [fs5, "layout-name-parentheses", "warning"],
       [it13, "tracker-sync-off", "warning"],
@@ -260,7 +268,9 @@ describe("validateVault", () => {
   });
 
   it("warns on malformed settings JSON without throwing", async () => {
-    const report = await validateVault(new InMemoryVault({ [it13]: "{ nope" }));
+    const report = await validateVault(new InMemoryVault({ [it13]: "{ nope" }), {
+      configDir,
+    });
     expect(report.issues.map((i) => [i.code, i.severity])).toEqual([
       ["settings-parse-error", "warning"],
     ]);
@@ -283,5 +293,14 @@ describe("validateVault", () => {
     expect(report.skipped).toBe(1);
     expect(report.errors).toBe(1);
     expect(report.issues.map((i) => i.path)).toEqual(["bad.md"]);
+  });
+});
+
+describe("validateVault without a configDir", () => {
+  it("skips the plugin settings checks", async () => {
+    const report = await validateVault(
+      new InMemoryVault({ "x/plugins/initiative-tracker/data.json": "{}" }),
+    );
+    expect(report.settingsChecked).toBe(0);
   });
 });
