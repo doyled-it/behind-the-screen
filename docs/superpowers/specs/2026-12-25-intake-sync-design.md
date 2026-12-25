@@ -164,3 +164,11 @@ Revised recommendation: unchanged.
 - A failed apply returns no ids to acknowledge.
 - Token storage lives in `src/ui/intake-connection.ts`, outside `src/core/`, because it needs the Obsidian API.
 - Screen check (S): the pull modal was driven in a sandboxed Obsidian against a local mock site. Four records gave 2 create, 1 conflict with a diff, 1 rejected (bad signature). Apply without Replace wrote two notes, kept the conflicting note, and acknowledged only the two written ids. A hostile payload (links, embeds, tags, template syntax, a fake frontmatter fence, a code span) came out as inert text.
+
+## Review round 1 (security, Opus 4.8 high): outcome
+
+No high or medium findings. Three low findings:
+
+1. Unauthenticated pull and ack requests ran the purge writes. Fixed: the purge now runs only after the token is accepted (site commit "purge only after the token is accepted", with a test).
+2. Invisible and directional Unicode (NEL, bidi overrides and isolates, zero-width characters, byte order mark, soft hyphen) survived the note escaper and could spoof display or make file names look alike. Fixed: `flatten` and `safeName` strip them, with tests.
+3. Obsidian `requestUrl` follows redirects and the plugin cannot turn that off or see the final URL, so a redirect from the pinned site could carry the bearer token elsewhere. Accepted as a residual risk, not fixable in the plugin: only the site operator can cause a redirect (which is outside the threat model), the plugin calls exact paths on a pinned https origin, and the token only reads and deletes that campaign's short-lived copies and can be revoked with one SQL line. The response size cap runs after the body is read for the same reason. Owner to confirm.

@@ -43,6 +43,10 @@ A pull never deletes anything on the site. After Apply, the plugin tells the sit
 
 The notes use only keys the `pc` schema already has. Player text goes into the note through an escaping writer, so it cannot add links, embeds, tags, callouts, templates or code fences, or change the frontmatter. The player's name is saved only in `bts-player`, which the vault standard never publishes. No `bts-visibility` is set, so the note is private by default.
 
+## Known limit
+
+Obsidian does not let a plugin stop its HTTP calls from following redirects. The plugin only calls the exact pinned address, so a redirect needs the site operator to cause it. If you do not control the site and do not trust its operator, ask for a token that you can revoke, and revoke it when in doubt.
+
 ## Revoking
 
 Ask the site admin to revoke your token (the site README has the SQL), then run **Set up intake connection** with the new string. To stop using intake at once, press Remove in that modal.

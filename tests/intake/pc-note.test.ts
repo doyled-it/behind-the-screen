@@ -151,6 +151,27 @@ describe("escapeInline", () => {
   });
 });
 
+describe("invisible and directional characters", () => {
+  const hostile = "Ev\u202Eil\u200B\u200D\u2066\u0085Name\uFEFF\u00AD\u2060";
+
+  it("are removed from body text and frontmatter", () => {
+    expect(escapeInline(hostile)).toBe("EvilName");
+    const note = buildPcNote(
+      { ...wren, character: hostile, player: hostile, class: hostile },
+      link,
+    );
+    expect(note).not.toMatch(/[\u202A-\u202E\u2066-\u2069\u200B-\u200F\u0085\uFEFF\u00AD\u2060]/);
+    expect(parseNote(note).frontmatter).toMatchObject({
+      name: "EvilName",
+      "bts-player": "EvilName",
+    });
+  });
+
+  it("are removed from file names", () => {
+    expect(pcNotePath(campaign, hostile, new Set())).toBe("campaigns/dungeon/pcs/EvilName.md");
+  });
+});
+
 describe("pcNotePath", () => {
   const none = new Set<string>();
   const inside = (p: string) => {
