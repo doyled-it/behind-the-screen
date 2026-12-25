@@ -4,3 +4,7 @@ node_modules/
 .DS_Store
 briefs/*
 !briefs/kickoff.md
+main.js
+data.json
+*.log
+dist
