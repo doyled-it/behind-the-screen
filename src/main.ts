@@ -1,21 +1,36 @@
 import { Notice, Plugin, debounce } from "obsidian";
 import { findCampaigns, getActiveCampaign, type Campaign } from "./core/campaigns";
+import type { Journal } from "./core/edit/changes";
+import { undoJournal } from "./core/edit/changes";
+import { buildContext } from "./core/post-session/context";
+import type { Draft } from "./core/post-session/draft";
+import { noModelProvider, type DraftProvider } from "./core/post-session/draft-provider";
 import { CampaignSuggestModal } from "./ui/campaign-modal";
 import { indexFromMetadataCache } from "./ui/obsidian-vault-adapter";
+import { ObsidianWritableVault } from "./ui/post-session/obsidian-writable-vault";
+import { WalkthroughModal } from "./ui/post-session/walkthrough-modal";
 import { renderStatus } from "./ui/status-bar";
 
 export interface BehindTheScreenSettings {
   activeCampaignId: string | null;
+  /** The last applied post-session run, kept so it can be undone. */
+  lastPostSession: Journal | null;
+  /** An unfinished walkthrough, kept so a dismissed modal can resume. */
+  postSessionDraft: { campaignId: string; draft: Draft; savedAt: string } | null;
 }
 
 export const DEFAULT_SETTINGS: BehindTheScreenSettings = {
   activeCampaignId: null,
+  lastPostSession: null,
+  postSessionDraft: null,
 };
 
 export default class BehindTheScreenPlugin extends Plugin {
   override settings: BehindTheScreenSettings = { ...DEFAULT_SETTINGS };
   campaigns: Campaign[] = [];
   private statusEl: HTMLElement | null = null;
+  /** Who drafts text in the post-session walkthrough. The AI issue replaces this. */
+  draftProvider: DraftProvider = noModelProvider;
 
   override async onload(): Promise<void> {
     await this.loadSettings();
@@ -24,6 +39,17 @@ export default class BehindTheScreenPlugin extends Plugin {
       id: "select-campaign",
       name: "Select active campaign",
       callback: () => this.openSelector(),
+    });
+
+    this.addCommand({
+      id: "post-session",
+      name: "Run post-session walkthrough",
+      callback: () => void this.runPostSession(),
+    });
+    this.addCommand({
+      id: "post-session-undo",
+      name: "Undo last post-session walkthrough",
+      callback: () => void this.undoLastPostSession(),
     });
 
     const status = this.addStatusBarItem();
@@ -92,5 +118,61 @@ export default class BehindTheScreenPlugin extends Plugin {
     this.settings.activeCampaignId = campaign.id;
     await this.saveSettings();
     this.render();
+  }
+
+  setDraftProvider(provider: DraftProvider): void {
+    this.draftProvider = provider;
+  }
+
+  /** Open the walkthrough for the active campaign, or ask for one first. */
+  async runPostSession(): Promise<void> {
+    const campaign = this.activeCampaign;
+    if (!campaign) {
+      new Notice("Select a campaign first, then run the walkthrough again.");
+      this.openSelector();
+      return;
+    }
+    const ctx = buildContext(indexFromMetadataCache(this.app), campaign, this.campaigns);
+    new WalkthroughModal({
+      app: this.app,
+      ctx,
+      vault: new ObsidianWritableVault(this.app),
+      provider: this.draftProvider,
+      savedDraft: this.settings.postSessionDraft,
+      onDraft: (draft) => this.saveDraft(draft),
+      onApplied: async (journal) => {
+        this.settings.lastPostSession = journal;
+        await this.saveSettings();
+      },
+    }).open();
+  }
+
+  /** Keep the unfinished draft for resuming, or clear it with null. */
+  async saveDraft(draft: Draft | null): Promise<void> {
+    const campaign = this.activeCampaign;
+    this.settings.postSessionDraft =
+      draft && campaign
+        ? { campaignId: campaign.id, draft, savedAt: new Date().toISOString() }
+        : null;
+    await this.saveSettings();
+  }
+
+  async undoLastPostSession(): Promise<void> {
+    const journal = this.settings.lastPostSession;
+    if (!journal) {
+      new Notice("Nothing to undo.");
+      return;
+    }
+    const { skipped } = await undoJournal(new ObsidianWritableVault(this.app), journal);
+    this.settings.lastPostSession =
+      skipped.length === 0
+        ? null
+        : { ...journal, files: journal.files.filter((f) => skipped.includes(f.path)) };
+    await this.saveSettings();
+    new Notice(
+      skipped.length === 0
+        ? `Undid ${journal.label}.`
+        : `Undid ${journal.label}, except for notes edited since: ${skipped.join(", ")}`,
+    );
   }
 }
