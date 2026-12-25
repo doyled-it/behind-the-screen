@@ -37,6 +37,8 @@ You see a dry run first. Each character is one of:
 
 Press Apply to write. Nothing is written on Cancel. Before each write the plugin reads the note again and skips it if it changed since the plan.
 
+A pull returns at most 50 records, oldest first. If more are waiting, run the command again after Apply.
+
 ## What is pulled and deleted
 
 A pull never deletes anything on the site. After Apply, the plugin tells the site the ids it wrote or found identical, and the site deletes those copies at once. A declined or rejected record stays on the site until it expires, 30 days after it was submitted. If the acknowledgement fails, the notes are still written, and the next pull plans them as unchanged and tries again.
