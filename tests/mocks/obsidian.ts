@@ -17,6 +17,8 @@ export class MockEl {
   listeners = new Map<string, Handler[]>();
   textContent = "";
   icon: string | null = null;
+  disabled = false;
+  parent: MockEl | null = null;
 
   constructor(public tag = "div") {}
 
@@ -41,6 +43,10 @@ export class MockEl {
   setText(text: string): void {
     this.textContent = text;
   }
+  remove(): void {
+    if (this.parent) this.parent.children = this.parent.children.filter((c) => c !== this);
+    this.parent = null;
+  }
   empty(): void {
     this.children = [];
     this.textContent = "";
@@ -49,12 +55,14 @@ export class MockEl {
     this.listeners.set(type, [...(this.listeners.get(type) ?? []), handler]);
   }
   dispatch(type: string, event: unknown = {}): void {
+    if (type === "click" && this.disabled) return;
     (this.listeners.get(type) ?? []).forEach((h) => h(event));
   }
   createEl(tag: string, options: ElOptions = {}): MockEl {
     const el = new MockEl(tag);
     if (options.cls) el.addClass(...options.cls.split(" "));
     if (options.text) el.textContent = options.text;
+    el.parent = this;
     this.children.push(el);
     return el;
   }
@@ -135,14 +143,20 @@ export class Notice {
 
 export class Modal {
   opened = false;
+  contentEl = new MockEl();
+  titleEl = new MockEl();
   constructor(public app: unknown) {}
   open(): void {
     this.opened = true;
     openedModals.push(this);
+    this.onOpen();
   }
   close(): void {
     this.opened = false;
+    this.onClose();
   }
+  onOpen(): void {}
+  onClose(): void {}
 }
 
 export const openedModals: Modal[] = [];
@@ -195,6 +209,19 @@ export class MockApp {
       path in this.files ? new TFile(path) : null,
     cachedRead: (file: TFile): Promise<string> =>
       Promise.resolve(this.files[file.path]?.text ?? ""),
+    read: (file: TFile): Promise<string> => Promise.resolve(this.files[file.path]?.text ?? ""),
+    modify: (file: TFile, data: string): Promise<void> => {
+      const entry = this.files[file.path];
+      if (!entry) return Promise.reject(new Error(`No such file: ${file.path}`));
+      entry.text = data;
+      return Promise.resolve();
+    },
+    process: (file: TFile, fn: (data: string) => string): Promise<string> => {
+      const entry = this.files[file.path];
+      if (!entry) return Promise.reject(new Error(`No such file: ${file.path}`));
+      entry.text = fn(entry.text ?? "");
+      return Promise.resolve(entry.text);
+    },
     on: (name: string, cb: Handler) => this.on(`vault:${name}`, cb),
   };
 

@@ -1,7 +1,9 @@
 import { Notice, Plugin, debounce } from "obsidian";
 import { findCampaigns, getActiveCampaign, type Campaign } from "./core/campaigns";
+import { applyImportPlan, planStrongStartImport } from "./core/import/strong-start";
 import { CampaignSuggestModal } from "./ui/campaign-modal";
-import { indexFromMetadataCache } from "./ui/obsidian-vault-adapter";
+import { indexFromMetadataCache, ObsidianWritableVault } from "./ui/obsidian-vault-adapter";
+import { StrongStartImportModal } from "./ui/strong-start-import-modal";
 import { renderStatus } from "./ui/status-bar";
 
 export interface BehindTheScreenSettings {
@@ -24,6 +26,12 @@ export default class BehindTheScreenPlugin extends Plugin {
       id: "select-campaign",
       name: "Select active campaign",
       callback: () => this.openSelector(),
+    });
+
+    this.addCommand({
+      id: "import-strong-start",
+      name: "Import from Strong Start",
+      callback: () => void this.openStrongStartImport(),
     });
 
     const status = this.addStatusBarItem();
@@ -86,6 +94,21 @@ export default class BehindTheScreenPlugin extends Plugin {
         (campaign) => this.selectCampaign(campaign),
       ).open();
     }
+  }
+
+  /** Plan the import (a dry run), show the report, and write only when the user confirms. */
+  async openStrongStartImport(): Promise<void> {
+    const vault = new ObsidianWritableVault(this.app);
+    const plan = await planStrongStartImport(vault);
+    if (plan.notes.length === 0) {
+      new Notice("No Strong Start notes found");
+      return;
+    }
+    new StrongStartImportModal(this.app, plan, async () => {
+      const result = await applyImportPlan(vault, plan);
+      this.refresh();
+      return result;
+    }).open();
   }
 
   async selectCampaign(campaign: Campaign): Promise<void> {

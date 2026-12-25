@@ -42,3 +42,37 @@ No custom fonts.
   color: var(--text-faint);
   font-size: var(--font-ui-smaller);
 }
+
+.bts-import-report {
+  max-height: 50vh;
+  overflow: auto;
+  padding: var(--size-4-2);
+  background: var(--background-secondary);
+  border-radius: var(--radius-s);
+  font-family: var(--font-monospace);
+  font-size: var(--font-smaller);
+  white-space: pre;
+}
+
+.bts-import-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--size-4-2);
+  margin-top: var(--size-4-3);
+}
+
+.bts-import-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-2-2);
+}
+
+.bts-import-result {
+  margin-top: var(--size-4-3);
+  color: var(--text-normal);
+}
+
+.bts-import-icon {
+  order: -1;
+  display: inline-flex;
+}
