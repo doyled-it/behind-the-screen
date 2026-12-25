@@ -19,7 +19,7 @@ Both tools use the same XP budget per character. They read it differently.
 
 IT shows the highest band whose budget is at or below the encounter XP (`findLast(totalXp >= threshold)`, `dnd5e-55.ts:93`). Anything under the Low budget is Trivial. That is a floor reading: you must reach a budget to earn the label.
 
-The SRD says to spend "as much of your XP budget as you can without going over". That is a ceiling reading: an encounter whose XP is up to a budget belongs to that band. Its own Example 2 settles which reading the SRD means. The party is five level 3 characters (Low 750, Moderate 1,125, High 1,875 XP). The encounter is a wight, a warhorse skeleton and six skeletons, worth 1,100 XP. The SRD calls it a Moderate encounter. IT calls it Low, because 1,100 is under 1,125.
+The SRD says to spend "as much of your XP budget as you can without going over". That is a ceiling reading: an encounter whose XP is up to a budget belongs to that band. Its own Example 2 settles which reading the SRD means. The party is five level 3 characters (Low 750, Moderate 1,125, High 2,000 XP). The encounter is a wight, a warhorse skeleton and six skeletons, worth 1,100 XP. The SRD calls it a Moderate encounter. IT calls it Low, because 1,100 is under 1,125.
 
 We use the ceiling reading. The band is the lowest one whose party budget covers the XP.
 
