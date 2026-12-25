@@ -13,6 +13,7 @@ export interface WritableVault extends VaultAdapter {
  * - no-campaign: no campaign resolves for a note that needs one
  * - no-session-number: a session with no usable number
  * - would-not-validate: the mapped note would fail `validateNote`
+ * - byte-order-mark: the note starts with a byte order mark, which the patcher does not handle
  * - unsafe-edit: the edit would change an existing key, or the result does not parse
  * Warning-only codes (the note is still imported):
  * - bad-field: a Strong Start field is missing or malformed and was not mapped

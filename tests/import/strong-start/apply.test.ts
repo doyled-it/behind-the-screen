@@ -42,6 +42,18 @@ describe("applyImportPlan", () => {
     expect(vault.files.get("a.md")).toBe("edited");
   });
 
+  it("reports a note that vanished after the plan as a conflict and applies the rest", async () => {
+    const vault = new WritableMemoryVault({ "b.md": "b0" });
+    const result = await applyImportPlan(
+      vault,
+      plan([note("a.md", "a0", "a1"), note("b.md", "b0", "b1")]),
+    );
+    expect(result.conflicts).toEqual(["a.md"]);
+    expect(result.written).toEqual(["b.md"]);
+    expect(result.failed).toBeUndefined();
+    expect(vault.files.get("b.md")).toBe("b1");
+  });
+
   it("restores earlier writes when a later write fails", async () => {
     const vault = new WritableMemoryVault({ "a.md": "a0", "b.md": "b0", "c.md": "c0" });
     vault.failWrite.add("c.md");

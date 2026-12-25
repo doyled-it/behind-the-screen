@@ -237,7 +237,7 @@ Input for the one-time importer (`strong-start-import`). Strong Start keeps its 
 | `location` | `location` | The `## Aspects` section is copied. |
 | `quest` | `thread` with `bts-kind: quest` | `status` open or done to `bts-status` open or resolved. |
 | `monster` | `creature` | `statblock: true`, `name`, `cr`, `ac`, `hp` from the Strong Start fields; `flavor` splits into `size` and `type` where it parses. The stat block in the body is kept. `role`, `dc`, `profBonus`, `attacks`, `damagePerAttack`, `damageDice`, `damageTypes`, `abilities`, `features` and `template` have no standard key. The importer writes them into a `## Strong Start fields` list in the body so nothing is lost. `name` comes from the note title, because Strong Start has no `name` field. |
-| `table` | `table` | `tableId` to `bts-table-id`. Rows are unchanged. |
+| `table` | `table` | `tableId` to `bts-table-id`, written as a kebab id (`Pocket Loot 2` becomes `pocket-loot-2`). Rows are unchanged. |
 
 Every imported note also gets `bts-campaign`, from its `campaign` link.
 

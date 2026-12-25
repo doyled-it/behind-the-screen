@@ -233,4 +233,17 @@ describe("planStrongStartImport", () => {
     expect(summary.byType).toEqual({ campaign: 1, npc: 1, session: 1 });
     expect(summary.warnings).toBeGreaterThan(0);
   });
+
+  it("skips a Strong Start note that starts with a byte order mark, with a warning", async () => {
+    const vault = new InMemoryVault({
+      "Ashfall Reach.md": CAMPAIGN,
+      "NPCs/Krek.md": `\uFEFF${NPC}`,
+    });
+    const plan = await planStrongStartImport(vault);
+    const krek = plan.notes.find((n) => n.path === "NPCs/Krek.md");
+    expect(krek?.action).toBe("skip");
+    expect(krek?.reason).toBe("byte-order-mark");
+    expect(krek?.warnings.map((w) => w.code)).toContain("byte-order-mark");
+    expect(krek?.after).toBe(krek?.before);
+  });
 });

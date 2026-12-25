@@ -2,7 +2,7 @@ import type { ApplyResult, ImportPlan, WritableVault } from "./types";
 
 /**
  * Write an import plan to a vault. Each write is guarded: the note's current text must equal the
- * text the plan was built from, or it is reported as a conflict and left alone. When a write
+ * text the plan was built from, or it is reported as a conflict and left alone (so is a note that can no longer be read). When a write
  * fails, every note written earlier in this run is restored to its original text.
  *
  * TODO: this module should move to the shared edit layer once that is on main.
@@ -16,12 +16,19 @@ export async function applyImportPlan(
 
   for (const note of plan.notes) {
     if (note.action !== "import") continue;
+    let current: string;
     try {
-      const current = await vault.read(note.path);
-      if (current !== note.before) {
-        result.conflicts.push(note.path);
-        continue;
-      }
+      current = await vault.read(note.path);
+    } catch {
+      // The note was deleted or became unreadable after the plan: leave it, apply the rest.
+      result.conflicts.push(note.path);
+      continue;
+    }
+    if (current !== note.before) {
+      result.conflicts.push(note.path);
+      continue;
+    }
+    try {
       await vault.write(note.path, note.after);
     } catch (error) {
       result.failed = {

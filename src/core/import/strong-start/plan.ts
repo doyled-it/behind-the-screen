@@ -9,6 +9,7 @@ import { mapStrongStartNote, type Mapped } from "./map";
 import { STRONG_START_TYPES, type ImportPlan, type ImportWarning, type PlannedNote } from "./types";
 
 const BATCH = 64;
+const BOM = "\uFEFF";
 
 interface Source {
   path: string;
@@ -72,7 +73,10 @@ async function readSources(vault: VaultAdapter): Promise<{ sources: Source[]; ig
     const read = await Promise.all(
       batch.map(async (path) => {
         const text = await vault.read(path);
-        return { path, text, frontmatter: parseNote(text).frontmatter };
+        // A leading byte order mark hides the frontmatter from the reader; look past it so the
+        // note is reported as skipped instead of silently ignored.
+        const parsed = parseNote(text.startsWith(BOM) ? text.slice(1) : text);
+        return { path, text, frontmatter: parsed.frontmatter };
       }),
     );
     for (const r of read) {
@@ -160,6 +164,13 @@ function planOne(
   };
 
   if (fm["bts-type"] !== undefined) return skipped(note, ssType, "already-standard", warnings);
+  if (note.text.startsWith(BOM)) {
+    warn(
+      "byte-order-mark",
+      "The note starts with a byte order mark, so it cannot be patched safely; remove the mark and run the import again.",
+    );
+    return skipped(note, ssType, "byte-order-mark", warnings);
+  }
   const lazy = fm.lazyCampaign;
   if (!isRecord(lazy) || !isKnownType(ssType)) {
     warn(
