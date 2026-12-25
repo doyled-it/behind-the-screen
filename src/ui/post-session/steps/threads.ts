@@ -1,5 +1,14 @@
 import type { Draft } from "../../../core/post-session/draft";
-import { dropdown, heading, listEditor, note, textInput, updateRows } from "./form-kit";
+import {
+  dropdown,
+  heading,
+  listEditor,
+  note,
+  oneLine,
+  textArea,
+  textInput,
+  updateRows,
+} from "./form-kit";
 import { THREAD_ACTIONS, THREAD_KINDS, asOptions, opt } from "./options";
 import type { StepRender } from "./types";
 
@@ -37,11 +46,13 @@ export const renderThreads: StepRender = (el, env) => {
         value: item.action,
         onChange: (v) => ((item.action = v as typeof item.action), changed()),
       });
-      textInput(box, {
+      textArea(box, env, {
         name: "Update",
         desc: "One line, added to the note with the session number.",
         value: item.note ?? "",
-        onChange: (v) => ((item.note = v), changed()),
+        kind: "thread-update",
+        rows: 2,
+        onChange: (v) => ((item.note = oneLine(v)), changed()),
       });
     },
   });

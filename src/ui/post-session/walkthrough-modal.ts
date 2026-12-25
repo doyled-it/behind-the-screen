@@ -1,5 +1,5 @@
 import { Modal, Notice, setIcon, type App } from "obsidian";
-import { applyChangeSet, type ChangeSet, type Journal } from "../../core/edit/changes";
+import { applyChangeSet, summarise, type ChangeSet, type Journal } from "../../core/edit/changes";
 import type { WritableVault } from "../../core/edit/writable-vault";
 import type { CampaignContext, SessionRef } from "../../core/post-session/context";
 import { completedSteps, emptyDraft, type Draft } from "../../core/post-session/draft";
@@ -281,6 +281,10 @@ export class WalkthroughModal extends Modal {
         return;
       }
       this.done = true;
+      const { created, modified } = summarise(chosen);
+      new Notice(
+        `Updated ${modified} ${modified === 1 ? "note" : "notes"}, created ${created}. Undo with the command Undo last post-session walkthrough.`,
+      );
       await this.opts.onApplied(result.journal);
       await this.opts.onDraft(null);
       this.close();

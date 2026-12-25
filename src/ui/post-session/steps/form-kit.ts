@@ -38,6 +38,8 @@ export function textArea(
     value: string;
     placeholder?: string;
     kind?: DraftKind;
+    /** Visible rows; defaults to a tall field for prose. */
+    rows?: number;
     onChange: (v: string) => void;
   },
 ): void {
@@ -47,7 +49,7 @@ export function textArea(
   s.addTextArea((t) => {
     t.setValue(o.value).onChange(o.onChange);
     if (o.placeholder) t.setPlaceholder(o.placeholder);
-    t.inputEl.rows = Platform.isMobile ? 5 : 7;
+    t.inputEl.rows = o.rows ?? (Platform.isMobile ? 5 : 7);
     area = t.inputEl;
   });
   const kind = o.kind;
@@ -87,10 +89,18 @@ export function textArea(
 /** A native checkbox with a visible label. `inputCls` goes on the input. */
 export function checkRow(
   el: HTMLElement,
-  o: { label: string; checked: boolean; inputCls?: string; onChange: (on: boolean) => void },
+  o: {
+    label: string;
+    /** Spoken name when it should say more than the visible label. */
+    ariaLabel?: string;
+    checked: boolean;
+    inputCls?: string;
+    onChange: (on: boolean) => void;
+  },
 ): HTMLInputElement {
   const row = el.createEl("label", { cls: "bts-walk-check" });
   const box = row.createEl("input", { type: "checkbox", cls: o.inputCls });
+  if (o.ariaLabel) box.setAttribute("aria-label", o.ariaLabel);
   box.checked = o.checked;
   box.addEventListener("change", () => o.onChange(box.checked));
   row.createSpan({ text: o.label });
@@ -124,7 +134,10 @@ export function button(
   cls = "bts-walk-add",
 ): void {
   new Setting(el).addButton((b) => {
-    b.setButtonText(label).setIcon(icon).onClick(onClick);
+    b.buttonEl.empty();
+    setIcon(b.buttonEl.createSpan({ cls: "bts-walk-btn-icon" }), icon);
+    b.buttonEl.createSpan({ cls: "bts-walk-btn-label", text: label });
+    b.onClick(onClick);
     b.buttonEl.addClass(cls);
   });
 }
@@ -196,7 +209,8 @@ export function updateRows<T extends { path: string }>(
     };
     const existing = o.items.find((i) => i.path === ref.path);
     checkRow(wrap, {
-      label: `${ref.name}: ${o.toggleLabel}`,
+      label: ref.name,
+      ariaLabel: `${ref.name}: ${o.toggleLabel}`,
       checked: !!existing,
       inputCls: "bts-walk-update-toggle",
       onChange: (on) => {
@@ -214,4 +228,9 @@ export function updateRows<T extends { path: string }>(
 export function heading(el: HTMLElement, text: string, icon?: string): void {
   const s = new Setting(el).setName(text).setHeading();
   if (icon) setIcon(s.nameEl.createSpan({ cls: "bts-walk-icon" }), icon);
+}
+
+/** Collapse line breaks so a one-line update stays one line in the note. */
+export function oneLine(text: string): string {
+  return text.replace(/\s*\r?\n\s*/g, " ");
 }

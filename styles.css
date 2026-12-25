@@ -186,6 +186,25 @@ No custom fonts.
 .bts-walk-checks {
   display: flex;
   flex-direction: column;
+  margin-bottom: var(--size-4-3);
+}
+
+.bts-walk-body .setting-item-heading {
+  margin-top: var(--size-4-3);
+}
+
+.bts-walk-btn-icon {
+  display: inline-flex;
+  margin-right: var(--size-2-3);
+}
+
+.bts-walk-add {
+  display: inline-flex;
+  align-items: center;
+}
+
+.bts-walk-update-fields .bts-walk-area textarea {
+  min-height: 0;
 }
 
 .bts-walk-note,
@@ -281,11 +300,11 @@ No custom fonts.
 }
 
 .bts-walk-diff-line.is-add {
-  background: var(--background-modifier-success);
+  background: rgba(var(--color-green-rgb), 0.15);
 }
 
 .bts-walk-diff-line.is-del {
-  background: var(--background-modifier-error);
+  background: rgba(var(--color-red-rgb), 0.15);
 }
 
 .bts-walk-diff-gap {
@@ -305,6 +324,10 @@ No custom fonts.
 .is-mobile .bts-walk input[type="text"],
 .is-mobile .bts-walk input[type="date"] {
   min-height: max(var(--input-height), 44px);
+}
+
+.is-mobile .bts-walk-add {
+  min-height: 44px;
 }
 
 .is-mobile .bts-walk-check {

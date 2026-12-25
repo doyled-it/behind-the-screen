@@ -263,6 +263,60 @@ describe("step forms", () => {
   });
 });
 
+describe("update rows and add buttons", () => {
+  it("shows only the note name on NPC and thread rows, with the purpose in aria-label", async () => {
+    const h = await open();
+    for (let i = 0; i < 3; i++) await next(h);
+    const toggles = h.el.findAll("bts-walk-update-toggle");
+    expect(toggles.length).toBeGreaterThan(0);
+    const label = toggles[0]!.parent!;
+    expect(label.allText()).not.toMatch(/met or changed/);
+    expect(toggles[0]!.getAttribute("aria-label")).toMatch(/: met or changed$/);
+    await next(h);
+    const threadToggle = h.el.findAll("bts-walk-update-toggle")[0]!;
+    expect(threadToggle.parent!.allText()).not.toMatch(/changed this session/);
+    expect(threadToggle.getAttribute("aria-label")).toMatch(/: changed this session$/);
+  });
+
+  it("gives every add button a visible text label and a plus icon", async () => {
+    const h = await open();
+    const labels: string[] = [];
+    for (let i = 0; i < 8; i++) {
+      for (const b of h.el.findAll("bts-walk-add")) {
+        labels.push(b.allText());
+        expect(b.children.some((c) => c.icon === "plus")).toBe(true);
+      }
+      await next(h);
+    }
+    for (const want of ["Add event", "Add NPC", "Add thread", "Add item", "Add location"]) {
+      expect(labels).toContain(want);
+    }
+  });
+
+  it("offers the Draft button on NPC and thread update fields with the right kind", async () => {
+    const kinds: string[] = [];
+    const provider: DraftProvider = {
+      id: "stub",
+      isAvailable: () => true,
+      draft: (req) => {
+        kinds.push(req.kind);
+        return Promise.resolve("Line from the stub.");
+      },
+    };
+    const h = await open({ provider });
+    for (let i = 0; i < 3; i++) await next(h);
+    await click(h.el.findAll("bts-walk-update-toggle")[0]);
+    await click(h.el.findByText("Draft with stub"));
+    await next(h);
+    await click(h.el.findAll("bts-walk-update-toggle")[0]);
+    await click(h.el.findByText("Draft with stub"));
+    expect(kinds).toEqual(["npc-update", "thread-update"]);
+    await toReview(h);
+    expect(lastDraft().npcs?.updates[0]?.note).toBe("Line from the stub.");
+    expect(lastDraft().threads?.updates[0]?.note).toBe("Line from the stub.");
+  });
+});
+
 describe("review and apply", () => {
   async function reviewWithLog() {
     const h = await open();
@@ -296,6 +350,9 @@ describe("review and apply", () => {
     expect(snap[SESSION_2]).toContain("They crossed the ford.");
     expect(snap["campaigns/salt-road/npcs/New.md"]).toBeUndefined();
     expect(h.applied).toHaveLength(1);
+    expect(notices.join(" ")).toContain(
+      "Updated 1 note, created 0. Undo with the command Undo last post-session walkthrough.",
+    );
     expect((h.applied[0] as { files: unknown[] }).files).toHaveLength(1);
     expect(h.drafts[h.drafts.length - 1]).toBeNull();
     expect((h.modal as unknown as { opened: boolean }).opened).toBe(false);
@@ -311,6 +368,19 @@ describe("review and apply", () => {
     expect(vi.mocked(buildChangeSet)).toHaveBeenCalledTimes(2);
     expect(stepText(h)).toBe("Step 9 of 9");
     expect((h.modal as unknown as { opened: boolean }).opened).toBe(true);
+  });
+
+  it("shows the stale notice and rebuilds when a write fails after the pre-check", async () => {
+    const h = await reviewWithLog();
+    const real = h.vault.create.bind(h.vault);
+    h.vault.create = () => Promise.reject(new Error("disk went away"));
+    const before = h.vault.snapshot();
+    await click(h.el.find("bts-walk-next"));
+    h.vault.create = real;
+    expect(h.vault.snapshot()).toEqual(before);
+    expect(h.applied).toHaveLength(0);
+    expect(notices.join(" ")).toMatch(/New.*changed while you were working/);
+    expect(vi.mocked(buildChangeSet)).toHaveBeenCalledTimes(2);
   });
 
   it("reads clearly when nothing changed and disables Apply", async () => {
