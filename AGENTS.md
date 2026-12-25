@@ -49,3 +49,12 @@ Run lint, typecheck, test and build before claiming work is done.
 - Skipped paths: non-`.md` files, any segment named `_templates`, any dot-directory.
 - Error codes: `schema-violation`, `unknown-bts-key`, `unknown-bts-type`, `yaml-parse-error`.
 - Warning codes: `layout-name-parentheses`, `tracker-sync-off`, `settings-parse-error`.
+
+## Publisher
+
+`src/core/publish/` turns one campaign into a sanitised JSON bundle for the static site. Pure code, no `obsidian` import.
+
+- `strip.ts`: `sanitizeBody` removes `bts-` callouts, `%%` comments, HTML comments, code fences and Dataview, DataviewJS and Templater text. `links.ts`: `rewriteLinks`, `cleanup`, `selfCheck`. `allowlist.ts`: frontmatter keys per type. `export.ts`: `buildExport(vault, campaignPath)`, `serializeBundle`, `bundleFileName`. `report.ts`: `formatReport`. `types.ts`: bundle types. The bundle schema is `schemas/publish-bundle.schema.json`.
+- Nothing leaves unless the campaign note says `bts-publish: true` (the literal boolean) and a note says `bts-visibility: players` exactly. Membership is `bts-campaign` or the campaign folder, never the "only campaign" fallback. `session-zero` never leaves. Links to private notes are dropped. No attachments. When unsure, remove the text.
+- The report names left-out notes by path and counts removals. It never repeats removed text.
+- Golden file: `fixtures/publish/lantern-coast.bundle.json` is built from `fixtures/vaults/publish/` (an invented adversarial vault; every private body string starts with `SECRET-`). Regenerate it with `UPDATE_GOLDEN=1 npx vitest run tests/publish/export.test.ts`, then read the whole file and check that no `SECRET-` text is in it before committing. The site repo keeps a copy.

@@ -60,6 +60,7 @@ Every type also accepts `bts-visibility`, `aliases` and `tags`. "Req" means requ
 | `bts-system` | free string, advisory (for example `dnd5e-2024`) | |
 | `bts-status` | `active`, `paused`, `archived` | |
 | `bts-calendar` | name of the Calendarium calendar this campaign uses | |
+| `bts-publish` | `true` or `false`. Opts the campaign in to publishing. Only the boolean `true` counts; see Spoiler control. | |
 
 ### session-zero (one per campaign)
 
@@ -196,6 +197,7 @@ Calendarium picks a note's calendar from `fc-calendar`, else from its top-level 
 | Private by default | `bts-visibility` is `gm` or `players`. A note is shared only when it is exactly `players`. Absent, `gm` or any other value means private. |
 | No inheritance | A folder, a campaign note or a session never makes other notes visible. Each note opts in. |
 | Hide a block | Write a callout of type `bts-gm`: `> [!bts-gm] Title`. The block ends where the quoted block ends. `> [!bts-gm]- Title` starts folded. The DM sees it in Obsidian; a publisher drops it. Write `bts-gm` callouts at the top level of the note, never nested inside another callout. A publisher must drop a callout of this type at any depth. |
+| Publishing opt-in | A publisher exports nothing from a campaign unless its campaign note says `bts-publish: true`. Even then it exports only notes that are exactly `bts-visibility: players` and are tied to that campaign by `bts-campaign` or by sitting in its folder. The `session-zero` type is never exported. `bts-publish` itself is never copied out. |
 | Frontmatter | Private unless the publish issue allowlists a key. `bts-player`, `bts-steps-done`, `bts-lines` and `bts-veils` are never published. |
 | Leak risk | GM text outside a callout in a `players` note is published. The session template puts all GM material in one foldable `bts-gm` callout. |
 

@@ -155,7 +155,7 @@ function linkUrl(raw: string): string {
 
 /**
  * Tidy what the removals leave behind: link reference definitions, trailing block ids, headings
- * with nothing in them, whitespace-only lines and runs of blank lines.
+ * and list items with nothing in them, whitespace-only lines and runs of blank lines.
  */
 export function cleanup(text: string): string {
   return text
@@ -163,6 +163,7 @@ export function cleanup(text: string): string {
     .replace(/[ \t]+\^[A-Za-z0-9-]+[ \t]*$/gm, "")
     .replace(/^[ \t]*\^[A-Za-z0-9-]+[ \t]*$/gm, "")
     .replace(/^[ \t]*#{1,6}[ \t]*(?:#+[ \t]*)?$/gm, "")
+    .replace(/^(?:[ \t]*>)*[ \t]*(?:[-*+]|\d{1,9}[.)])[ \t]*(?:\n|$)/gm, "")
     .replace(/^[ \t]+$/gm, "")
     .replace(/[ \t]+$/gm, "")
     .replace(/\n{3,}/g, "\n\n")

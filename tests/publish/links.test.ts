@@ -198,6 +198,23 @@ describe("rewriteLinks: counts", () => {
 });
 
 describe("cleanup", () => {
+  it("removes list items that a removal left empty", () => {
+    const input = [
+      "- keep",
+      "-",
+      "- ",
+      "* ",
+      "1.",
+      "  - ",
+      "  - nested keep",
+      "> - ",
+      "> - quoted keep",
+    ];
+    expect(cleanup(input.join("\n"))).toBe(
+      ["- keep", "  - nested keep", "> - quoted keep"].join("\n"),
+    );
+  });
+
   it("drops link reference definitions", () => {
     expect(cleanup('a\n\n[ref]: https://example.com "t"\n[SECRET-ref]: SECRET-x\nb')).toBe(
       "a\n\nb",

@@ -1,0 +1,189 @@
+{
+  "format": "bts-publish-bundle",
+  "version": 1,
+  "campaign": {
+    "id": "lantern-coast",
+    "name": "The Lantern Coast",
+    "system": "dnd5e-2024",
+    "status": "active"
+  },
+  "home": "the-lantern-coast",
+  "notes": [
+    {
+      "slug": "the-lantern-coast",
+      "type": "campaign",
+      "title": "The Lantern Coast",
+      "frontmatter": {},
+      "markdown": "# The Lantern Coast\n\nPUBLIC-campaign-pitch A string of harbor towns lit by lamps that must never go out.\n\n## Table of contents\n\n- [Session 1](bts-note:session-1)\n- [Session 2](bts-note:session-2)"
+    },
+    {
+      "slug": "session-1",
+      "type": "session",
+      "title": "Session 1",
+      "frontmatter": {
+        "bts-session": 1,
+        "bts-status": "played",
+        "bts-played": "2026-05-02",
+        "fc-date": "1204-06-01",
+        "fc-calendar": "Coast Calendar"
+      },
+      "markdown": "# Session 1\n\n## Recap\n\nPUBLIC-session-1-recap The caravan reached the ford. Talk to [Maro Pell](bts-note:maro-pell) and see [the quay](bts-note:salt-quay).\nThe ferryman  waved.  Then the lamps came on.\n\n> [!note] Local color\n> PUBLIC-session-1-callout Gulls everywhere.\n>\n> PUBLIC-session-1-callout-tail\n\nDynamic text:  and  and  done.\n\n## Links\n\n- Private note, no alias:\n- Private note, with alias:\n- Same name, private in this campaign, public in the other:\n- Self link by name: [Session 1](bts-note:session-1)\n- Section link:\n- Other campaign by name:\n- Other campaign by path:\n- Link to a heading of a public note: [Salt Quay](bts-note:salt-quay)\n- External: [Lanterns](https://example.com/lanterns)\n- Script:\n- App link:\n- Bare app link:\n- Markdown link to a private note:\n- Markdown link to a public note: [the envoy](bts-note:cross-filed-envoy)\n- Unclosed:"
+    },
+    {
+      "slug": "session-2",
+      "type": "session",
+      "title": "Session 2",
+      "frontmatter": {
+        "bts-session": 2,
+        "bts-status": "played",
+        "bts-played": "2026-05-09",
+        "fc-date": "1204-06-04"
+      },
+      "markdown": "# Session 2\n\nPUBLIC-session-2-intro The party crossed the fog.\n\nPUBLIC-session-2-after-lazy\n\n- PUBLIC-session-2-list-item\n\n> - quoted list\n\nPUBLIC-session-2-middle\n\nPUBLIC-session-2-end   [Maro Pell](bts-note:maro-pell)"
+    },
+    {
+      "slug": "session-4",
+      "type": "session",
+      "title": "Session 4",
+      "frontmatter": {
+        "bts-session": 4,
+        "bts-status": "played"
+      },
+      "markdown": "# Session 4\n\nPUBLIC-session-4-before The last visible line."
+    },
+    {
+      "slug": "session-5",
+      "type": "session",
+      "title": "Session 5",
+      "frontmatter": {
+        "bts-session": 5,
+        "bts-status": "planned"
+      },
+      "markdown": "# Session 5\n\nPUBLIC-session-5-before Only this is visible."
+    },
+    {
+      "slug": "ilsa-varn",
+      "type": "pc",
+      "title": "Ilsa Varn",
+      "frontmatter": {
+        "bts-class": "Rogue",
+        "bts-ancestry": "Tideborn",
+        "bts-role": "scout",
+        "bts-status": "active",
+        "level": 3
+      },
+      "markdown": "# Ilsa Varn\n\nPUBLIC-pc-ilsa A quiet scout with a brass lantern."
+    },
+    {
+      "slug": "cross-filed-envoy",
+      "type": "npc",
+      "title": "Cross Filed Envoy",
+      "frontmatter": {
+        "bts-role": "envoy"
+      },
+      "markdown": "# Cross Filed Envoy\n\nPUBLIC-npc-envoy Lives in the other folder but names this campaign."
+    },
+    {
+      "slug": "harbormaster-wren",
+      "type": "npc",
+      "title": "Harbormaster Wren",
+      "frontmatter": {
+        "bts-role": "harbormaster"
+      },
+      "markdown": "# Harbormaster Wren\n\nPUBLIC-npc-wren Keeps the quay in order.\n\nPUBLIC-npc-wren-end"
+    },
+    {
+      "slug": "maro-pell",
+      "type": "npc",
+      "title": "Maro Pell",
+      "frontmatter": {
+        "bts-role": "caravan master"
+      },
+      "markdown": "# Maro Pell\n\nPUBLIC-npc-maro Runs the convoy. Works with [Lamp Wardens](bts-note:lamp-wardens)."
+    },
+    {
+      "slug": "odd-long-role",
+      "type": "npc",
+      "title": "Odd Long Role",
+      "frontmatter": {},
+      "markdown": "# Odd Long Role\n\nPUBLIC-odd-long-role The role is too long to publish."
+    },
+    {
+      "slug": "odd-quoted-players",
+      "type": "npc",
+      "title": "Odd Quoted Players",
+      "frontmatter": {
+        "bts-role": "ferryman"
+      },
+      "markdown": "# Odd Quoted Players\n\nPUBLIC-odd-quoted The visibility value is the exact string players, written in quotes."
+    },
+    {
+      "slug": "salt-quay",
+      "type": "location",
+      "title": "Salt Quay",
+      "frontmatter": {
+        "bts-kind": "harbor"
+      },
+      "markdown": "# Salt Quay\n\nPUBLIC-location-quay A long stone quay. Meet [Maro Pell](bts-note:maro-pell) here.\n\n[Maro Pell](bts-note:maro-pell)\n\n## History\n\nPUBLIC-location-history Built by the first wardens.\n\nInline:  and .\n\n## Empty after removal\n\n## Closing\n\nPUBLIC-location-end Smell of tar and salt."
+    },
+    {
+      "slug": "lamp-wardens",
+      "type": "faction",
+      "title": "Lamp Wardens",
+      "frontmatter": {},
+      "markdown": "# Lamp Wardens\n\nPUBLIC-faction-wardens They keep the lamps burning."
+    },
+    {
+      "slug": "the-missing-ledger",
+      "type": "thread",
+      "title": "The Missing Ledger",
+      "frontmatter": {
+        "bts-kind": "mystery",
+        "bts-status": "open"
+      },
+      "markdown": "# The Missing Ledger\n\nPUBLIC-thread-ledger Someone took the harbor ledger. Ask [Harbormaster Wren](bts-note:harbormaster-wren)."
+    },
+    {
+      "slug": "brass-lantern",
+      "type": "loot",
+      "title": "Brass Lantern",
+      "frontmatter": {
+        "bts-rarity": "uncommon"
+      },
+      "markdown": "# Brass Lantern\n\nPUBLIC-loot-lantern Never goes out."
+    },
+    {
+      "slug": "great-fog",
+      "type": "event",
+      "title": "Great Fog",
+      "frontmatter": {
+        "fc-date": "1204-06-03",
+        "fc-end": "1204-06-04",
+        "fc-calendar": "Coast Calendar",
+        "fc-display-name": "The Great Fog"
+      },
+      "markdown": "# Great Fog\n\nPUBLIC-event-fog The fog lasted two days."
+    },
+    {
+      "slug": "quay-brawl",
+      "type": "encounter",
+      "title": "Quay Brawl",
+      "frontmatter": {},
+      "markdown": "# Quay Brawl\n\nPUBLIC-encounter-brawl Three dockhands start a fight."
+    },
+    {
+      "slug": "quay-gull",
+      "type": "creature",
+      "title": "Quay Gull",
+      "frontmatter": {},
+      "markdown": "# Quay Gull\n\nPUBLIC-creature-gull A loud bird."
+    },
+    {
+      "slug": "fog-events",
+      "type": "table",
+      "title": "Fog Events",
+      "frontmatter": {},
+      "markdown": "# Fog Events\n\nPUBLIC-table-fog Roll 1d6 when the fog rolls in."
+    }
+  ]
+}
