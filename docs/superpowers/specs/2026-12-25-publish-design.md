@@ -1,0 +1,138 @@
+<!-- diataxis: explanation -->
+# Spoiler-controlled publishing: design
+
+Issue: doyled-it/behind-the-screen#16. Status: design written by the lead while the owner is away. Every decision marked **Level 1 default, owner to confirm** is a default the lead chose and built on. The owner decides gate D (design) and gate U (approval) on return.
+
+## Goal
+
+A DM runs one command in Obsidian. The plugin exports the player-visible notes of the active campaign to a versioned JSON bundle. A static site build turns bundles into public campaign pages. Nothing is public unless the campaign opted in and the note opted in. A leak publishes the owner's secrets to the internet, so every step fails closed: when the code cannot tell, the text is removed.
+
+## Threat model
+
+Private content must never reach the bundle or the built site. The paths a secret can take:
+
+1. A note that is not player-visible is exported.
+2. A `bts-gm` block, a comment, a code block or a disallowed frontmatter key survives inside a visible note.
+3. A link or embed names a private note (its title or path).
+4. An attachment belonging to a private note is copied.
+5. A campaign the DM never meant to publish is exported (second campaign, no opt-in).
+6. The bundle carries HTML or script that runs on the public site.
+7. A local report or timestamp written next to the bundle carries private titles.
+
+## Decisions
+
+All of these are **Level 1 default, owner to confirm** unless marked "from the standard".
+
+| # | Decision | Default |
+|---|---|---|
+| 1 | Campaign opt-in | The campaign note sets `bts-publish: true` (the YAML boolean, nothing else). Any other value, or no key, exports nothing. This adds one optional key to `schemas/campaign.schema.json`, which the standard's additive rule allows (`bts-standard` stays `1`). The key is never written into the bundle. |
+| 2 | Note visibility | From the standard: a note is exported only when `bts-visibility` is exactly the string `players`. No inheritance. |
+| 3 | Which notes belong | A note belongs to the campaign when `resolveCampaign` returns it via `bts-campaign` or via its folder. The "only campaign in the vault" fallback does not count, so a stray note with no tie is never published. A note without a known `bts-type`, with unparseable frontmatter, or whose campaign cannot be resolved is not exported. |
+| 4 | Session zero | A `session-zero` note is never exported, even with `players`. It holds lines and veils. |
+| 5 | Block hiding | From the standard: `bts-gm` callouts are removed at any depth. Extension: any callout whose type starts with `bts-` is removed, so a future private callout type is safe by default. A removed callout runs to the first blank line that is not inside it (see "Body sanitiser"). |
+| 6 | Other removals | Obsidian comments `%% %%`, HTML comments `<!-- -->`, every fenced code block (any language, so `dataview`, `dataviewjs`, `statblock`, `encounter`, `tracker` and Templater blocks all go), inline Dataview (`` `= ` `` and `` `$= ` ``) and Templater `<% %>` tags. Unterminated comments and fences remove everything to the end of the note. |
+| 7 | Frontmatter | A per-type allowlist of scalar keys (see below). Links, `aliases`, `tags`, HP and AC and every unlisted key are dropped. Values must be strings (at most 200 characters) or finite numbers. |
+| 8 | Links to private notes | **Dropped entirely** (text and target), not rendered as plain text. A link with no alias would otherwise print the private title. A link counts as public only when it resolves unambiguously to a note in this export. Section links to the same note (`[[#Heading]]`) are dropped too, because the heading may sit in a removed block. |
+| 9 | Embeds | Nothing is transcluded. An embed of an exported note becomes a plain internal link. Every other embed (private note, image, PDF, audio, heading or block embed) is dropped. |
+| 10 | Attachments | None in v1. Image and file embeds are dropped. Including an attachment later needs proof it belongs only to exported notes. |
+| 11 | Markdown links | `http` and `https` links are kept. Links to a vault path resolve like wikilinks. Every other scheme (`obsidian:`, `file:`, `javascript:`, `data:`, relative paths that do not resolve) is dropped with its text. Bare `obsidian://` URLs are removed. |
+| 12 | Delivery | The command shows the report in a confirmation modal. On Export the bundle is saved as a browser download, `<bts-id>.bundle.json`, so nothing is written into the vault. The report is shown, never written to a file. |
+| 13 | Bundle contents | No vault paths, no timestamps, no plugin version. Note ids are slugs made from the titles of exported notes. Output is deterministic (same vault, same bytes). |
+| 14 | Site routes | Pages live under `/campaigns/<bts-id>/` so they cannot collide with the existing hand-written campaign folders. Pages carry `noindex`. |
+| 15 | Site input | `bundles/*.json` in the site repo. The site build fails on any invalid bundle, and on any bundle that still contains a removed construct (`%%`, `<!--`, `[!bts-`, a code fence, `[[`, `obsidian://`). |
+| 16 | Dependencies | None added in either repo. The site gets a small safe Markdown renderer that escapes everything. |
+
+## Bundle format, version 1
+
+One JSON file per campaign. Schema: `schemas/publish-bundle.schema.json` (a new file; no note schema changes except the one key in decision 1).
+
+```json
+{
+  "format": "bts-publish-bundle",
+  "version": 1,
+  "campaign": { "id": "lantern-coast", "name": "The Lantern Coast", "system": "dnd5e-2024", "status": "active" },
+  "home": "the-lantern-coast",
+  "notes": [
+    {
+      "slug": "session-1",
+      "type": "session",
+      "title": "Session 1",
+      "frontmatter": { "bts-session": 1, "bts-played": "2026-05-02" },
+      "markdown": "## Recap\n\nThe caravan reached the ford. See [Maro Pell](bts-note:maro-pell)."
+    }
+  ]
+}
+```
+
+- `campaign.id` is the campaign note's `bts-id` (must match `^[a-z0-9]+(-[a-z0-9]+)*$`). `name` is the campaign note's file name. `system` and `status` are optional advisory strings. Opting in publishes the campaign's identity; the campaign note's body is published only if the note itself is `players`.
+- `home` is the slug of the campaign note when it was exported, otherwise `null`.
+- `notes` is sorted by type order (campaign, session, pc, npc, location, faction, thread, loot, event, encounter, creature, table), then `bts-session`, then title. Slugs are unique, lowercase, kebab-case, and `-2`, `-3` break ties.
+- `markdown` uses a small subset: ATX headings, paragraphs, lists, blockquotes and non-`bts` callouts as plain blockquotes, `**bold**`, `*italic*`, inline code, rules, and links. A link is `[text](https://...)` or `[text](bts-note:<slug>)`. Anything else is plain text on the site.
+- Frontmatter allowlist per type: campaign (none; `system` and `status` live under `campaign`), session (`bts-session`, `bts-status`, `bts-played`, `fc-date`, `fc-end`, `fc-calendar`), pc (`bts-class`, `bts-ancestry`, `bts-role`, `bts-status`, `level`), npc (`bts-role`), location (`bts-kind`), faction (none), thread (`bts-kind`, `bts-status`), loot (`bts-rarity`), event (`fc-date`, `fc-end`, `fc-calendar`, `fc-display-name`), encounter (none), creature (none), table (none). `bts-player`, `bts-lines`, `bts-veils` and `bts-steps-done` appear nowhere.
+
+## Body sanitiser (plugin, `src/core/publish/`)
+
+Pure functions over strings. Order matters and is fixed:
+
+1. Normalise line endings and strip a leading BOM.
+2. **Callouts.** A line opens a hidden callout when, after optional indentation and list markers, it has one or more `>` markers followed by `[!bts-...]` (case-insensitive, with optional `-`, `+` or `|metadata`). Let `d` be its `>` count. The following lines are removed while each is either (a) at quote depth `>= d` (empty or not), or (b) at depth `< d` and non-empty while the previous removed line was non-empty (a CommonMark lazy continuation). The block ends at a wholly blank line, or at an empty line at depth `< d`. This drops nested callouts and lazy lines, and it over-removes rather than under-removes.
+3. **Comments.** Remove `%%` to the next `%%`, anywhere in the text, including inside code spans and across lines. An unmatched `%%` removes the rest of the note. Then remove `<!--` to `-->` the same way.
+4. **Fences.** Remove from an opening fence line (three or more backticks or tildes, up to three spaces of indent) to the closing fence, or to the end of the note when none closes it.
+5. **Inline dynamic content.** Remove `` `= ... ` ``, `` `$= ... ` `` and `<% ... %>` (an unterminated `<%` removes the rest of the line).
+6. **Links and embeds** (see decisions 8 to 11) run after the removals, over the whole text without any code-span awareness, so a title inside inline code is still removed.
+7. Clean up: drop link reference definitions, trailing block ids (`^s-1a2b3c`), headings left empty, runs of three or more blank lines.
+8. **Self-check.** The result must contain none of `%%`, `<!--`, `[!bts-`, `[[`, `![`, a code fence line or `obsidian://`. A note that fails is excluded and listed in the report as `failed-self-check`; it is never written.
+
+Link resolution follows Obsidian: a path-form target matches by full path (case-insensitive, `.md` optional); a bare name matches by file name. If several notes in the vault share the name, the one in the source note's own campaign folder wins, and a tie drops the link. Aliases in `aliases` frontmatter are not used for resolution.
+
+## Report and confirmation
+
+`buildExport` returns `{ bundle, report }`. The report lists each exported note with counts (callouts, comments, code blocks, dynamic snippets, links and embeds dropped, frontmatter keys dropped), each note in the campaign that was left out and why (`private`, `session-zero`, `unknown-type`, `frontmatter-error`, `not-tied-to-campaign`, `failed-self-check`), and any campaign-level refusal (`not-opted-in`, `duplicate-id`, `missing-id`, `no-active-campaign`). The report names private notes by path for the DM and never echoes removed text. The modal shows the report and two buttons, Export and Cancel. Cancel writes nothing.
+
+## Site side
+
+- `bundles/*.json` are read at build time. `src/publish/` holds a strict validator (version, ids, shapes, key allowlist, limits), the safe Markdown renderer and the page templates.
+- Escaping: every string from a bundle is HTML-escaped on output, including titles, frontmatter values, link text and attribute values. Only `http(s):` and `bts-note:` link targets are emitted. Links to an unknown slug render as text. The renderer never emits raw HTML from Markdown.
+- Pages: `/campaigns/` (index of bundles), `/campaigns/<id>/` (home, grouped list of notes) and `/campaigns/<id>/<slug>/`. With no bundles, no `campaigns/` output is written and the existing pages are unchanged.
+- No server code, no new Cloudflare resources, no database. `dist/` is the only output.
+- The site re-checks the tripwire list (decision 15) and fails the build on a hit.
+
+## Cross-repo surface
+
+| Slice | behind-the-screen | site repo |
+|---|---|---|
+| Contract | `schemas/publish-bundle.schema.json`, bundle types, golden fixture | Strict validator, a copy of the golden fixture |
+| Producer | `src/core/publish/` (sanitiser, links, export, report) | N/A |
+| Command and UI | `export-publish-bundle` command, confirmation modal | N/A |
+| Consumer | N/A | `src/publish/`, `scripts/build-campaigns.ts`, build step |
+| Styles | N/A | `public/campaigns/campaigns.css` using `/theme.css` tokens |
+| Tests | Adversarial vault fixture, leak assertions | Fixture and injection bundles, `SECRET-` scan of `dist/` |
+| Docs | `docs/vault-standard.md` (`bts-publish`), AGENTS.md | README and AGENTS.md section, `bundles/README.md` |
+| Config and deploy | N/A | N/A. The owner deploys by hand. This work does not deploy. |
+| Deferred | Attachments, creature statblocks, tables, nicer rendering | Hub links (issue #17) |
+
+## Test plan
+
+Fixtures use invented content only. Every private string starts with `SECRET-`. The adversarial vault (`fixtures/vaults/publish/`) has: an opted-in campaign and a second campaign without opt-in; players and private notes in one folder; `bts-gm` callouts, nested and lazy; an `[!bts-secret]` callout; comments in one line and across lines; HTML comments; Dataview, Templater and statblock code blocks; unterminated fences and comments; links and embeds to private notes, with and without aliases; an ambiguous same-name note across campaigns; images; `obsidian://` links; odd frontmatter (`Players`, `[players]`, `"players"` with trailing space, duplicate keys, a BOM, CRLF, a quoted `bts-visibility`). Assertions: no `SECRET-` anywhere in the bundle text, the exact bundle matches a golden file, a vault with no opt-in exports nothing, and the export is deterministic. Unit tests cover each sanitiser step on its own. On the site, a bundle with `<script>`, attribute-breaking titles and `javascript:` links must come out escaped, bundles with tripwire constructs must fail the build, and the built `dist/` is scanned for `SECRET-`.
+
+## Challenges (self-review by the proposer)
+
+Review: Self-review by the proposer. The owner is away and the lead has a tight memory budget, so no fresh agent was launched; the gate R reviewer is the independent check.
+
+Restated: the design stops leaks by combining opt-in, a fixed-order sanitiser that removes more rather than less, a tiny output format, and a second tripwire on the site.
+
+1. *Over-removal hurts readability.* Dropping links instead of printing plain text loses sentence parts. Accepted: the cost is a missing phrase, the benefit is no leaked title. The report shows counts so the DM can fix the note.
+2. *The sanitiser could disagree with Obsidian about where a block ends.* The lazy-continuation rule removes through the next blank line. This can over-remove a paragraph that follows a callout without a blank line. Accepted, and the standard's note advice (all GM text in one callout at the top level) avoids it.
+3. *A bundle format change breaks old sites.* `version` is checked first and the site fails the build on an unknown version, so a new bundle never renders half-understood.
+4. *The site repo is private but bundles are public pages.* Committing bundles to a private repo is fine. The risk is the DM exporting the wrong campaign; the confirmation modal names the campaign and the counts first.
+5. *Dropped Dataview-driven pages.* Sessions that rely on a Dataview block show nothing there. Accepted for v1.
+
+Concessions: the allowlist is small, which is a product cost (no HP, no AC, no statblocks in v1). Revised recommendation: keep the design, confirm decisions 1, 4 and 8 with the owner first.
+
+## Screen gate (S)
+
+To be filled in after the site build: screenshots at desktop and phone widths for the campaigns index, a campaign home and a note page, light theme only (the site has no dark theme), with the result of each check.
+
+## Gates
+
+D: owner. R: Opus 4.8 at high effort on both diffs, then a Sonnet scoped re-review. S: screen check on the built fixture site. M: merged and released, owner. U: owner approval.
