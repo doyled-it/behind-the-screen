@@ -68,6 +68,12 @@ export class MockEl {
   allText(): string {
     return [this.textContent, ...this.children.map((c) => c.allText())].filter(Boolean).join(" ");
   }
+  allButtons(): MockEl[] {
+    return [
+      ...(this.tag === "button" ? [this] : []),
+      ...this.children.flatMap((c) => c.allButtons()),
+    ];
+  }
   find(cls: string): MockEl | undefined {
     if (this.classes.has(cls)) return this;
     for (const child of this.children) {
@@ -135,13 +141,19 @@ export class Notice {
 
 export class Modal {
   opened = false;
+  contentEl = new MockEl();
+  titleEl = new MockEl();
   constructor(public app: unknown) {}
+  onOpen(): void {}
+  onClose(): void {}
   open(): void {
     this.opened = true;
     openedModals.push(this);
+    this.onOpen();
   }
   close(): void {
     this.opened = false;
+    this.onClose();
   }
 }
 

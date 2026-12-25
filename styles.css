@@ -42,3 +42,11 @@ No custom fonts.
   color: var(--text-faint);
   font-size: var(--font-ui-smaller);
 }
+
+.bts-publish-report {
+  max-height: 50vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  font-family: var(--font-monospace);
+  font-size: var(--font-smaller);
+}

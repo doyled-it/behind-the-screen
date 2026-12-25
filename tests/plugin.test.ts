@@ -52,9 +52,14 @@ describe("ObsidianVaultAdapter", () => {
 });
 
 describe("plugin load", () => {
-  it("registers the select command with no default hotkey and one status bar item", async () => {
+  it("registers the select and export commands with no default hotkey and one status bar item", async () => {
     const { mock } = await load(vaultWith(["alpha", "beta"]));
-    expect(mock.commands).toHaveLength(1);
+    expect(mock.commands).toHaveLength(2);
+    expect(mock.commands[1]).toMatchObject({
+      id: "export-publish-bundle",
+      name: "Export active campaign for the site",
+    });
+    expect(mock.commands[1]).not.toHaveProperty("hotkeys");
     expect(mock.commands[0]).toMatchObject({
       id: "select-campaign",
       name: "Select active campaign",

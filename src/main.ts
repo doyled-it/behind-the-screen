@@ -2,6 +2,7 @@ import { Notice, Plugin, debounce } from "obsidian";
 import { findCampaigns, getActiveCampaign, type Campaign } from "./core/campaigns";
 import { CampaignSuggestModal } from "./ui/campaign-modal";
 import { indexFromMetadataCache } from "./ui/obsidian-vault-adapter";
+import { runPublishExport } from "./ui/publish-command";
 import { renderStatus } from "./ui/status-bar";
 
 export interface BehindTheScreenSettings {
@@ -24,6 +25,12 @@ export default class BehindTheScreenPlugin extends Plugin {
       id: "select-campaign",
       name: "Select active campaign",
       callback: () => this.openSelector(),
+    });
+
+    this.addCommand({
+      id: "export-publish-bundle",
+      name: "Export active campaign for the site",
+      callback: () => void this.exportPublishBundle(),
     });
 
     const status = this.addStatusBarItem();
@@ -70,6 +77,10 @@ export default class BehindTheScreenPlugin extends Plugin {
 
   private openSelectorIfSeveral(): void {
     if (this.campaigns.length > 1) this.openSelector();
+  }
+
+  exportPublishBundle(): Promise<void> {
+    return runPublishExport(this.app, this.activeCampaign);
   }
 
   openSelector(): void {
