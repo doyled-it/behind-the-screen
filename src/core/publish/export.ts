@@ -174,7 +174,13 @@ function render(
   slug: string,
   resolve: LinkContext["resolve"],
 ): Rendered | null {
-  const stripped = sanitizeBody(candidate.body);
+  let stripped: ReturnType<typeof sanitizeBody>;
+  try {
+    stripped = sanitizeBody(candidate.body);
+  } catch {
+    // Never let one note stop the export. The note is left out and the report names it.
+    return null;
+  }
   const linked = rewriteLinks(stripped.text, { sourcePath: candidate.path, resolve });
   const markdown = cleanup(linked.text);
   if (selfCheck(markdown) !== null || selfCheck(candidate.title) !== null) return null;
