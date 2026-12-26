@@ -14,6 +14,7 @@ The command "Export active campaign for the site" turns the active campaign into
 
 - Opt in by setting `bts-publish: true` (a plain boolean) in the campaign note's frontmatter.
 - A note is published only if its `bts-visibility` is exactly `players` and it belongs to the campaign by `bts-campaign` or by folder. Session zero is never published.
+- Write every `%%` comment as a closed pair. A note with a lone `%%`, an unclosed comment, or a `%%` inside code, math or an HTML comment is left out whole and listed in the report; close or remove the markers to publish it.
 - Wrap anything for the DM alone in a `bts-gm` callout. Those callouts are removed.
 - Also removed: `%%` comments, HTML comments, code blocks, Dataview, DataviewJS and Templater text, links to private notes, attachments and frontmatter keys outside the allowlist.
 - A window shows a report first: what is exported, what each note lost, and which notes were left out and why. It names notes by path and never repeats removed text. Choose Export or Cancel; Escape cancels.
