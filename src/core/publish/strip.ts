@@ -298,8 +298,10 @@ interface Prepared {
   /** Offsets of every `$`, and of every `$` followed by `$`. */
   dollars: number[];
   pairs: number[];
-  /** `mathEnd` results by offset, one table per pairing rule. */
-  mathEnds: [Map<number, number>, Map<number, number>];
+  /** `mathEnd` results by offset, one table per escape mode and pairing rule. */
+  mathEnds: Map<number, number>[];
+  /** The `$` and `$$` lists left after dropping escaped ones, by escape mode (built on demand). */
+  closers: Map<string, number[]>;
   /** `fenceClose` results by line index. */
   fenceCloses: Map<number, { last: number; unterminated: boolean }>;
   /** Offsets where some reading may act, in order, and what kind of thing starts there. */
@@ -427,7 +429,8 @@ function prepare(text: string, lines: Line[]): Prepared {
     events,
     eventKinds,
     byMask: new Map(),
-    mathEnds: [new Map<number, number>(), new Map<number, number>()],
+    mathEnds: Array.from({ length: 6 }, () => new Map<number, number>()),
+    closers: new Map(),
     fenceCloses: new Map(),
   };
 }
@@ -515,18 +518,55 @@ function spanEndAt(runs: Runs, breaks: number[], k: number): number {
  * a single `$` closes on the next `$`. Unless `anywhere`, a paragraph break ends the hope of a
  * close (a single `$` always needs the same paragraph).
  */
-function mathEnd(prep: Prepared, breaks: number[], at: number, anywhere: boolean): number {
-  const table = prep.mathEnds[anywhere ? 1 : 0];
+function mathEnd(
+  prep: Prepared,
+  breaks: number[],
+  at: number,
+  anywhere: boolean,
+  escapes: Reading["escapes"],
+): number {
+  const table = prep.mathEnds[ESCAPE_MODES.indexOf(escapes) * 2 + (anywhere ? 1 : 0)] as Map<
+    number,
+    number
+  >;
   const known = table.get(at);
   if (known !== undefined) return known;
-  const end = mathEndAt(prep, breaks, at, anywhere);
+  const end = mathEndAt(prep, breaks, at, anywhere, escapes);
   table.set(at, end);
   return end;
 }
 
-function mathEndAt(prep: Prepared, breaks: number[], at: number, anywhere: boolean): number {
+/** Whether the character at `at` follows a backslash that escapes it, under an escape mode. */
+function isEscaped(text: string, at: number, escapes: Reading["escapes"]): boolean {
+  if (escapes === "off") return false;
+  if (escapes === "simple") return at > 0 && text[at - 1] === "\\";
+  let n = 0;
+  while (at - 1 - n >= 0 && text[at - 1 - n] === "\\") n++;
+  return n % 2 === 1;
+}
+
+/** The `$` (or `$$`) offsets that can close a span: an escaped `$` stays literal unless escapes are off. */
+function closersFor(prep: Prepared, block: boolean, escapes: Reading["escapes"]): number[] {
+  const raw = block ? prep.pairs : prep.dollars;
+  if (escapes === "off") return raw;
+  const key = `${block ? "b" : "i"}${escapes}`;
+  let list = prep.closers.get(key);
+  if (!list) {
+    list = raw.filter((i) => !isEscaped(prep.text, i, escapes));
+    prep.closers.set(key, list);
+  }
+  return list;
+}
+
+function mathEndAt(
+  prep: Prepared,
+  breaks: number[],
+  at: number,
+  anywhere: boolean,
+  escapes: Reading["escapes"],
+): number {
   const block = prep.text.charCodeAt(at + 1) === 36;
-  const list = block ? prep.pairs : prep.dollars;
+  const list = closersFor(prep, block, escapes);
   const close = list[firstAbove(list, block ? at + 1 : at)];
   if (close === undefined) return -1;
   if (!(block && anywhere)) {
@@ -647,7 +687,7 @@ function readComments(
         }
       }
       if (kind & EV_DOLLAR && !escaped(i)) {
-        const end = mathEnd(prep, breaks, i, reading.math === "any");
+        const end = mathEnd(prep, breaks, i, reading.math === "any", reading.escapes);
         if (end >= 0) {
           cur = end;
           continue;

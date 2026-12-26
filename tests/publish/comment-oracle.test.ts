@@ -132,9 +132,10 @@ function indentRegions(s: string, mode: "strict" | "loose"): Map<number, number>
 }
 
 /** The end of the math span opening at `i`, or -1. */
-function mathAt(s: string, i: number, mode: "para" | "any"): number {
+function mathAt(s: string, i: number, mode: "para" | "any", esc: (at: number) => boolean): number {
   const block = s[i + 1] === "$";
-  const j = block ? s.indexOf("$$", i + 2) : s.indexOf("$", i + 1);
+  let j = block ? s.indexOf("$$", i + 2) : s.indexOf("$", i + 1);
+  while (j >= 0 && esc(j)) j = block ? s.indexOf("$$", j + 1) : s.indexOf("$", j + 1);
   if (j < 0) return -1;
   if (!(block && mode === "any") && /\n[ \t]*\n/.test(s.slice(i, j))) return -1;
   return j + (block ? 2 : 1);
@@ -212,7 +213,7 @@ function hiddenChars(s: string, rd: Reading): boolean[] {
         continue;
       }
       if (rd.math !== "off" && s[i] === "$" && !escaped(i)) {
-        const e = mathAt(s, i, rd.math);
+        const e = mathAt(s, i, rd.math, escaped);
         if (e >= 0) {
           i = e;
           continue;
@@ -399,6 +400,11 @@ describe("the oracle itself", () => {
     expect(hidden("$$a\n\n%%\n\nb$$%%S", rd({ math: "para" }))).toBe("%%\n\nb$$%%");
     expect(hidden("$$a\n\n%%\n\nb$$%%S", rd({ math: "any" }))).toBe("%%S");
   });
+  it("keeps an escaped dollar from closing math when escapes are read", () => {
+    const note = "$a \\$ %% b$ %%S";
+    expect(hidden(note, rd({ math: "para", esc: "simple" }))).toBe("%%S");
+    expect(hidden(note, rd({ math: "para", esc: "off" }))).toBe("%% b$ %%");
+  });
   it("hides a callout and its quoted lines", () => {
     expect(hidden("> [!bts-gm] a\n> b\nc", rd({}))).toBe("> [!bts-gm] a\n> b\n");
   });
@@ -440,6 +446,9 @@ describe("sanitizeBody against the oracle", () => {
       TOKENS.indexOf(t),
     );
     walk([], 5, shield);
+    // Escaped dollars: the backslash, the dollars and the marks they interact with.
+    const escDollar = ["%%", "\n", "$", "$$", "\\", "SECRET"].map((t) => TOKENS.indexOf(t));
+    walk([], 6, escDollar);
     expect(found.slice(0, 5)).toEqual([]);
   }, 30_000);
 });

@@ -23,6 +23,11 @@ const REPRODUCERS: [string, string][] = [
   ["a %% in an inline math span", "$%%$%%SECRET-1x"],
   ["a %% in a math block", "$$%%$$\n\n%%SECRET-mathblock"],
   ["a %% in a math block spread over paragraphs", "$$a\n\n%%\n\nb$$ %%SECRET-1x"],
+  ["an escaped dollar inside inline math", "$a \\$ %% b$ %%SECRET-esc1"],
+  ["an escaped dollar inside inline math, blank line", "$a \\$ %% b$\n\n%%SECRET-esc2"],
+  ["an escaped dollar inside a math block", "$$a \\$$ %% b$$\n\n%%SECRET-esc3"],
+  ["an even run of backslashes before a closing dollar", "$a \\\\$ %% b$ %%SECRET-esc4"],
+  ["a backslash run of three before a closing dollar", "$a \\\\\\$ %% b$ %%SECRET-esc5"],
 ];
 
 describe("sanitizeBody reads %% under every plausible reading", () => {
