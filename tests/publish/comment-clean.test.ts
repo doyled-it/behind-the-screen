@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { commentMarkersClean } from "../../src/core/publish/strip";
+import { commentMarkersClean, sanitizeBody } from "../../src/core/publish/strip";
 
 describe("commentMarkersClean: clean bodies", () => {
   it.each([
@@ -63,14 +63,20 @@ describe("commentMarkersClean: unclean bodies", () => {
   });
 });
 
-describe("commentMarkersClean: documented residual", () => {
-  // The reader has no reading for the pandoc rule that an opening `$` is not followed by
-  // whitespace and a closing `$` is not followed by a digit (round 4, residual). These look clean
-  // under every enumerated reading, so they pass. The spec's "Residual risk" paragraph says so.
-  it.each([
+describe("pandoc-style dollar math", () => {
+  // An opening `$` is followed by a non-space; a closing `$` is preceded by a non-space and not
+  // followed by a digit. A `%%` inside such a span is literal, so these notes are unclean.
+  const cases = [
     ["r4 spaced dollar", "$ a $b %% c$ %%SECRET-sp"],
     ["r4 digit dollar", "costs $5 and $6 %% x$ %%SECRET-digit"],
-  ])("%s is not caught", (_name, body) => {
-    expect(commentMarkersClean(body)).toBe(true);
+  ] as const;
+  it.each(cases)("%s is unclean", (_name, body) => {
+    expect(commentMarkersClean(body)).toBe(false);
+  });
+  it.each(cases)("%s leaks nothing through sanitizeBody", (_name, body) => {
+    expect(sanitizeBody(body).text).not.toContain("SECRET");
+  });
+  it("still treats prose with dollar amounts and a closed pair as clean", () => {
+    expect(commentMarkersClean("costs $5 and $6 %%GM%% end")).toBe(true);
   });
 });

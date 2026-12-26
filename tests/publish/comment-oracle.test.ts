@@ -23,7 +23,7 @@ interface Reading {
   /** Indented code keeps its `%%` literal: off, after a blank line only, or any indented line. */
   indent: "off" | "strict" | "loose";
   /** Math keeps its `%%` literal: off, `$$` closes in the same paragraph, or `$$` closes anywhere. */
-  math: "off" | "para" | "any";
+  math: "off" | "para" | "any" | "pandoc";
 }
 
 const lineEnd = (s: string, p: number): number => {
@@ -132,10 +132,21 @@ function indentRegions(s: string, mode: "strict" | "loose"): Map<number, number>
 }
 
 /** The end of the math span opening at `i`, or -1. */
-function mathAt(s: string, i: number, mode: "para" | "any", esc: (at: number) => boolean): number {
+function mathAt(
+  s: string,
+  i: number,
+  mode: "para" | "any" | "pandoc",
+  esc: (at: number) => boolean,
+): number {
   const block = s[i + 1] === "$";
+  const pandoc = mode === "pandoc" && !block;
+  if (pandoc && (i + 1 >= s.length || /\s/.test(s[i + 1] as string))) return -1;
+  // Pandoc rule for a single dollar: the closer follows a non-space and precedes a non-digit.
+  const bad = (j: number): boolean =>
+    esc(j) ||
+    (pandoc && (j === 0 || /\s/.test(s[j - 1] as string) || /[0-9]/.test(s[j + 1] ?? "")));
   let j = block ? s.indexOf("$$", i + 2) : s.indexOf("$", i + 1);
-  while (j >= 0 && esc(j)) j = block ? s.indexOf("$$", j + 1) : s.indexOf("$", j + 1);
+  while (j >= 0 && bad(j)) j = block ? s.indexOf("$$", j + 1) : s.indexOf("$", j + 1);
   if (j < 0) return -1;
   if (!(block && mode === "any") && /\n[ \t]*\n/.test(s.slice(i, j))) return -1;
   return j + (block ? 2 : 1);
@@ -261,7 +272,7 @@ for (const code of ["none", "sequential", "first"] as const)
         for (const callout of [false, true])
           for (const pct3 of ["left", "right"] as const)
             for (const indent of ["off", "strict", "loose"] as const)
-              for (const math of ["off", "para", "any"] as const)
+              for (const math of ["off", "para", "any", "pandoc"] as const)
                 READINGS.push({ code, esc, html, tpl, callout, pct3, indent, math });
 
 /** The readings that can differ on this note. A switch the note cannot use is held at one value. */
@@ -312,6 +323,7 @@ const TOKENS = [
   "\t",
   "$",
   "$$",
+  "5",
 ];
 
 /** Build a note from token indexes. Every SECRET gets its own id. */
@@ -405,6 +417,12 @@ describe("the oracle itself", () => {
     expect(hidden(note, rd({ math: "para", esc: "simple" }))).toBe("%%S");
     expect(hidden(note, rd({ math: "para", esc: "off" }))).toBe("%% b$ %%");
   });
+  it("reads pandoc-style dollar math", () => {
+    expect(hidden("$ a $b %% c$ %%S", rd({ math: "pandoc" }))).toBe("%%S");
+    expect(hidden("$ a $b %% c$ %%S", rd({ math: "para" }))).toBe("%% c$ %%");
+    expect(hidden("costs $5 and $6 %% x$ %%S", rd({ math: "pandoc" }))).toBe("%%S");
+    expect(hidden("costs $5 and $6 %% x$ %%S", rd({ math: "para" }))).toBe("%% x$ %%");
+  });
   it("hides a callout and its quoted lines", () => {
     expect(hidden("> [!bts-gm] a\n> b\nc", rd({}))).toBe("> [!bts-gm] a\n> b\n");
   });
@@ -417,6 +435,61 @@ describe("sanitizeBody against the oracle", () => {
     for (let n = 0; n < 6000; n++) {
       const len = 3 + Math.floor(next() * 12);
       const idx = Array.from({ length: len }, () => Math.floor(next() * TOKENS.length));
+      const hit = leaks(idx);
+      if (hit) found.push(JSON.stringify(hit));
+    }
+    expect(found.slice(0, 5)).toEqual([]);
+  });
+
+  it("has no leak on the round 4 pandoc reproducers", () => {
+    const toks = (words: string[]): number[] => words.map((t) => TOKENS.indexOf(t));
+    const spaced = toks([
+      "$",
+      " ",
+      "x",
+      " ",
+      "$",
+      "x",
+      " ",
+      "%%",
+      " ",
+      "x",
+      "$",
+      " ",
+      "%%",
+      "SECRET",
+    ]);
+    const digit = toks([
+      "x",
+      " ",
+      "$",
+      "5",
+      " ",
+      "x",
+      " ",
+      "$",
+      "5",
+      " ",
+      "%%",
+      " ",
+      "x",
+      "$",
+      " ",
+      "%%",
+      "SECRET",
+    ]);
+    expect(leaks(spaced)).toBeNull();
+    expect(leaks(digit)).toBeNull();
+  });
+
+  it("has no leak in a seeded sample of dollar-heavy notes", () => {
+    // Pandoc-style math needs spaces, digits and several dollars in one paragraph.
+    const set = ["$", "5", " ", "x", "%%", "SECRET", "\\"].map((t) => TOKENS.indexOf(t));
+    const next = rng(20261226);
+    const found: string[] = [];
+    for (let n = 0; n < 6000; n++) {
+      const len = 8 + Math.floor(next() * 8);
+      const idx = Array.from({ length: len }, () => set[Math.floor(next() * set.length)] as number);
       const hit = leaks(idx);
       if (hit) found.push(JSON.stringify(hit));
     }
@@ -507,6 +580,7 @@ describe("clean notes against the oracle", () => {
     walk([], 5, pick(["%%", "`", "```", "\n", "SECRET", "<!--", "-->", "<%", "%>", "\\"]));
     walk([], 5, pick(["%%", "\n", "    ", "\t", "$", "$$", "SECRET", "`"]));
     walk([], 6, pick(["%%", "\n", "$", "$$", "\\", "SECRET"]));
+    walk([], 6, pick(["%%", " ", "$", "5", "SECRET", "\n"]));
     expect(found.slice(0, 5)).toEqual([]);
   }, 30_000);
 

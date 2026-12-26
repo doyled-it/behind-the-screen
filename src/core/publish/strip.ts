@@ -215,14 +215,16 @@ interface Reading {
    * `loose`: any such indented line (list continuation makes the strict rule ambiguous). */
   indent: "off" | "strict" | "loose";
   /** Math keeps its `%%` literal. `para`: `$...$` and `$$...$$` must close in the same paragraph.
-   * `any`: `$$...$$` may close anywhere, `$...$` still needs the same paragraph. */
-  math: "off" | "para" | "any";
+   * `any`: `$$...$$` may close anywhere, `$...$` still needs the same paragraph. `pandoc`: as
+   * `para`, and a single `$` opens only before a non-space and closes only after a non-space and
+   * before a non-digit. */
+  math: "off" | "para" | "any" | "pandoc";
 }
 
 const CODE_MODES: Reading["code"][] = ["none", "sequential", "first"];
 const ESCAPE_MODES: Reading["escapes"][] = ["off", "simple", "parity"];
 const INDENT_MODES: Reading["indent"][] = ["off", "strict", "loose"];
-const MATH_MODES: Reading["math"][] = ["off", "para", "any"];
+const MATH_MODES: Reading["math"][] = ["off", "para", "any", "pandoc"];
 const BOOLS = [false, true];
 
 /** Every combination of the switches. */
@@ -429,7 +431,7 @@ function prepare(text: string, lines: Line[]): Prepared {
     events,
     eventKinds,
     byMask: new Map(),
-    mathEnds: Array.from({ length: 6 }, () => new Map<number, number>()),
+    mathEnds: Array.from({ length: 12 }, () => new Map<number, number>()),
     closers: new Map(),
     fenceCloses: new Map(),
   };
@@ -515,23 +517,22 @@ function spanEndAt(runs: Runs, breaks: number[], k: number): number {
 
 /**
  * The end of the math span that opens with the `$` at `at`, or -1. `$$` closes on the next `$$`;
- * a single `$` closes on the next `$`. Unless `anywhere`, a paragraph break ends the hope of a
- * close (a single `$` always needs the same paragraph).
+ * a single `$` closes on the next `$`. Unless `any`, a paragraph break ends the hope of a close
+ * (a single `$` always needs the same paragraph). `pandoc` also applies the spacing and digit rule.
  */
 function mathEnd(
   prep: Prepared,
   breaks: number[],
   at: number,
-  anywhere: boolean,
+  math: Reading["math"],
   escapes: Reading["escapes"],
 ): number {
-  const table = prep.mathEnds[ESCAPE_MODES.indexOf(escapes) * 2 + (anywhere ? 1 : 0)] as Map<
-    number,
-    number
-  >;
+  const table = prep.mathEnds[
+    ESCAPE_MODES.indexOf(escapes) * 3 + (math === "any" ? 1 : math === "pandoc" ? 2 : 0)
+  ] as Map<number, number>;
   const known = table.get(at);
   if (known !== undefined) return known;
-  const end = mathEndAt(prep, breaks, at, anywhere, escapes);
+  const end = mathEndAt(prep, breaks, at, math, escapes);
   table.set(at, end);
   return end;
 }
@@ -546,27 +547,47 @@ function isEscaped(text: string, at: number, escapes: Reading["escapes"]): boole
 }
 
 /** The `$` (or `$$`) offsets that can close a span: an escaped `$` stays literal unless escapes are off. */
-function closersFor(prep: Prepared, block: boolean, escapes: Reading["escapes"]): number[] {
+function closersFor(
+  prep: Prepared,
+  block: boolean,
+  escapes: Reading["escapes"],
+  pandoc = false,
+): number[] {
   const raw = block ? prep.pairs : prep.dollars;
-  if (escapes === "off") return raw;
-  const key = `${block ? "b" : "i"}${escapes}`;
+  if (escapes === "off" && !pandoc) return raw;
+  const key = `${block ? "b" : "i"}${escapes}${pandoc ? "p" : ""}`;
   let list = prep.closers.get(key);
   if (!list) {
-    list = raw.filter((i) => !isEscaped(prep.text, i, escapes));
+    list = raw.filter(
+      (i) =>
+        !isEscaped(prep.text, i, escapes) &&
+        (!pandoc || (!isSpace(prep.text[i - 1]) && !isDigit(prep.text[i + 1]))),
+    );
     prep.closers.set(key, list);
   }
   return list;
+}
+
+function isSpace(ch: string | undefined): boolean {
+  return ch === undefined || /\s/.test(ch);
+}
+
+function isDigit(ch: string | undefined): boolean {
+  return ch !== undefined && ch >= "0" && ch <= "9";
 }
 
 function mathEndAt(
   prep: Prepared,
   breaks: number[],
   at: number,
-  anywhere: boolean,
+  math: Reading["math"],
   escapes: Reading["escapes"],
 ): number {
+  const anywhere = math === "any";
   const block = prep.text.charCodeAt(at + 1) === 36;
-  const list = closersFor(prep, block, escapes);
+  const pandoc = math === "pandoc" && !block;
+  if (pandoc && isSpace(prep.text[at + 1])) return -1;
+  const list = closersFor(prep, block, escapes, pandoc);
   const close = list[firstAbove(list, block ? at + 1 : at)];
   if (close === undefined) return -1;
   if (!(block && anywhere)) {
@@ -689,7 +710,7 @@ function readComments(
         }
       }
       if (kind & EV_DOLLAR && !escaped(i)) {
-        const end = mathEnd(prep, breaks, i, reading.math === "any", reading.escapes);
+        const end = mathEnd(prep, breaks, i, reading.math, reading.escapes);
         if (end >= 0) {
           cur = end;
           continue;
