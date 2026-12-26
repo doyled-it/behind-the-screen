@@ -20,6 +20,10 @@ interface Reading {
   callout: boolean;
   /** For `%%%`: read it as `%%` then `%` (left), or `%` then `%%` (right). */
   pct3: "left" | "right";
+  /** Indented code keeps its `%%` literal: off, after a blank line only, or any indented line. */
+  indent: "off" | "strict" | "loose";
+  /** Math keeps its `%%` literal: off, `$$` closes in the same paragraph, or `$$` closes anywhere. */
+  math: "off" | "para" | "any";
 }
 
 const lineEnd = (s: string, p: number): number => {
@@ -94,6 +98,48 @@ function codeRegions(s: string): [number, number][] {
   return out;
 }
 
+const isBlank = (line: string): boolean => /^[ \t]*$/.test(line);
+const isIndented = (line: string): boolean => /^( {4}|\t)/.test(line) && !isBlank(line);
+
+/** Indented code regions: line start offset to the offset where the region ends. */
+function indentRegions(s: string, mode: "strict" | "loose"): Map<number, number> {
+  const out = new Map<number, number>();
+  const starts: number[] = [];
+  const texts: string[] = [];
+  for (let p = 0; p <= s.length;) {
+    const e = lineEnd(s, p);
+    starts.push(p);
+    texts.push(s.slice(p, e));
+    p = e + 1;
+  }
+  const endOf = (k: number): number => Math.min(starts[k + 1] ?? s.length + 1, s.length + 1);
+  for (let k = 0; k < texts.length; k++) {
+    if (!isIndented(texts[k] as string)) continue;
+    if (mode === "loose") {
+      out.set(starts[k] as number, endOf(k));
+      continue;
+    }
+    if (k > 0 && !isBlank(texts[k - 1] as string)) continue;
+    let last = k;
+    for (let q = k + 1; q < texts.length; q++) {
+      if (isIndented(texts[q] as string)) last = q;
+      else if (!isBlank(texts[q] as string)) break;
+    }
+    out.set(starts[k] as number, endOf(last));
+    k = last;
+  }
+  return out;
+}
+
+/** The end of the math span opening at `i`, or -1. */
+function mathAt(s: string, i: number, mode: "para" | "any"): number {
+  const block = s[i + 1] === "$";
+  const j = block ? s.indexOf("$$", i + 2) : s.indexOf("$", i + 1);
+  if (j < 0) return -1;
+  if (!(block && mode === "any") && /\n[ \t]*\n/.test(s.slice(i, j))) return -1;
+  return j + (block ? 2 : 1);
+}
+
 /** Which characters are hidden under a reading. */
 function hiddenChars(s: string, rd: Reading): boolean[] {
   const hide = new Array<boolean>(s.length).fill(false);
@@ -129,6 +175,7 @@ function hiddenChars(s: string, rd: Reading): boolean[] {
     while (at - 1 - n >= 0 && s[at - 1 - n] === "\\") n++;
     return rd.esc === "simple" ? n >= 1 : n % 2 === 1;
   };
+  const regions = rd.indent === "off" ? null : indentRegions(s, rd.indent);
   let open = -1;
   let calloutEnd = -1;
   let i = 0;
@@ -156,6 +203,18 @@ function hiddenChars(s: string, rd: Reading): boolean[] {
           let r = 0;
           while (s[i + r] === "`") r++;
           i = e >= 0 ? e : i + r;
+          continue;
+        }
+      }
+      const region = atStart ? regions?.get(i) : undefined;
+      if (region !== undefined) {
+        i = Math.min(region, s.length);
+        continue;
+      }
+      if (rd.math !== "off" && s[i] === "$" && !escaped(i)) {
+        const e = mathAt(s, i, rd.math);
+        if (e >= 0) {
+          i = e;
           continue;
         }
       }
@@ -200,7 +259,34 @@ for (const code of ["none", "sequential", "first"] as const)
       for (const tpl of [false, true])
         for (const callout of [false, true])
           for (const pct3 of ["left", "right"] as const)
-            READINGS.push({ code, esc, html, tpl, callout, pct3 });
+            for (const indent of ["off", "strict", "loose"] as const)
+              for (const math of ["off", "para", "any"] as const)
+                READINGS.push({ code, esc, html, tpl, callout, pct3, indent, math });
+
+/** The readings that can differ on this note. A switch the note cannot use is held at one value. */
+function readingsFor(note: string): Reading[] {
+  const uses = {
+    code: /[`~]/.test(note),
+    esc: note.includes("\\"),
+    html: note.includes("<!--"),
+    tpl: note.includes("<%"),
+    callout: note.includes("[!bts-"),
+    pct3: note.includes("%%%"),
+    indent: /(^|\n)( {4}|\t)/.test(note),
+    math: note.includes("$"),
+  };
+  return READINGS.filter(
+    (r) =>
+      (uses.code || r.code === "none") &&
+      (uses.esc || r.esc === "off") &&
+      (uses.html || !r.html) &&
+      (uses.tpl || !r.tpl) &&
+      (uses.callout || !r.callout) &&
+      (uses.pct3 || r.pct3 === "left") &&
+      (uses.indent || r.indent === "off") &&
+      (uses.math || r.math === "off"),
+  );
+}
 
 const TOKENS = [
   "%%",
@@ -221,6 +307,10 @@ const TOKENS = [
   "\\",
   "PUBLIC",
   "x",
+  "    ",
+  "\t",
+  "$",
+  "$$",
 ];
 
 /** Build a note from token indexes. Every SECRET gets its own id. */
@@ -244,7 +334,7 @@ function leaks(indexes: readonly number[]): { note: string; ids: number[] } | nu
   const text = cleanup(sanitizeBody(note).text);
   if (selfCheck(text) !== null) return null;
   const bad = new Set<number>();
-  for (const rd of READINGS) {
+  for (const rd of readingsFor(note)) {
     const hide = hiddenChars(note, rd);
     for (const id of ids) {
       if (bad.has(id) || !text.includes(`SECRET-${id}x`)) continue;
@@ -274,6 +364,8 @@ describe("the oracle itself", () => {
     tpl: false,
     callout: false,
     pct3: "left",
+    indent: "off",
+    math: "off",
     ...over,
   });
   const hidden = (s: string, r: Reading): string =>
@@ -295,6 +387,17 @@ describe("the oracle itself", () => {
     expect(hidden("%%%a%%", rd({}))).toBe("%%%a%%");
     expect(hidden("x%%%ab", rd({ pct3: "right" }))).toBe("%%ab");
     expect(hidden("x%%%ab", rd({}))).toBe("%%%ab");
+  });
+  it("lets indented code shield a %%", () => {
+    expect(hidden("    %%\n%%S", rd({}))).toBe("%%\n%%");
+    expect(hidden("    %%\n%%S", rd({ indent: "strict" }))).toBe("%%S");
+    expect(hidden("a\n    %%\n%%S", rd({ indent: "strict" }))).toBe("%%\n%%");
+    expect(hidden("a\n    %%\n%%S", rd({ indent: "loose" }))).toBe("%%S");
+  });
+  it("lets math shield a %%", () => {
+    expect(hidden("$%%$%%S", rd({ math: "para" }))).toBe("%%S");
+    expect(hidden("$$a\n\n%%\n\nb$$%%S", rd({ math: "para" }))).toBe("%%\n\nb$$%%");
+    expect(hidden("$$a\n\n%%\n\nb$$%%S", rd({ math: "any" }))).toBe("%%S");
   });
   it("hides a callout and its quoted lines", () => {
     expect(hidden("> [!bts-gm] a\n> b\nc", rd({}))).toBe("> [!bts-gm] a\n> b\n");
@@ -332,6 +435,11 @@ describe("sanitizeBody against the oracle", () => {
       TOKENS.indexOf(t),
     );
     walk([], 5, core);
+    // Indented code and math, with the marks they interact with.
+    const shield = ["%%", "\n", "    ", "\t", "$", "$$", "SECRET", "`"].map((t) =>
+      TOKENS.indexOf(t),
+    );
+    walk([], 5, shield);
     expect(found.slice(0, 5)).toEqual([]);
   }, 30_000);
 });

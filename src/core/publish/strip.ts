@@ -210,10 +210,19 @@ interface Reading {
   callout: boolean;
   /** An odd run of three or more `%` reads as `%%` pairs after a lone `%` (`right`) or before it. */
   odd: "left" | "right";
+  /** Indented code keeps its `%%` literal. `strict`: a line indented by four spaces or a tab that
+   * follows a blank line or the start of the note, and the indented or blank lines after it.
+   * `loose`: any such indented line (list continuation makes the strict rule ambiguous). */
+  indent: "off" | "strict" | "loose";
+  /** Math keeps its `%%` literal. `para`: `$...$` and `$$...$$` must close in the same paragraph.
+   * `any`: `$$...$$` may close anywhere, `$...$` still needs the same paragraph. */
+  math: "off" | "para" | "any";
 }
 
 const CODE_MODES: Reading["code"][] = ["none", "sequential", "first"];
 const ESCAPE_MODES: Reading["escapes"][] = ["off", "simple", "parity"];
+const INDENT_MODES: Reading["indent"][] = ["off", "strict", "loose"];
+const MATH_MODES: Reading["math"][] = ["off", "para", "any"];
 const BOOLS = [false, true];
 
 /** Every combination of the switches. */
@@ -222,14 +231,20 @@ const READINGS: readonly Reading[] = CODE_MODES.flatMap((code) =>
     BOOLS.flatMap((html) =>
       BOOLS.flatMap((templater) =>
         BOOLS.flatMap((callout) =>
-          (["left", "right"] as const).map((odd) => ({
-            code,
-            escapes,
-            html,
-            templater,
-            callout,
-            odd,
-          })),
+          (["left", "right"] as const).flatMap((odd) =>
+            INDENT_MODES.flatMap((indent) =>
+              MATH_MODES.map((math) => ({
+                code,
+                escapes,
+                html,
+                templater,
+                callout,
+                odd,
+                indent,
+                math,
+              })),
+            ),
+          ),
         ),
       ),
     ),
@@ -237,19 +252,21 @@ const READINGS: readonly Reading[] = CODE_MODES.flatMap((code) =>
 );
 
 /**
- * The readings that can differ on this text. A switch the text cannot use (no backslash, no
- * `<!--`, no callout opener, no code marks, no run of three `%`) only repeats a reading, so it
- * is held at one value.
+ * The readings that can differ on this text. A switch the text cannot use (no backslash before a
+ * `%` or `$`, no `<!--`, no callout opener, no code marks, no run of three `%`, no indented line,
+ * no dollar sign) only repeats a reading, so it is held at one value.
  */
 function relevantReadings(prep: Prepared): Reading[] {
   const { text } = prep;
   const uses = {
     code: text.includes("`") || text.includes("~~~"),
-    escapes: text.includes("\\"),
+    escapes: text.includes("\\%") || text.includes("\\$"),
     html: text.includes("<!--"),
     templater: text.includes("<%"),
     callout: prep.calloutOpen.some(Boolean),
     odd: text.includes("%%%"),
+    indent: prep.indentedLines,
+    math: prep.dollars.length > 0,
   };
   return READINGS.filter(
     (r) =>
@@ -258,7 +275,9 @@ function relevantReadings(prep: Prepared): Reading[] {
       (uses.html || !r.html) &&
       (uses.templater || !r.templater) &&
       (uses.callout || !r.callout) &&
-      (uses.odd || r.odd === "left"),
+      (uses.odd || r.odd === "left") &&
+      (uses.indent || r.indent === "off") &&
+      (uses.math || r.math === "off"),
   );
 }
 
@@ -266,23 +285,150 @@ function relevantReadings(prep: Prepared): Reading[] {
 interface Prepared {
   text: string;
   lines: Line[];
-  lineAt: Map<number, number>;
+  /** Line start offset to line index, for the lines some reading acts on. */
+  special: Map<number, number>;
   fenceOpen: (RegExpExecArray | null)[];
   calloutOpen: boolean[];
+  /** Whether any line starts with four spaces or a tab and has text. */
+  indentedLines: boolean;
+  /** Line start to the end of the indented code block that starts there (strict rule). */
+  indentStrict: Map<number, number>;
+  /** Line start to the end of that line, for each indented line (loose rule). */
+  indentLoose: Map<number, number>;
+  /** Offsets of every `$`, and of every `$` followed by `$`. */
+  dollars: number[];
+  pairs: number[];
+  /** `mathEnd` results by offset, one table per pairing rule. */
+  mathEnds: [Map<number, number>, Map<number, number>];
+  /** `fenceClose` results by line index. */
+  fenceCloses: Map<number, { last: number; unterminated: boolean }>;
+  /** Offsets where some reading may act, in order, and what kind of thing starts there. */
+  events: number[];
+  eventKinds: number[];
+  /** The events a reading with a given set of kinds needs, built once per set. */
+  byMask: Map<number, { at: number[]; kinds: number[] }>;
   /** Code of the whole text with nothing shadowing anything, for the `first` reading. */
   codeFirst?: { start: number; end: number }[];
 }
 
+/** What can start at an event offset. A reading only walks the kinds it acts on. */
+const EV_PCT = 1;
+const EV_FENCE = 2;
+const EV_CALLOUT = 4;
+const EV_INDENT = 8;
+const EV_TICK = 16;
+const EV_HTML = 32;
+const EV_TPL = 64;
+const EV_DOLLAR = 128;
+
+function eventMask(r: Reading): number {
+  return (
+    EV_PCT |
+    (r.code === "sequential" ? EV_FENCE : 0) |
+    (r.callout ? EV_CALLOUT : 0) |
+    (r.indent !== "off" ? EV_INDENT : 0) |
+    (r.code !== "none" ? EV_TICK : 0) |
+    (r.html ? EV_HTML : 0) |
+    (r.templater ? EV_TPL : 0) |
+    (r.math !== "off" ? EV_DOLLAR : 0)
+  );
+}
+
+function eventsFor(prep: Prepared, mask: number): { at: number[]; kinds: number[] } {
+  const cached = prep.byMask.get(mask);
+  if (cached) return cached;
+  const at: number[] = [];
+  const kinds: number[] = [];
+  prep.events.forEach((pos, k) => {
+    const kind = (prep.eventKinds[k] as number) & mask;
+    if (kind !== 0) {
+      at.push(pos);
+      kinds.push(kind);
+    }
+  });
+  const built = { at, kinds };
+  prep.byMask.set(mask, built);
+  return built;
+}
+
+function isIndentedLine(line: string): boolean {
+  return (line.startsWith("    ") || line.startsWith("\t")) && line.trim() !== "";
+}
+
 function prepare(text: string, lines: Line[]): Prepared {
+  const fenceOpen = lines.map((l) => {
+    const m = FENCE_OPEN.exec(l.text);
+    return m && !((m[2] ?? "").startsWith("`") && (m[3] ?? "").includes("`")) ? m : null;
+  });
+  const calloutOpen = lines.map((l) => CALLOUT_OPEN.test(l.text));
+  const indented = lines.map((l) => isIndentedLine(l.text));
+  const indentStrict = new Map<number, number>();
+  const indentLoose = new Map<number, number>();
+  const special = new Map<number, number>();
+  lines.forEach((l, idx) => {
+    if (indented[idx]) indentLoose.set(l.start, Math.min(l.next, text.length));
+    if (fenceOpen[idx] || calloutOpen[idx] || indented[idx]) special.set(l.start, idx);
+  });
+  const indentedLines = indentLoose.size > 0;
+  for (let i = 0; i < lines.length; i++) {
+    const startsBlock = indented[i] && (i === 0 || (lines[i - 1] as Line).text.trim() === "");
+    if (!startsBlock) continue;
+    let last = i;
+    for (let k = i + 1; k < lines.length; k++) {
+      if (indented[k]) last = k;
+      else if ((lines[k] as Line).text.trim() !== "") break;
+    }
+    indentStrict.set((lines[i] as Line).start, Math.min((lines[last] as Line).next, text.length));
+    i = last;
+  }
+  const dollars: number[] = [];
+  const pairs: number[] = [];
+  const events: number[] = [];
+  const eventKinds: number[] = [];
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    let kind = 0;
+    if (i === 0 || text.charCodeAt(i - 1) === 10) {
+      const li = special.get(i);
+      if (li !== undefined) {
+        if (fenceOpen[li]) kind |= EV_FENCE;
+        if (calloutOpen[li]) kind |= EV_CALLOUT;
+        if (indented[li]) kind |= EV_INDENT;
+      }
+    }
+    if (c === 36) {
+      dollars.push(i);
+      if (text.charCodeAt(i + 1) === 36) pairs.push(i);
+      kind |= EV_DOLLAR;
+    } else if (c === 37) {
+      if (text.charCodeAt(i + 1) === 37) kind |= EV_PCT;
+    } else if (c === 96) {
+      if (i === 0 || text.charCodeAt(i - 1) !== 96) kind |= EV_TICK;
+    } else if (c === 60) {
+      if (text.startsWith("<!--", i)) kind |= EV_HTML;
+      if (text.startsWith("<%", i)) kind |= EV_TPL;
+    }
+    if (kind !== 0) {
+      events.push(i);
+      eventKinds.push(kind);
+    }
+  }
   return {
     text,
     lines,
-    lineAt: new Map(lines.map((l, idx) => [l.start, idx])),
-    fenceOpen: lines.map((l) => {
-      const m = FENCE_OPEN.exec(l.text);
-      return m && !((m[2] ?? "").startsWith("`") && (m[3] ?? "").includes("`")) ? m : null;
-    }),
-    calloutOpen: lines.map((l) => CALLOUT_OPEN.test(l.text)),
+    special,
+    fenceOpen,
+    calloutOpen,
+    indentedLines,
+    indentStrict,
+    indentLoose,
+    dollars,
+    pairs,
+    events,
+    eventKinds,
+    byMask: new Map(),
+    mathEnds: [new Map<number, number>(), new Map<number, number>()],
+    fenceCloses: new Map(),
   };
 }
 
@@ -291,12 +437,23 @@ interface Runs {
   starts: number[];
   lengths: number[];
   byLength: Map<number, number[]>;
+  /** Run start offset to run index. */
+  at: Map<number, number>;
+  /** `spanEnd` result per run, once known (every reading asks the same question). */
+  ends: Map<number, number>;
 }
 
 function backtickRuns(text: string): Runs {
-  const runs: Runs = { starts: [], lengths: [], byLength: new Map() };
+  const runs: Runs = {
+    starts: [],
+    lengths: [],
+    byLength: new Map(),
+    at: new Map(),
+    ends: new Map(),
+  };
   const re = /`+/g;
   for (let m = re.exec(text); m; m = re.exec(text)) {
+    runs.at.set(m.index, runs.starts.length);
     runs.starts.push(m.index);
     runs.lengths.push(m[0].length);
     const list = runs.byLength.get(m[0].length) ?? [];
@@ -334,6 +491,14 @@ function paragraphBreaks(text: string): number[] {
  * `n` backticks, when no paragraph break lies between them.
  */
 function spanEnd(runs: Runs, breaks: number[], k: number): number {
+  const known = runs.ends.get(k);
+  if (known !== undefined) return known;
+  const end = spanEndAt(runs, breaks, k);
+  runs.ends.set(k, end);
+  return end;
+}
+
+function spanEndAt(runs: Runs, breaks: number[], k: number): number {
   const n = runs.lengths[k] as number;
   const from = (runs.starts[k] as number) + n;
   const same = runs.byLength.get(n) ?? [];
@@ -346,26 +511,59 @@ function spanEnd(runs: Runs, breaks: number[], k: number): number {
 }
 
 /**
- * One reading of the `%%` pairs. It returns the comment ranges, and the fences the reading saw
- * (a comment can swallow a fence opener or closer, so these can differ from the plain pass).
+ * The end of the math span that opens with the `$` at `at`, or -1. `$$` closes on the next `$$`;
+ * a single `$` closes on the next `$`. Unless `anywhere`, a paragraph break ends the hope of a
+ * close (a single `$` always needs the same paragraph).
+ */
+function mathEnd(prep: Prepared, breaks: number[], at: number, anywhere: boolean): number {
+  const table = prep.mathEnds[anywhere ? 1 : 0];
+  const known = table.get(at);
+  if (known !== undefined) return known;
+  const end = mathEndAt(prep, breaks, at, anywhere);
+  table.set(at, end);
+  return end;
+}
+
+function mathEndAt(prep: Prepared, breaks: number[], at: number, anywhere: boolean): number {
+  const block = prep.text.charCodeAt(at + 1) === 36;
+  const list = block ? prep.pairs : prep.dollars;
+  const close = list[firstAbove(list, block ? at + 1 : at)];
+  if (close === undefined) return -1;
+  if (!(block && anywhere)) {
+    const b = breaks[firstAbove(breaks, at - 1)];
+    if (b !== undefined && b < close) return -1;
+  }
+  return close + (block ? 2 : 1);
+}
+
+/**
+ * One reading of the `%%` pairs. The comment ranges go into `marks` as start and end pairs. It
+ * returns the fences the reading saw (a comment can swallow a fence opener or closer, so these
+ * can differ from the plain pass).
  */
 function readComments(
   prep: Prepared,
   runs: Runs,
   breaks: number[],
   reading: Reading,
-): { comments: Range[]; fences: Range[] } {
+  marks: number[],
+): Range[] {
   const { text, lines } = prep;
-  const comments: Range[] = [];
+  const { at: events, kinds } = eventsFor(prep, eventMask(reading));
   const fences: Range[] = [];
-  const runAt = new Map<number, number>();
-  if (reading.code !== "none") runs.starts.forEach((s, k) => runAt.set(s, k));
-  const code = reading.code === "first" ? firstCode(prep, runs, breaks, runAt) : [];
+  marks.length = 0;
+  const code = reading.code === "first" ? firstCode(prep, runs, breaks) : [];
+  const indentAt =
+    reading.indent === "strict"
+      ? prep.indentStrict
+      : reading.indent === "loose"
+        ? prep.indentLoose
+        : null;
   let c = 0;
   let open = -1;
   let calloutUntil = -1;
   let runEnd = 0;
-  let i = 0;
+  let cur = 0;
   const escaped = (at: number): boolean => {
     if (reading.escapes === "off") return false;
     if (reading.escapes === "simple") return at > 0 && text[at - 1] === "\\";
@@ -373,101 +571,122 @@ function readComments(
     while (at - 1 - n >= 0 && text[at - 1 - n] === "\\") n++;
     return n % 2 === 1;
   };
-  while (i < text.length) {
+  for (let p = 0; p < events.length; p++) {
+    const i = events[p] as number;
+    if (i < cur) continue;
     if (reading.code === "first") {
       while (c < code.length && (code[c] as { end: number }).end <= i) c++;
       const hit = code[c];
       if (hit && hit.start <= i) {
-        i = hit.end;
+        cur = hit.end;
         continue;
       }
     }
-    const li = prep.lineAt.get(i);
+    const li =
+      (kinds[p] as number) & (EV_FENCE | EV_CALLOUT | EV_INDENT) ? prep.special.get(i) : undefined;
     if (li !== undefined && open < 0) {
       if (reading.callout && prep.calloutOpen[li]) calloutUntil = endOfLine(text, i);
+      const shielded = indentAt?.get(i);
+      if (shielded !== undefined) {
+        cur = shielded;
+        continue;
+      }
       const m = reading.code === "sequential" ? prep.fenceOpen[li] : null;
       if (m) {
-        const found = fenceClose(lines, li, m[1] ?? "", m[2] ?? "```");
+        let found = prep.fenceCloses.get(li);
+        if (!found) {
+          found = fenceClose(lines, li, m[1] ?? "", m[2] ?? "```");
+          prep.fenceCloses.set(li, found);
+        }
         const end = Math.min((lines[found.last] as Line).next, text.length);
         fences.push({ start: i, end, kind: "codeBlocks" });
-        i = end;
+        cur = end;
         continue;
       }
     }
-    if (reading.odd === "right" && text.startsWith("%%%", i)) {
-      if (i >= runEnd) {
-        runEnd = i;
-        while (text[runEnd] === "%") runEnd++;
+    const kind = kinds[p] as number;
+    if (kind & EV_PCT) {
+      if (reading.odd === "right" && text.charCodeAt(i + 2) === 37) {
+        if (i >= runEnd) {
+          runEnd = i;
+          while (text[runEnd] === "%") runEnd++;
+        }
+        if ((runEnd - i) % 2 === 1) {
+          cur = i + 1;
+          continue;
+        }
       }
-      if ((runEnd - i) % 2 === 1) {
-        i++;
+      if (i >= calloutUntil && !escaped(i)) {
+        if (open < 0) open = i;
+        else {
+          marks.push(open, i + 2);
+          open = -1;
+        }
+        cur = i + 2;
         continue;
       }
-    }
-    if (text.startsWith("%%", i) && i >= calloutUntil && !escaped(i)) {
-      if (open < 0) open = i;
-      else {
-        comments.push({ start: open, end: i + 2, kind: "comments" });
-        open = -1;
-      }
-      i += 2;
       continue;
     }
     if (open < 0) {
-      if (reading.html && text.startsWith("<!--", i)) {
+      if (kind & EV_HTML) {
         const stop = text.indexOf("-->", i + 4);
-        i = stop < 0 ? text.length : stop + 3;
+        cur = stop < 0 ? text.length : stop + 3;
         continue;
       }
-      if (reading.templater && text.startsWith("<%", i)) {
+      if (kind & EV_TPL) {
         const stop = text.indexOf("%>", i + 2);
-        i = stop >= 0 ? stop + 2 : endOfLine(text, i);
+        cur = stop >= 0 ? stop + 2 : endOfLine(text, i);
         continue;
       }
-      if (reading.code === "sequential" && text[i] === "`") {
-        const k = runAt.get(i);
+      if (reading.code === "sequential" && kind & EV_TICK) {
+        const k = runs.at.get(i);
         if (k !== undefined) {
           const end = spanEnd(runs, breaks, k);
-          i = end < 0 ? i + (runs.lengths[k] as number) : end;
+          cur = end < 0 ? i + (runs.lengths[k] as number) : end;
+          continue;
+        }
+      }
+      if (kind & EV_DOLLAR && !escaped(i)) {
+        const end = mathEnd(prep, breaks, i, reading.math === "any");
+        if (end >= 0) {
+          cur = end;
           continue;
         }
       }
     }
-    i++;
   }
-  if (open >= 0) comments.push({ start: open, end: text.length, kind: "comments" });
-  return { comments: failClosed(comments, open >= 0, text.length), fences };
+  if (open >= 0) {
+    // Unbalanced markers: fail closed from the first one (see failClosed).
+    const first = marks.length >= 2 ? (marks[0] as number) : open;
+    marks.length = 0;
+    marks.push(first, text.length);
+  }
+  return fences;
 }
 
 /** Fences and inline spans over the whole text, found before any `%%` is paired. */
-function firstCode(
-  prep: Prepared,
-  runs: Runs,
-  breaks: number[],
-  runAt: Map<number, number>,
-): { start: number; end: number }[] {
+function firstCode(prep: Prepared, runs: Runs, breaks: number[]): { start: number; end: number }[] {
   if (prep.codeFirst) return prep.codeFirst;
   const { text, lines } = prep;
   const found: { start: number; end: number }[] = [];
-  let i = 0;
-  while (i < text.length) {
-    const li = prep.lineAt.get(i);
+  let cur = 0;
+  for (const i of prep.events) {
+    if (i < cur) continue;
+    const li = prep.special.get(i);
     const m = li === undefined ? null : prep.fenceOpen[li];
     if (li !== undefined && m) {
       const close = fenceClose(lines, li, m[1] ?? "", m[2] ?? "```");
       const end = Math.min((lines[close.last] as Line).next, text.length);
       found.push({ start: i, end });
-      i = end;
+      cur = end;
       continue;
     }
-    const k = text[i] === "`" ? runAt.get(i) : undefined;
+    const k = text[i] === "`" ? runs.at.get(i) : undefined;
     if (k !== undefined) {
       const end = spanEnd(runs, breaks, k);
       if (end >= 0) found.push({ start: i, end });
-      i = end < 0 ? i + (runs.lengths[k] as number) : end;
-      continue;
+      cur = end < 0 ? i + (runs.lengths[k] as number) : end;
     }
-    i++;
   }
   prep.codeFirst = found;
   return found;
@@ -517,13 +736,24 @@ function merge(ranges: readonly Range[]): { start: number; end: number }[] {
   return merged;
 }
 
+/** Whether one of the merged (sorted, disjoint) ranges holds `range` whole. */
 function covered(range: Range, by: readonly { start: number; end: number }[]): boolean {
-  return by.some((c) => c.start <= range.start && c.end >= range.end);
+  let lo = 0;
+  let hi = by.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if ((by[mid] as { start: number }).start <= range.start) lo = mid + 1;
+    else hi = mid;
+  }
+  const holder = by[lo - 1];
+  return holder !== undefined && holder.end >= range.end;
 }
 
 /**
  * The `%%` comments under every reading (see `Reading`) and the fences those readings saw,
  * merged. A note removes at least what any one reading removes. Each reading is one linear pass.
+ * Ranges go into a difference array as each reading ends, so no list of every reading's ranges
+ * is ever held.
  */
 function commentAndFenceRanges(
   text: string,
@@ -532,21 +762,41 @@ function commentAndFenceRanges(
   const prep = prepare(text, lines);
   const runs = backtickRuns(text);
   const breaks = paragraphBreaks(text);
-  const all: Range[] = delimitedRanges(text, "%%", "%%", "comments", true);
+  const diff = new Int32Array(text.length + 1);
+  const plain = delimitedRanges(text, "%%", "%%", "comments", true);
+  for (const r of plain) {
+    diff[r.start] = (diff[r.start] as number) + 1;
+    diff[r.end] = (diff[r.end] as number) - 1;
+  }
   const fences = fenceRanges(text, lines);
-  const known = new Set(fences.map((r) => `${r.start}:${r.end}`));
+  const stride = text.length + 1;
+  const known = new Set<number>();
+  for (const r of fences) known.add(r.start * stride + r.end);
+  const marks: number[] = [];
   for (const reading of relevantReadings(prep)) {
-    const read = readComments(prep, runs, breaks, reading);
-    all.push(...read.comments);
-    for (const r of read.fences) {
-      const key = `${r.start}:${r.end}`;
+    for (const r of readComments(prep, runs, breaks, reading, marks)) {
+      const key = r.start * stride + r.end;
       if (!known.has(key)) {
         known.add(key);
         fences.push(r);
       }
     }
+    for (let k = 0; k < marks.length; k += 2) {
+      const a = marks[k] as number;
+      const b = marks[k + 1] as number;
+      diff[a] = (diff[a] as number) + 1;
+      diff[b] = (diff[b] as number) - 1;
+    }
   }
-  const comments = merge(all).map((r) => ({ ...r, kind: "comments" as const }));
+  const comments: Range[] = [];
+  let depth = 0;
+  let from = 0;
+  for (let at = 0; at <= text.length; at++) {
+    const before = depth;
+    depth += diff[at] as number;
+    if (before <= 0 && depth > 0) from = at;
+    else if (before > 0 && depth <= 0) comments.push({ start: from, end: at, kind: "comments" });
+  }
   return { comments, fences };
 }
 
@@ -568,7 +818,8 @@ function findRanges(text: string): { all: Range[]; counts: StripCounts } {
     for (const range of byKind[kind]) {
       if (!covered(range, earlier)) counts[kind]++;
     }
-    seen.push(...byKind[kind]);
+    // A loop, not push(...list): a spread of a long list overflows the call stack.
+    for (const range of byKind[kind]) seen.push(range);
   }
   return { all: seen.filter((r) => r.start < r.end), counts };
 }

@@ -83,6 +83,8 @@ Pure functions over strings. Order matters and is fixed:
 7. Clean up: drop link reference definitions, trailing block ids (`^s-1a2b3c`), headings left empty, runs of three or more blank lines.
 8. **Self-check.** The result must contain none of `%%`, `<!--`, `[!bts-`, `[[`, `![`, a code fence line or `obsidian://`. A note that fails is excluded and listed in the report as `failed-self-check`; it is never written.
 
+**Residual risk.** The `%%` reader enumerates readings of how Obsidian pairs `%%` and removes the union of what every reading hides. The switches so far are fenced code, inline code, indented code (strict and loose), math (`$...$` and `$$...$$`, two pairing rules), HTML comments, Templater tags, callout opener lines, backslash escapes and odd runs of `%`. An Obsidian context that treats `%%` as literal and is not on that list could still flip pairing and expose a trailing comment. The mitigation is that the DM reads the report and the bundle preview before saving. The owner decision is whether the plugin should also refuse any note that contains `%%` outside a clean closed pair. That is recommended as a later hardening and is not done here. The sanitiser also never throws: a failure on one note leaves that note out as `failed-self-check` and does not stop the export.
+
 Link resolution follows Obsidian: a path-form target matches by full path (case-insensitive, `.md` optional); a bare name matches by file name. If several notes in the vault share the name, the one in the source note's own campaign folder wins, and a tie drops the link. Aliases in `aliases` frontmatter are not used for resolution.
 
 ## Report and confirmation

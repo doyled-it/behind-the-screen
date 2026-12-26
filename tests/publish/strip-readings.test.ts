@@ -16,6 +16,13 @@ const REPRODUCERS: [string, string][] = [
   ["a documented %% in code inside a comment", "%% GM: never write `%%` in a note. SECRET-doc"],
   ["escapes without code awareness", "`%%\\%%`SECRET-1x"],
   ["an escaped backslash before a %%", "\\\\%%a\\%%b%%SECRET-1x"],
+  ["a %% in an indented code block", "    %%\n%%SECRET-1x"],
+  ["a %% in a tab indented code block", "\t%%\n%%SECRET-1x"],
+  ["a %% in indented text that follows a paragraph", "PUBLIC-a\n    %%\n%%SECRET-1x"],
+  ["a %% in an indented block after a blank line", "PUBLIC-a\n\n    code\n\n    %%\n%%SECRET-1x"],
+  ["a %% in an inline math span", "$%%$%%SECRET-1x"],
+  ["a %% in a math block", "$$%%$$\n\n%%SECRET-mathblock"],
+  ["a %% in a math block spread over paragraphs", "$$a\n\n%%\n\nb$$ %%SECRET-1x"],
 ];
 
 describe("sanitizeBody reads %% under every plausible reading", () => {
