@@ -148,6 +148,34 @@ Defect found and fixed during the check: a note body that opens with its own tit
 
 Left for the owner: a look at the visual design (type scale, colour, the empty gaps where a link was dropped). A later issue (site hub) integrates these pages into the hub navigation.
 
+## Review gate (R)
+
+Four rounds on prepared diffs of both repos, each told to hunt for private content in the bundle and for HTML injection on the site. Probe files were temporary and deleted. Findings and fixes:
+
+| Round | Reviewer | Result |
+|---|---|---|
+| 1 | Opus 4.8, high | One Critical leak: a `%%` inside a code fence or span flipped comment pairing, so a trailing GM comment showed. Two Minors (campaign name and title length and control characters; site control characters). Site XSS, href schemes, prototype keys, path traversal, link and embed resolution, gating and opt-in all held. All fixed. |
+| 2 | Sonnet 5.5, high | Round 1 fixes confirmed. Independent oracle fuzz found residual readings where an HTML comment, a Templater tag, a callout line or an earlier code span shields a `%%`, and a site and plugin disagreement over ZWJ emoji. Fixed by reading `%%` under every combination of those switches and removing the union. |
+| 3 | Opus 4.8, high | Own oracle with different conventions, 200,000 random notes plus exhaustive walks. No live leak. Two more shield contexts (indented code, math), a `RangeError` on a 600 KB note, a 4.6 s worst case. All fixed; `render` also guards each note so one throw leaves out that note, never the export. |
+| 4 | Sonnet 5.5, high | Round 3 fixes confirmed, differential fuzz new against old (about 3 million notes) found no regression. One residual: an escaped `$` still closed a math span. Fixed. |
+
+Outcome: no open finding. The residual risk paragraph in the sanitiser section stands (an unlisted Obsidian context that treats `%%` as literal could still flip pairing). The committed oracle test (`tests/publish/comment-oracle.test.ts`) shares conventions with the sanitiser, so it is a regression net, not proof. Owner decision, level 1 default "later": refuse any note whose `%%` are not in clean closed pairs. gitleaks found nothing in either repo.
+
+## Cross-repo audit
+
+Producer to consumer path traced from `buildExport` through the golden bundle into `buildCampaigns` and the built `dist/`.
+
+| Slice | Plugin | Site |
+|---|---|---|
+| Contract | Present: schema, types, golden | Present: validator, byte copy of the golden |
+| Producer / consumer | Present: command to download | Present: `bundles/*.json` to `dist/campaigns/` |
+| Tests | 420 tests including the adversarial vault and oracle | 150 tests including the golden build and a `SECRET` scan of `dist/` |
+| Docs | README, vault standard, AGENTS.md | README, `bundles/README.md` |
+| Config and deploy | N/A | N/A, owner deploys by hand |
+| Deferred, tracked | Attachments, statblocks, the refuse-on-stray-`%%` hardening | Hub links (#17), dark theme (the site has none) |
+
+The public repo diff has no private path, site name or em dash.
+
 ## Gates
 
 D: owner. R: Opus 4.8 at high effort on both diffs, then a Sonnet scoped re-review. S: screen check on the built fixture site. M: merged and released, owner. U: owner approval.
