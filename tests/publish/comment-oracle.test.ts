@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { cleanup, selfCheck } from "../../src/core/publish/links";
-import { sanitizeBody } from "../../src/core/publish/strip";
+import { commentMarkersClean, sanitizeBody } from "../../src/core/publish/strip";
 
 /**
  * A differential test. The oracle below is written on its own, character by character, and does
@@ -451,4 +451,75 @@ describe("sanitizeBody against the oracle", () => {
     walk([], 6, escDollar);
     expect(found.slice(0, 5)).toEqual([]);
   }, 30_000);
+});
+
+/**
+ * The export leaves out a note whose `%%` markers are not clean, so for the notes it keeps the
+ * sanitiser must hide every SECRET any reading hides (without help from the final selfCheck), and
+ * every reading must agree on what is hidden, so "clean" really means "unambiguous".
+ */
+function cleanProblem(indexes: readonly number[]): string | null {
+  const { note, ids } = build(indexes);
+  if (ids.length === 0 || !commentMarkersClean(note)) return null;
+  const text = sanitizeBody(note).text;
+  const readings = readingsFor(note);
+  const first = hiddenChars(note, readings[0] as Reading);
+  for (const rd of readings) {
+    const hide = hiddenChars(note, rd);
+    if (hide.some((h, k) => h !== first[k])) return `readings disagree: ${JSON.stringify(note)}`;
+    for (const id of ids) {
+      const at = note.indexOf(`SECRET-${id}x`);
+      if (hide[at] && text.includes(`SECRET-${id}x`)) return `leak: ${JSON.stringify(note)}`;
+    }
+  }
+  return null;
+}
+
+describe("clean notes against the oracle", () => {
+  it("never leaks and never reads two ways, in a seeded random sample", () => {
+    const next = rng(20261225);
+    const found: string[] = [];
+    for (let n = 0; n < 6000; n++) {
+      const len = 3 + Math.floor(next() * 12);
+      const idx = Array.from({ length: len }, () => Math.floor(next() * TOKENS.length));
+      const bad = cleanProblem(idx);
+      if (bad) found.push(bad);
+    }
+    expect(found.slice(0, 5)).toEqual([]);
+  });
+
+  it("never leaks and never reads two ways, in an exhaustive enumeration", () => {
+    const found: string[] = [];
+    const walk = (prefix: number[], depth: number, set: number[]): void => {
+      if (prefix.length > 0) {
+        const bad = cleanProblem(prefix);
+        if (bad) found.push(bad);
+      }
+      if (depth === 0) return;
+      for (const t of set) walk([...prefix, t], depth - 1, set);
+    };
+    const pick = (names: string[]): number[] => names.map((t) => TOKENS.indexOf(t));
+    walk(
+      [],
+      3,
+      TOKENS.map((_, k) => k),
+    );
+    walk([], 5, pick(["%%", "`", "```", "\n", "SECRET", "<!--", "-->", "<%", "%>", "\\"]));
+    walk([], 5, pick(["%%", "\n", "    ", "\t", "$", "$$", "SECRET", "`"]));
+    walk([], 6, pick(["%%", "\n", "$", "$$", "\\", "SECRET"]));
+    expect(found.slice(0, 5)).toEqual([]);
+  }, 30_000);
+
+  it("keeps a non-vacuous share of notes clean and hiding a secret", () => {
+    // Guards the property above against passing because nothing is ever clean.
+    let clean = 0;
+    for (const note of [
+      "a %%SECRET-0x%% b",
+      "%%SECRET-0x%% %%SECRET-1x%%",
+      "> [!bts-gm]\n> SECRET-0x",
+    ]) {
+      if (commentMarkersClean(note)) clean++;
+    }
+    expect(clean).toBe(3);
+  });
 });

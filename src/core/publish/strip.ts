@@ -587,6 +587,7 @@ function readComments(
   breaks: number[],
   reading: Reading,
   marks: number[],
+  delims?: number[],
 ): Range[] {
   const { text, lines } = prep;
   const { at: events, kinds } = eventsFor(prep, eventMask(reading));
@@ -657,6 +658,7 @@ function readComments(
         }
       }
       if (i >= calloutUntil && !escaped(i)) {
+        delims?.push(i);
         if (open < 0) open = i;
         else {
           marks.push(open, i + 2);
@@ -702,6 +704,36 @@ function readComments(
     marks.push(first, text.length);
   }
   return fences;
+}
+
+/**
+ * Whether the `%%` markers of a body are unambiguous: there are none, or every one of them is a
+ * delimiter under every reading the sanitiser tries, the readings agree on which they are, and
+ * they pair into closed pairs. A `%%` that any reading shields (code, math, an HTML comment, a
+ * Templater tag, a callout opener, a backslash, a run of three or more `%`) or leaves unpaired
+ * makes the body unclean. Each reading is one linear pass; the check stops at the first mismatch.
+ */
+export function commentMarkersClean(input: string): boolean {
+  if (!input.includes("%%")) return true;
+  const text = input
+    .replace(/^\uFEFF/, "")
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n");
+  if (text.includes("%%%")) return false;
+  const all: number[] = [];
+  for (let at = text.indexOf("%%"); at >= 0; at = text.indexOf("%%", at + 2)) all.push(at);
+  if (all.length % 2 === 1) return false;
+  const prep = prepare(text, splitLines(text));
+  const runs = backtickRuns(text);
+  const breaks = paragraphBreaks(text);
+  const marks: number[] = [];
+  const delims: number[] = [];
+  for (const reading of relevantReadings(prep)) {
+    delims.length = 0;
+    readComments(prep, runs, breaks, reading, marks, delims);
+    if (delims.length !== all.length) return false;
+  }
+  return true;
 }
 
 /** Fences and inline spans over the whole text, found before any `%%` is paired. */

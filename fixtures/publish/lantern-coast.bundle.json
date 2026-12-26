@@ -42,16 +42,6 @@
       "markdown": "# Session 2\n\nPUBLIC-session-2-intro The party crossed the fog.\n\nPUBLIC-session-2-after-lazy\n\n- PUBLIC-session-2-list-item\n\n> - quoted list\n\nPUBLIC-session-2-middle\n\nPUBLIC-session-2-end   [Maro Pell](bts-note:maro-pell)"
     },
     {
-      "slug": "session-4",
-      "type": "session",
-      "title": "Session 4",
-      "frontmatter": {
-        "bts-session": 4,
-        "bts-status": "played"
-      },
-      "markdown": "# Session 4\n\nPUBLIC-session-4-before The last visible line."
-    },
-    {
       "slug": "session-5",
       "type": "session",
       "title": "Session 5",
@@ -60,6 +50,16 @@
         "bts-status": "planned"
       },
       "markdown": "# Session 5\n\nPUBLIC-session-5-before Only this is visible."
+    },
+    {
+      "slug": "session-6",
+      "type": "session",
+      "title": "Session 6",
+      "frontmatter": {
+        "bts-session": 6,
+        "bts-status": "played"
+      },
+      "markdown": "# Session 6\n\nPUBLIC-session-6-open The tide went out.  The gulls stayed.\n\nPUBLIC-session-6-end The lamps were lit."
     },
     {
       "slug": "ilsa-varn",

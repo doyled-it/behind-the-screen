@@ -5,7 +5,7 @@ import type { VaultAdapter } from "../vault-adapter";
 import { BUNDLE_TYPES, hasSpoofingCharacter, isSafeText, pickFrontmatter } from "./allowlist";
 import { cleanup, rewriteLinks, selfCheck, type LinkContext, type LinkTarget } from "./links";
 import type { ExcludedNote, ExportReport, IncludedNote } from "./report";
-import { sanitizeBody } from "./strip";
+import { commentMarkersClean, sanitizeBody } from "./strip";
 import {
   BUNDLE_FORMAT,
   BUNDLE_VERSION,
@@ -306,6 +306,9 @@ export async function buildExport(
       excluded.push({ path, reason: "session-zero" });
     } else if (frontmatter["bts-visibility"] !== "players") {
       excluded.push({ path, reason: "private" });
+    } else if (!commentMarkersClean(parsed.body)) {
+      // The `%%` markers are ambiguous or unpaired. Fail closed: the note stays out whole.
+      excluded.push({ path, reason: "unclean-comment-markers" });
     } else {
       const session = frontmatter["bts-session"];
       candidates.push({

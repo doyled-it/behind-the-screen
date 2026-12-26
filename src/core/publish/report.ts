@@ -12,7 +12,8 @@ export type ExcludeReason =
   | "unknown-type"
   | "frontmatter-error"
   | "not-tied-to-campaign"
-  | "failed-self-check";
+  | "failed-self-check"
+  | "unclean-comment-markers";
 
 export interface IncludedNote {
   path: string;
@@ -55,6 +56,8 @@ const REASONS: Record<ExcludeReason, string> = {
   "frontmatter-error": "frontmatter could not be read",
   "not-tied-to-campaign": "not tied to this campaign by bts-campaign or folder",
   "failed-self-check": "failed the final safety check",
+  "unclean-comment-markers":
+    "has %% markers that are not in clean closed pairs; close or remove them",
 };
 
 function plural(n: number, one: string, many: string = `${one}s`): string {

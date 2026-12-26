@@ -30,7 +30,8 @@ const PUBLIC_MARKERS = [
   "PUBLIC-session-2-list-item",
   "PUBLIC-session-2-middle",
   "PUBLIC-session-2-end",
-  "PUBLIC-session-4-before",
+  "PUBLIC-session-6-open",
+  "PUBLIC-session-6-end",
   "PUBLIC-session-5-before",
   "PUBLIC-pc-ilsa",
   "PUBLIC-npc-maro",
@@ -124,8 +125,8 @@ describe("buildExport on the adversarial vault", () => {
     expect(bundle.notes.filter((n) => n.type === "session").map((n) => n.title)).toEqual([
       "Session 1",
       "Session 2",
-      "Session 4",
       "Session 5",
+      "Session 6",
     ]);
     const slugs = bundle.notes.map((n) => n.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
@@ -227,7 +228,9 @@ describe("buildExport on the adversarial vault", () => {
   it("removes comments, callouts, code and dynamic text but keeps neighbours", async () => {
     const bundle = await run();
     const by = (title: string) => bundle.notes.find((n) => n.title === title)!.markdown;
-    expect(by("Session 4")).toBe("# Session 4\n\nPUBLIC-session-4-before The last visible line.");
+    expect(by("Session 6")).toBe(
+      "# Session 6\n\nPUBLIC-session-6-open The tide went out.  The gulls stayed.\n\nPUBLIC-session-6-end The lamps were lit.",
+    );
     expect(by("Session 5")).toBe("# Session 5\n\nPUBLIC-session-5-before Only this is visible.");
     expect(by("Brass Lantern")).toBe("# Brass Lantern\n\nPUBLIC-loot-lantern Never goes out.");
     expect(by("Harbormaster Wren")).toBe(
@@ -268,6 +271,8 @@ describe("buildExport on the adversarial vault", () => {
       [`${L}/npcs/Odd Bom.md`]: "frontmatter-error",
       "Stray Note.md": "not-tied-to-campaign",
       [`${L}/npcs/Cursed %% Name.md`]: "failed-self-check",
+      [`${L}/sessions/Session 4.md`]: "unclean-comment-markers",
+      [`${L}/npcs/Odd Code Percent.md`]: "unclean-comment-markers",
       [`${L}/npcs/Odd Players Cap.md`]: "private",
       [`${L}/npcs/Odd Players List.md`]: "private",
       [`${L}/npcs/Odd Players Space.md`]: "private",
@@ -291,6 +296,7 @@ describe("buildExport on the adversarial vault", () => {
       "frontmatter-error",
       "not-tied-to-campaign",
       "failed-self-check",
+      "unclean-comment-markers",
     ] as const) {
       expect(all.has(reason)).toBe(true);
     }
@@ -429,17 +435,90 @@ describe("buildExport refusals", () => {
     expect(report.refusal).toBe("unsafe-name");
   });
 
-  it("hides a trailing comment after a code block that holds a lone %%", async () => {
+  it("leaves out a note with a lone %% in code instead of guessing where its comments end", async () => {
     const vault = new InMemoryVault({
       "c/Demo.md": campaignNote("bts-publish: true\n"),
       ...npc("Wren", "players", "PUBLIC-wren\n\n```\n%%\n```\n%%\nSECRET-bundle leak"),
       ...npc("Maro", "players", "PUBLIC-maro `%%` here\n\n%% SECRET-inline note"),
     });
-    const { bundle } = await buildExport(vault, "c/Demo.md");
+    const { bundle, report } = await buildExport(vault, "c/Demo.md");
     const text = serializeBundle(bundle!);
     expect(text).not.toContain("SECRET-");
-    expect(text).toContain("PUBLIC-wren");
-    expect(text).toContain("PUBLIC-maro");
+    expect(text).not.toContain("PUBLIC-wren");
+    expect(text).not.toContain("PUBLIC-maro");
+    expect(report.excluded.map((e) => e.reason)).toEqual([
+      "unclean-comment-markers",
+      "unclean-comment-markers",
+    ]);
+  });
+
+  describe("a player note whose %% markers are not in clean pairs", () => {
+    const bodies: Record<string, string> = {
+      Lone: "PUBLIC-lone\n\n%% SECRET-lone-comment",
+      Fenced: "PUBLIC-fenced\n\n```\n%%\n```\n\n%%\nSECRET-fenced-tail",
+      Clean: "PUBLIC-clean %%SECRET-clean-comment%% end",
+    };
+
+    it("leaves the note out whole, names it by path and keeps the others", async () => {
+      const vault = new InMemoryVault({
+        "c/Demo.md": campaignNote("bts-publish: true\n"),
+        ...npc("Lone", "players", bodies.Lone),
+        ...npc("Fenced", "players", bodies.Fenced),
+        ...npc("Clean", "players", bodies.Clean),
+        ...npc("Wren", "players", "PUBLIC-wren see [[Lone]] and [[Clean]]"),
+      });
+      const { bundle, report } = await buildExport(vault, "c/Demo.md");
+      const titles = bundle!.notes.map((n) => n.title);
+      expect(titles).toEqual(["Demo", "Clean", "Wren"]);
+      expect(report.excluded).toEqual([
+        { path: "c/Fenced.md", reason: "unclean-comment-markers" },
+        { path: "c/Lone.md", reason: "unclean-comment-markers" },
+      ]);
+      const text = serializeBundle(bundle!);
+      expect(text).not.toContain("SECRET-");
+      expect(text).not.toContain("PUBLIC-lone");
+      expect(text).not.toContain("PUBLIC-fenced");
+      expect(text).toContain("PUBLIC-clean");
+      const wren = bundle!.notes.find((n) => n.title === "Wren")!.markdown;
+      expect(wren).not.toContain("bts-note:lone");
+      expect(wren).toContain("bts-note:clean");
+      expect(wren).not.toContain("Lone");
+    });
+
+    it("reports the note by path with an action the DM can take, and never repeats text", async () => {
+      const vault = new InMemoryVault({
+        "c/Demo.md": campaignNote("bts-publish: true\n"),
+        ...npc("Lone", "players", bodies.Lone),
+      });
+      const { report } = await buildExport(vault, "c/Demo.md");
+      const text = formatReport(report);
+      expect(text).toContain("c/Lone.md: has %% markers that are not in clean closed pairs");
+      expect(text).toContain("close or remove them");
+      expect(text).not.toContain("SECRET-");
+      expect(text).not.toContain("PUBLIC-lone");
+      expect(text).not.toContain("\u2014");
+    });
+
+    it("leaves out the campaign note itself and sets home to null", async () => {
+      const vault = new InMemoryVault({
+        "c/Demo.md": `${campaignNote("bts-publish: true\n")}\n%% SECRET-campaign-comment\n`,
+        ...npc("Wren"),
+      });
+      const { bundle, report } = await buildExport(vault, "c/Demo.md");
+      expect(bundle!.home).toBeNull();
+      expect(bundle!.notes.map((n) => n.title)).toEqual(["Wren"]);
+      expect(report.excluded).toEqual([{ path: "c/Demo.md", reason: "unclean-comment-markers" }]);
+      expect(serializeBundle(bundle!)).not.toContain("SECRET-");
+    });
+
+    it("does not touch a private note with unclean markers (it stays private)", async () => {
+      const vault = new InMemoryVault({
+        "c/Demo.md": campaignNote("bts-publish: true\n"),
+        ...npc("Hidden", "gm", "%% lone"),
+      });
+      const { report } = await buildExport(vault, "c/Demo.md");
+      expect(report.excluded).toEqual([{ path: "c/Hidden.md", reason: "private" }]);
+    });
   });
 
   it.each([
