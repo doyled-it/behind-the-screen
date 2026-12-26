@@ -235,7 +235,7 @@
       "title": "Post-session walkthrough",
       "detail": "Guided steps that capture what happened and update sessions, NPCs, threads, loot and calendar; each step skippable; step list agreed with the owner first.",
       "epic": "walk",
-      "status": "in_progress",
+      "status": "in_review",
       "depends_on": [
         "plugin-scaffold"
       ],
@@ -247,11 +247,13 @@
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/32"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/32"
         },
         {
           "gate": "U",
@@ -259,7 +261,8 @@
         }
       ],
       "ref": "doyled-it/behind-the-screen#11",
-      "url": "https://github.com/doyled-it/behind-the-screen/issues/11"
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/11",
+      "merge_request": "https://github.com/doyled-it/behind-the-screen/pull/32"
     },
     {
       "id": "pre-session",
@@ -353,7 +356,7 @@
       "title": "Intake to vault",
       "detail": "Site stores signed submissions; the plugin pulls them per campaign with a token and writes PC notes.",
       "epic": "site",
-      "status": "to_do",
+      "status": "in_review",
       "depends_on": [
         "plugin-scaffold"
       ],
@@ -365,11 +368,13 @@
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/34"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/34"
         },
         {
           "gate": "M",
@@ -377,14 +382,15 @@
         }
       ],
       "ref": "doyled-it/behind-the-screen#15",
-      "url": "https://github.com/doyled-it/behind-the-screen/issues/15"
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/15",
+      "merge_request": "https://github.com/doyled-it/behind-the-screen/pull/34"
     },
     {
       "id": "publish",
       "title": "Spoiler-controlled publishing",
       "detail": "Plugin exports player-visible notes to a bundle; site builds public campaign pages from it; private by default.",
       "epic": "site",
-      "status": "to_do",
+      "status": "in_review",
       "depends_on": [
         "vault-standard",
         "plugin-scaffold"
@@ -397,11 +403,13 @@
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/35"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/35"
         },
         {
           "gate": "M",
@@ -413,7 +421,8 @@
         }
       ],
       "ref": "doyled-it/behind-the-screen#16",
-      "url": "https://github.com/doyled-it/behind-the-screen/issues/16"
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/16",
+      "merge_request": "https://github.com/doyled-it/behind-the-screen/pull/35"
     },
     {
       "id": "site-hub",
@@ -602,7 +611,7 @@
       "title": "Import from Strong Start",
       "detail": "One-time importer that reads Strong Start lazyCampaign notes (campaign, session, pc, npc, location, quest, monster) into the vault standard's bts- keys, leaving the originals untouched; dry run first.",
       "epic": "vault",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "vault-standard",
         "plugin-scaffold"
@@ -611,15 +620,18 @@
       "gates": [
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/33"
         },
         {
           "gate": "G",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/33"
         }
       ],
       "ref": "doyled-it/behind-the-screen#30",
-      "url": "https://github.com/doyled-it/behind-the-screen/issues/30"
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/30",
+      "merge_request": "https://github.com/doyled-it/behind-the-screen/pull/33"
     }
   ],
   "timeline": [
@@ -722,6 +734,38 @@
       "author": "level 1 orchestrator",
       "title": "Strong Start import started",
       "text": "strong-start-import was published as #30 and a lead started. It has only gates R and G, so it can merge under the standing authority once both pass."
+    },
+    {
+      "date": "2026-12-25",
+      "author": "level 1 orchestrator",
+      "title": "Post-session walkthrough ready for owner review",
+      "text": "post-session #11 is on draft PR #32 with gates R and S passed after a sandboxed screen check at desktop and phone widths. Gates D and U and the merge wait for the owner, which holds pre-session and ai-optional. The publish lead (#16) started on both repos, draft PRs only, no deploy."
+    },
+    {
+      "date": "2026-12-25",
+      "author": "level 1 orchestrator",
+      "title": "Strong Start import merged",
+      "text": "strong-start-import #30 merged in PR #33 after gates R (three low findings fixed) and G. Its writer is a minimal one that should move to the shared edit layer once post-session merges. The intake-sync lead (#15) started: design and local build only, no Cloudflare resources.",
+      "children": [
+        {
+          "date": "2026-12-25",
+          "author": "level 1 orchestrator",
+          "title": "Lead restarted",
+          "text": "The first lead was closed in Orca mid-task; a replacement resumed from the branch."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "author": "level 1 orchestrator",
+      "title": "Player intake built, waiting for owner",
+      "text": "intake-sync #15 is on draft PRs behind-the-screen#34 and the site repo #9, with gates R (Opus high, no high or medium findings) and S passed. Gate D, the redirect risk, provisioning, deploy and merge wait for the owner; srd-creator stays blocked."
+    },
+    {
+      "date": "2026-12-25",
+      "author": "level 1 orchestrator",
+      "title": "Publishing built with fail-closed comment check",
+      "text": "publish #16 is on draft PRs behind-the-screen#35 and the site repo #10 with gates R and S passed. Review found a critical %% comment leak, fixed; level 1 then had notes with unpaired %% excluded whole. D, U, M and the deploy wait for the owner; site-hub stays blocked."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
