@@ -1,0 +1,337 @@
+import { describe, expect, it } from "vitest";
+import { cleanup, selfCheck } from "../../src/core/publish/links";
+import { sanitizeBody } from "../../src/core/publish/strip";
+
+/**
+ * A differential test. The oracle below is written on its own, character by character, and does
+ * not import anything from strip.ts. For a note and a reading it says which characters sit hidden
+ * inside a `%%` comment, a `bts-` callout or an HTML comment. The sanitiser must remove every
+ * SECRET marker that is hidden under ANY reading, or the note must fail the final selfCheck (the
+ * export leaves such a note out, which is safe).
+ */
+
+type Code = "none" | "sequential" | "first";
+interface Reading {
+  code: Code;
+  /** off, a backslash before `%%` makes it literal, or only an odd run of backslashes does. */
+  esc: "off" | "simple" | "parity";
+  html: boolean;
+  tpl: boolean;
+  callout: boolean;
+  /** For `%%%`: read it as `%%` then `%` (left), or `%` then `%%` (right). */
+  pct3: "left" | "right";
+}
+
+const lineEnd = (s: string, p: number): number => {
+  const k = s.indexOf("\n", p);
+  return k < 0 ? s.length : k;
+};
+const countGt = (s: string): number => s.split(">").length - 1;
+
+/** A fence that opens on the line starting at `p`: the offset just past its end, or null. */
+function fenceAt(s: string, p: number): number | null {
+  const e = lineEnd(s, p);
+  const m = /^[ >]*(`{3,}|~{3,})(.*)$/.exec(s.slice(p, e));
+  if (!m) return null;
+  const run = m[1] as string;
+  if (run[0] === "`" && (m[2] as string).includes("`")) return null;
+  const depth = countGt(s.slice(p, p + m[0].length - run.length - (m[2] as string).length));
+  let q = e + 1;
+  while (q <= s.length && e < s.length) {
+    const e2 = lineEnd(s, q);
+    const c = /^([ >]*)(`{3,}|~{3,})[ ]*$/.exec(s.slice(q, e2));
+    if (c && (c[2] as string)[0] === run[0] && (c[2] as string).length >= run.length) {
+      if (countGt(c[1] as string) === depth) return Math.min(e2 + 1, s.length);
+    }
+    if (e2 >= s.length) break;
+    q = e2 + 1;
+  }
+  return s.length;
+}
+
+/** The end of an inline code span that opens at the run `p`, or -1. */
+function spanAt(s: string, p: number): number {
+  let r = 0;
+  while (s[p + r] === "`") r++;
+  let q = p + r;
+  while (q < s.length) {
+    if (s[q] !== "`") {
+      q++;
+      continue;
+    }
+    let l = 0;
+    while (s[q + l] === "`") l++;
+    if (/\n[ ]*\n/.test(s.slice(p, q))) return -1;
+    if (l === r) return q + l;
+    q += l;
+  }
+  return -1;
+}
+
+/** Code over the whole text, before any `%%` is read. */
+function codeRegions(s: string): [number, number][] {
+  const out: [number, number][] = [];
+  let i = 0;
+  while (i < s.length) {
+    if (i === 0 || s[i - 1] === "\n") {
+      const f = fenceAt(s, i);
+      if (f !== null) {
+        out.push([i, f]);
+        i = f;
+        continue;
+      }
+    }
+    if (s[i] === "`") {
+      const e = spanAt(s, i);
+      let r = 0;
+      while (s[i + r] === "`") r++;
+      if (e >= 0) out.push([i, e]);
+      i = e >= 0 ? e : i + r;
+      continue;
+    }
+    i++;
+  }
+  return out;
+}
+
+/** Which characters are hidden under a reading. */
+function hiddenChars(s: string, rd: Reading): boolean[] {
+  const hide = new Array<boolean>(s.length).fill(false);
+  const mark = (a: number, b: number): void => {
+    for (let k = a; k < Math.min(b, s.length); k++) hide[k] = true;
+  };
+  // HTML comments, by position.
+  for (let i = s.indexOf("<!--"); i >= 0;) {
+    const e = s.indexOf("-->", i + 4);
+    const end = e < 0 ? s.length : e + 3;
+    mark(i, end);
+    i = s.indexOf("<!--", end);
+  }
+  // Callouts: an opener line and the lines after it that start with `>`.
+  for (let p = 0; p < s.length;) {
+    const e = lineEnd(s, p);
+    if (/^[ >]*\[!bts-/.test(s.slice(p, e))) {
+      let end = e;
+      while (end < s.length) {
+        const e2 = lineEnd(s, end + 1);
+        if (!/^ *>/.test(s.slice(end + 1, e2))) break;
+        end = e2;
+      }
+      mark(p, end + 1);
+      p = end + 1;
+    } else p = e + 1;
+  }
+  // `%%` comments.
+  const code = rd.code === "first" ? codeRegions(s) : [];
+  const escaped = (at: number): boolean => {
+    if (rd.esc === "off") return false;
+    let n = 0;
+    while (at - 1 - n >= 0 && s[at - 1 - n] === "\\") n++;
+    return rd.esc === "simple" ? n >= 1 : n % 2 === 1;
+  };
+  let open = -1;
+  let calloutEnd = -1;
+  let i = 0;
+  while (i < s.length) {
+    const hit = code.find(([a, b]) => a <= i && i < b);
+    if (hit) {
+      i = hit[1];
+      continue;
+    }
+    const atStart = i === 0 || s[i - 1] === "\n";
+    if (open < 0) {
+      if (atStart && rd.callout && /^[ >]*\[!bts-/.test(s.slice(i, lineEnd(s, i)))) {
+        calloutEnd = lineEnd(s, i);
+      }
+      if (rd.code === "sequential") {
+        if (atStart) {
+          const f = fenceAt(s, i);
+          if (f !== null) {
+            i = f;
+            continue;
+          }
+        }
+        if (s[i] === "`") {
+          const e = spanAt(s, i);
+          let r = 0;
+          while (s[i + r] === "`") r++;
+          i = e >= 0 ? e : i + r;
+          continue;
+        }
+      }
+      if (rd.html && s.startsWith("<!--", i)) {
+        const e = s.indexOf("-->", i + 4);
+        i = e < 0 ? s.length : e + 3;
+        continue;
+      }
+      if (rd.tpl && s.startsWith("<%", i)) {
+        const e = s.indexOf("%>", i + 2);
+        i = e < 0 ? lineEnd(s, i) : e + 2;
+        continue;
+      }
+    }
+    if (rd.pct3 === "right" && s[i] === "%" && s[i + 1] === "%" && s[i + 2] === "%") {
+      let e = i;
+      while (s[e] === "%") e++;
+      if ((e - i) % 2 === 1) {
+        i++;
+        continue;
+      }
+    }
+    if (s.startsWith("%%", i) && i >= calloutEnd && !escaped(i)) {
+      if (open < 0) open = i;
+      else {
+        mark(open, i + 2);
+        open = -1;
+      }
+      i += 2;
+      continue;
+    }
+    i++;
+  }
+  if (open >= 0) mark(open, s.length);
+  return hide;
+}
+
+const READINGS: Reading[] = [];
+for (const code of ["none", "sequential", "first"] as const)
+  for (const esc of ["off", "simple", "parity"] as const)
+    for (const html of [false, true])
+      for (const tpl of [false, true])
+        for (const callout of [false, true])
+          for (const pct3 of ["left", "right"] as const)
+            READINGS.push({ code, esc, html, tpl, callout, pct3 });
+
+const TOKENS = [
+  "%%",
+  "%%%",
+  "`",
+  "``",
+  "```",
+  "~~~",
+  "\n",
+  " ",
+  "SECRET",
+  "> [!bts-gm]",
+  ">",
+  "<!--",
+  "-->",
+  "<%",
+  "%>",
+  "\\",
+  "PUBLIC",
+  "x",
+];
+
+/** Build a note from token indexes. Every SECRET gets its own id. */
+function build(indexes: readonly number[]): { note: string; ids: number[] } {
+  let note = "";
+  const ids: number[] = [];
+  for (const t of indexes) {
+    const token = TOKENS[t] as string;
+    if (token === "SECRET") {
+      ids.push(ids.length);
+      note += `SECRET-${ids.length - 1}x`;
+    } else note += token;
+  }
+  return { note, ids };
+}
+
+/** The ids of the SECRET markers that survive although some reading hides them. */
+function leaks(indexes: readonly number[]): { note: string; ids: number[] } | null {
+  const { note, ids } = build(indexes);
+  if (ids.length === 0) return null;
+  const text = cleanup(sanitizeBody(note).text);
+  if (selfCheck(text) !== null) return null;
+  const bad = new Set<number>();
+  for (const rd of READINGS) {
+    const hide = hiddenChars(note, rd);
+    for (const id of ids) {
+      if (bad.has(id) || !text.includes(`SECRET-${id}x`)) continue;
+      if (hide[note.indexOf(`SECRET-${id}x`)]) bad.add(id);
+    }
+  }
+  return bad.size > 0 ? { note, ids: [...bad] } : null;
+}
+
+/** A small seeded generator (mulberry32), so a failure can be replayed. */
+function rng(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+describe("the oracle itself", () => {
+  const rd = (over: Partial<Reading>): Reading => ({
+    code: "none",
+    esc: "off",
+    html: false,
+    tpl: false,
+    callout: false,
+    pct3: "left",
+    ...over,
+  });
+  const hidden = (s: string, r: Reading): string =>
+    [...s].filter((_, k) => hiddenChars(s, r)[k]).join("");
+
+  it("hides what a %% comment covers", () => {
+    expect(hidden("a%%b%%c", rd({}))).toBe("%%b%%");
+    expect(hidden("a%%b", rd({}))).toBe("%%b");
+  });
+  it("lets code shield a %% when it reads code", () => {
+    expect(hidden("`%%`x%%y%%", rd({ code: "sequential" }))).toBe("%%y%%");
+    expect(hidden("`%%`x%%y%%", rd({}))).toBe("%%`x%%%%");
+  });
+  it("lets an HTML comment shield a %% when told to", () => {
+    expect(hidden("<!--%%-->%%S", rd({ html: true }))).toBe("<!--%%-->%%S");
+    expect(hidden("<!--%%-->%%S", rd({}))).toBe("<!--%%-->%%");
+  });
+  it("reads an odd run of percent signs either way", () => {
+    expect(hidden("%%%a%%", rd({}))).toBe("%%%a%%");
+    expect(hidden("x%%%ab", rd({ pct3: "right" }))).toBe("%%ab");
+    expect(hidden("x%%%ab", rd({}))).toBe("%%%ab");
+  });
+  it("hides a callout and its quoted lines", () => {
+    expect(hidden("> [!bts-gm] a\n> b\nc", rd({}))).toBe("> [!bts-gm] a\n> b\n");
+  });
+});
+
+describe("sanitizeBody against the oracle", () => {
+  it("has no leak in a seeded random sample of 6000 notes", () => {
+    const next = rng(20260101);
+    const found: string[] = [];
+    for (let n = 0; n < 6000; n++) {
+      const len = 3 + Math.floor(next() * 12);
+      const idx = Array.from({ length: len }, () => Math.floor(next() * TOKENS.length));
+      const hit = leaks(idx);
+      if (hit) found.push(JSON.stringify(hit));
+    }
+    expect(found.slice(0, 5)).toEqual([]);
+  });
+
+  it("has no leak in an exhaustive enumeration of short notes", () => {
+    const found: string[] = [];
+    const all = TOKENS.map((_, k) => k);
+    // Every note of up to 3 tokens.
+    const walk = (prefix: number[], depth: number, set: number[]): void => {
+      if (prefix.length > 0) {
+        const hit = leaks(prefix);
+        if (hit) found.push(JSON.stringify(hit));
+      }
+      if (depth === 0) return;
+      for (const t of set) walk([...prefix, t], depth - 1, set);
+    };
+    walk([], 3, all);
+    // Every note of up to 5 tokens from the tokens that matter for pairing.
+    const core = ["%%", "`", "```", "\n", "SECRET", "<!--", "-->", "<%", "%>", "\\"].map((t) =>
+      TOKENS.indexOf(t),
+    );
+    walk([], 5, core);
+    expect(found.slice(0, 5)).toEqual([]);
+  }, 30_000);
+});
