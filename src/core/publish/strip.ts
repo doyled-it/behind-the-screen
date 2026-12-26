@@ -728,6 +728,35 @@ function readComments(
 }
 
 /**
+ * Contexts the readings do not model, in a text that has `%%`: a backslash directly before a
+ * backtick, `<`, `$` or `%` (whether it escapes is ambiguous), and an inline code span that runs
+ * across a line that opens a fence (a fence opener interrupts a paragraph, so that span may not
+ * exist). Such a text is unclean, and the sanitiser treats it as an unterminated comment.
+ */
+function ambiguousContext(prep: Prepared, runs: Runs, breaks: number[]): boolean {
+  const { text } = prep;
+  if (/\\[`<$%]/.test(text)) return true;
+  const fenceStarts: number[] = [];
+  prep.lines.forEach((l, idx) => {
+    if (prep.fenceOpen[idx]) fenceStarts.push(l.start);
+  });
+  if (fenceStarts.length === 0) return false;
+  for (let k = 0; k < runs.starts.length; k++) {
+    const start = runs.starts[k] as number;
+    if (prep.fenceOpen[prep.special.get(lineStartOf(text, start)) ?? -1]) continue;
+    const end = spanEnd(runs, breaks, k);
+    if (end < 0) continue;
+    const next = fenceStarts[firstAbove(fenceStarts, start)];
+    if (next !== undefined && next < end) return true;
+  }
+  return false;
+}
+
+function lineStartOf(text: string, at: number): number {
+  return text.lastIndexOf("\n", at - 1) + 1;
+}
+
+/**
  * Whether the `%%` markers of a body are unambiguous: there are none, or every one of them is a
  * delimiter under every reading the sanitiser tries, the readings agree on which they are, and
  * they pair into closed pairs. A `%%` that any reading shields (code, math, an HTML comment, a
@@ -747,6 +776,7 @@ export function commentMarkersClean(input: string): boolean {
   const prep = prepare(text, splitLines(text));
   const runs = backtickRuns(text);
   const breaks = paragraphBreaks(text);
+  if (ambiguousContext(prep, runs, breaks)) return false;
   const marks: number[] = [];
   const delims: number[] = [];
   for (const reading of relevantReadings(prep)) {
@@ -862,6 +892,11 @@ function commentAndFenceRanges(
     diff[r.end] = (diff[r.end] as number) - 1;
   }
   const fences = fenceRanges(text, lines);
+  const first = text.indexOf("%%");
+  if (first >= 0 && ambiguousContext(prep, runs, breaks)) {
+    diff[first] = (diff[first] as number) + 1;
+    diff[text.length] = (diff[text.length] as number) - 1;
+  }
   const stride = text.length + 1;
   const known = new Set<number>();
   for (const r of fences) known.add(r.start * stride + r.end);

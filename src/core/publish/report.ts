@@ -57,7 +57,7 @@ const REASONS: Record<ExcludeReason, string> = {
   "not-tied-to-campaign": "not tied to this campaign by bts-campaign or folder",
   "failed-self-check": "failed the final safety check",
   "unclean-comment-markers":
-    "has %% markers that are not in clean closed pairs; close or remove them",
+    "has %% markers that some readers would treat as literal (in code, math, an indented list, or unpaired); close, move or remove them",
 };
 
 function plural(n: number, one: string, many: string = `${one}s`): string {

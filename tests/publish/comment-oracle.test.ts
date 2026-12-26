@@ -24,6 +24,10 @@ interface Reading {
   indent: "off" | "strict" | "loose";
   /** Math keeps its `%%` literal: off, `$$` closes in the same paragraph, or `$$` closes anywhere. */
   math: "off" | "para" | "any" | "pandoc";
+  /** A line that opens a fence interrupts an inline code span (CommonMark block structure first). */
+  fenceBreak: boolean;
+  /** A backslash before a backtick makes it literal, so it cannot open a code span. */
+  escTick: boolean;
 }
 
 const lineEnd = (s: string, p: number): number => {
@@ -43,7 +47,7 @@ function fenceAt(s: string, p: number): number | null {
   let q = e + 1;
   while (q <= s.length && e < s.length) {
     const e2 = lineEnd(s, q);
-    const c = /^([ >]*)(`{3,}|~{3,})[ ]*$/.exec(s.slice(q, e2));
+    const c = /^([ >]*)(`{3,}|~{3,})[ \t]*$/.exec(s.slice(q, e2));
     if (c && (c[2] as string)[0] === run[0] && (c[2] as string).length >= run.length) {
       if (countGt(c[1] as string) === depth) return Math.min(e2 + 1, s.length);
     }
@@ -53,8 +57,23 @@ function fenceAt(s: string, p: number): number | null {
   return s.length;
 }
 
+/** Whether a line that opens a fence starts after `p` and at or before `q`. */
+function fenceLineBetween(s: string, p: number, q: number): boolean {
+  for (let k = s.indexOf("\n", p); k >= 0 && k < q; k = s.indexOf("\n", k + 1)) {
+    if (fenceAt(s, k + 1) !== null) return true;
+  }
+  return false;
+}
+
+/** Whether the character at `at` follows an odd run of backslashes. */
+function backslashed(s: string, at: number): boolean {
+  let n = 0;
+  while (at - 1 - n >= 0 && s[at - 1 - n] === "\\") n++;
+  return n % 2 === 1;
+}
+
 /** The end of an inline code span that opens at the run `p`, or -1. */
-function spanAt(s: string, p: number): number {
+function spanAt(s: string, p: number, fenceBreak = false): number {
   let r = 0;
   while (s[p + r] === "`") r++;
   let q = p + r;
@@ -65,7 +84,8 @@ function spanAt(s: string, p: number): number {
     }
     let l = 0;
     while (s[q + l] === "`") l++;
-    if (/\n[ ]*\n/.test(s.slice(p, q))) return -1;
+    if (/\n[ \t]*\n/.test(s.slice(p, q))) return -1;
+    if (fenceBreak && fenceLineBetween(s, p, q)) return -1;
     if (l === r) return q + l;
     q += l;
   }
@@ -73,7 +93,7 @@ function spanAt(s: string, p: number): number {
 }
 
 /** Code over the whole text, before any `%%` is read. */
-function codeRegions(s: string): [number, number][] {
+function codeRegions(s: string, rd: Reading): [number, number][] {
   const out: [number, number][] = [];
   let i = 0;
   while (i < s.length) {
@@ -86,7 +106,11 @@ function codeRegions(s: string): [number, number][] {
       }
     }
     if (s[i] === "`") {
-      const e = spanAt(s, i);
+      if (rd.escTick && backslashed(s, i)) {
+        i++;
+        continue;
+      }
+      const e = spanAt(s, i, rd.fenceBreak);
       let r = 0;
       while (s[i + r] === "`") r++;
       if (e >= 0) out.push([i, e]);
@@ -180,7 +204,7 @@ function hiddenChars(s: string, rd: Reading): boolean[] {
     } else p = e + 1;
   }
   // `%%` comments.
-  const code = rd.code === "first" ? codeRegions(s) : [];
+  const code = rd.code === "first" ? codeRegions(s, rd) : [];
   const escaped = (at: number): boolean => {
     if (rd.esc === "off") return false;
     let n = 0;
@@ -211,7 +235,11 @@ function hiddenChars(s: string, rd: Reading): boolean[] {
           }
         }
         if (s[i] === "`") {
-          const e = spanAt(s, i);
+          if (rd.escTick && backslashed(s, i)) {
+            i++;
+            continue;
+          }
+          const e = spanAt(s, i, rd.fenceBreak);
           let r = 0;
           while (s[i + r] === "`") r++;
           i = e >= 0 ? e : i + r;
@@ -273,7 +301,20 @@ for (const code of ["none", "sequential", "first"] as const)
           for (const pct3 of ["left", "right"] as const)
             for (const indent of ["off", "strict", "loose"] as const)
               for (const math of ["off", "para", "any", "pandoc"] as const)
-                READINGS.push({ code, esc, html, tpl, callout, pct3, indent, math });
+                for (const fenceBreak of [false, true])
+                  for (const escTick of [false, true])
+                    READINGS.push({
+                      code,
+                      esc,
+                      html,
+                      tpl,
+                      callout,
+                      pct3,
+                      indent,
+                      math,
+                      fenceBreak,
+                      escTick,
+                    });
 
 /** The readings that can differ on this note. A switch the note cannot use is held at one value. */
 function readingsFor(note: string): Reading[] {
@@ -286,6 +327,8 @@ function readingsFor(note: string): Reading[] {
     pct3: note.includes("%%%"),
     indent: /(^|\n)( {4}|\t)/.test(note),
     math: note.includes("$"),
+    fenceBreak: /(^|\n)[ >]*(`{3,}|~{3,})/.test(note),
+    escTick: note.includes("\\`"),
   };
   return READINGS.filter(
     (r) =>
@@ -296,7 +339,9 @@ function readingsFor(note: string): Reading[] {
       (uses.callout || !r.callout) &&
       (uses.pct3 || r.pct3 === "left") &&
       (uses.indent || r.indent === "off") &&
-      (uses.math || r.math === "off"),
+      (uses.math || r.math === "off") &&
+      (uses.fenceBreak || !r.fenceBreak) &&
+      (uses.escTick || !r.escTick),
   );
 }
 
@@ -379,6 +424,8 @@ describe("the oracle itself", () => {
     pct3: "left",
     indent: "off",
     math: "off",
+    fenceBreak: false,
+    escTick: false,
     ...over,
   });
   const hidden = (s: string, r: Reading): string =>
@@ -422,6 +469,16 @@ describe("the oracle itself", () => {
     expect(hidden("$ a $b %% c$ %%S", rd({ math: "para" }))).toBe("%% c$ %%");
     expect(hidden("costs $5 and $6 %% x$ %%S", rd({ math: "pandoc" }))).toBe("%%S");
     expect(hidden("costs $5 and $6 %% x$ %%S", rd({ math: "para" }))).toBe("%% x$ %%");
+  });
+  it("lets a fence line interrupt an inline span", () => {
+    const note = "`\n```\n```\n`%%`%%S";
+    expect(hidden(note, rd({ code: "sequential" }))).toBe("%%`%%");
+    expect(hidden(note, rd({ code: "sequential", fenceBreak: true }))).toBe("%%S");
+  });
+  it("lets an escaped backtick stay literal", () => {
+    const note = "\\``%%`%%S";
+    expect(hidden(note, rd({ code: "sequential" }))).toBe("%%`%%");
+    expect(hidden(note, rd({ code: "sequential", escTick: true }))).toBe("%%S");
   });
   it("hides a callout and its quoted lines", () => {
     expect(hidden("> [!bts-gm] a\n> b\nc", rd({}))).toBe("> [!bts-gm] a\n> b\n");
@@ -513,15 +570,15 @@ describe("sanitizeBody against the oracle", () => {
     const core = ["%%", "`", "```", "\n", "SECRET", "<!--", "-->", "<%", "%>", "\\"].map((t) =>
       TOKENS.indexOf(t),
     );
-    walk([], 5, core);
+    walk([], 4, core);
     // Indented code and math, with the marks they interact with.
     const shield = ["%%", "\n", "    ", "\t", "$", "$$", "SECRET", "`"].map((t) =>
       TOKENS.indexOf(t),
     );
-    walk([], 5, shield);
+    walk([], 4, shield);
     // Escaped dollars: the backslash, the dollars and the marks they interact with.
     const escDollar = ["%%", "\n", "$", "$$", "\\", "SECRET"].map((t) => TOKENS.indexOf(t));
-    walk([], 6, escDollar);
+    walk([], 5, escDollar);
     expect(found.slice(0, 5)).toEqual([]);
   }, 30_000);
 });
@@ -577,10 +634,12 @@ describe("clean notes against the oracle", () => {
       3,
       TOKENS.map((_, k) => k),
     );
-    walk([], 5, pick(["%%", "`", "```", "\n", "SECRET", "<!--", "-->", "<%", "%>", "\\"]));
-    walk([], 5, pick(["%%", "\n", "    ", "\t", "$", "$$", "SECRET", "`"]));
-    walk([], 6, pick(["%%", "\n", "$", "$$", "\\", "SECRET"]));
-    walk([], 6, pick(["%%", " ", "$", "5", "SECRET", "\n"]));
+    walk([], 4, pick(["%%", "`", "```", "\n", "SECRET", "<!--", "-->", "<%", "%>", "\\"]));
+    walk([], 4, pick(["%%", "\n", "    ", "\t", "$", "$$", "SECRET", "`"]));
+    walk([], 5, pick(["%%", "\n", "$", "$$", "\\", "SECRET"]));
+    walk([], 5, pick(["%%", " ", "$", "5", "SECRET", "\n"]));
+    // Fence lines and escaped backticks (round 5).
+    walk([], 6, pick(["%%", "`", "```", "\n", "SECRET", "\\"]));
     expect(found.slice(0, 5)).toEqual([]);
   }, 30_000);
 

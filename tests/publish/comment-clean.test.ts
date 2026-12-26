@@ -10,7 +10,7 @@ describe("commentMarkersClean: clean bodies", () => {
     ["a pair spanning lines", "a\n%%GM\nnote\n\nmore%%\nb"],
     ["a pair in a list", "- item %%GM%% here\n- next"],
     ["a pair in a quote", "> quoted %%GM%% text"],
-    ["a pair next to code that has no marker", "`code` %%GM%% ```\nfence\n```"],
+    ["a pair next to code that has no marker", "`code` %%GM%% x\n```\nfence\n```"],
     ["a single percent sign", "50% off and 100% sure"],
   ])("%s", (_name, body) => {
     expect(commentMarkersClean(body)).toBe(true);

@@ -492,8 +492,8 @@ describe("buildExport refusals", () => {
       });
       const { report } = await buildExport(vault, "c/Demo.md");
       const text = formatReport(report);
-      expect(text).toContain("c/Lone.md: has %% markers that are not in clean closed pairs");
-      expect(text).toContain("close or remove them");
+      expect(text).toContain("c/Lone.md: has %% markers that some readers would treat as literal");
+      expect(text).toContain("close, move or remove them");
       expect(text).not.toContain("SECRET-");
       expect(text).not.toContain("PUBLIC-lone");
       expect(text).not.toContain("\u2014");
