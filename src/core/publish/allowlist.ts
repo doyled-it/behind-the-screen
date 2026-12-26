@@ -24,13 +24,31 @@ export const FRONTMATTER_ALLOWLIST: Record<string, readonly string[]> = {
 export const BUNDLE_TYPES: readonly string[] = Object.keys(FRONTMATTER_ALLOWLIST);
 
 export const MAX_VALUE_LENGTH = 200;
-/** C0 controls, DEL, zero width and direction marks, bidi embeddings and isolates, and the BOM. */
-// eslint-disable-next-line no-control-regex -- the point is to match control characters
-const CONTROL = /[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/;
+/**
+ * The characters that can disguise text or break a layout: C0 controls except tab, LF and CR;
+ * DEL; zero width space, left-to-right and right-to-left marks; line and paragraph separators;
+ * bidi embeddings, overrides and isolates; and the BOM. Zero width joiner and non-joiner stay
+ * allowed, since emoji sequences and Persian or Indic words need them. The site applies the same
+ * set to every bundle string.
+ */
+/* eslint-disable no-control-regex -- the point is to match control characters */
+const SPOOFING =
+  /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u200b\u200e\u200f\u2028\u2029\u202a-\u202e\u2066-\u2069\ufeff]/;
+/* eslint-enable no-control-regex -- end of the control character pattern */
 
-/** The rule for every string in a bundle: 200 characters at most, no control or bidi characters. */
+/** True when the text holds a character of the set above. Tab, LF and CR are fine in a body. */
+export function hasSpoofingCharacter(value: string): boolean {
+  return SPOOFING.test(value);
+}
+
+/**
+ * The rule for every single-line string in a bundle: 200 characters at most, none of the
+ * characters above, and no tab or line break.
+ */
 export function isSafeText(value: string): boolean {
-  return value.length <= MAX_VALUE_LENGTH && !CONTROL.test(value);
+  return (
+    value.length <= MAX_VALUE_LENGTH && !hasSpoofingCharacter(value) && !/[\t\n\r]/.test(value)
+  );
 }
 
 function allowedValue(value: unknown): FrontmatterValue | undefined {

@@ -2,7 +2,7 @@ import { findCampaigns, resolveCampaign, type Campaign } from "../campaigns";
 import { FRONTMATTER_BLOCK, parseNote, type ParsedNote } from "../frontmatter";
 import { indexFromSources, isIndexablePath, type NoteEntry } from "../note-index";
 import type { VaultAdapter } from "../vault-adapter";
-import { BUNDLE_TYPES, isSafeText, pickFrontmatter } from "./allowlist";
+import { BUNDLE_TYPES, hasSpoofingCharacter, isSafeText, pickFrontmatter } from "./allowlist";
 import { cleanup, rewriteLinks, selfCheck, type LinkContext, type LinkTarget } from "./links";
 import type { ExcludedNote, ExportReport, IncludedNote } from "./report";
 import { sanitizeBody } from "./strip";
@@ -178,7 +178,7 @@ function render(
   const linked = rewriteLinks(stripped.text, { sourcePath: candidate.path, resolve });
   const markdown = cleanup(linked.text);
   if (selfCheck(markdown) !== null || selfCheck(candidate.title) !== null) return null;
-  if (!isSafeText(candidate.title)) return null;
+  if (!isSafeText(candidate.title) || hasSpoofingCharacter(markdown)) return null;
 
   const picked = pickFrontmatter(candidate.type, candidate.frontmatter);
   const frontmatter: Record<string, FrontmatterValue> = {};
