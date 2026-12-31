@@ -79,11 +79,13 @@ export function textArea(
   if (!kind || !env.provider.isAvailable()) return field;
   const label = `Draft with ${env.provider.id}`;
   new Setting(el).setClass("bts-walk-ai").addButton((b) => {
-    b.setButtonText(label).setIcon("sparkles");
+    // Obsidian's setIcon replaces a button's content, so icon and label get a span each.
+    setIcon(b.buttonEl.createSpan({ cls: "bts-walk-btn-icon" }), "sparkles");
+    const text = b.buttonEl.createSpan({ cls: "bts-walk-btn-label", text: label });
     b.onClick(() => {
       if (!area) return;
       b.setDisabled(true);
-      b.setButtonText("Drafting");
+      text.setText("Drafting");
       const session = env.session;
       void env.provider
         .draft({
@@ -105,7 +107,7 @@ export function textArea(
         .catch(() => new Notice("Drafting failed. Your text is unchanged."))
         .finally(() => {
           b.setDisabled(false);
-          b.setButtonText(label);
+          text.setText(label);
         });
     });
   });

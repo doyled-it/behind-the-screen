@@ -42,12 +42,15 @@ export class MockEl {
   }
   focus(): void {}
   click(): void {
-    if (this.disabled) return;
+    // As in the DOM: nothing inside a disabled button fires, and a click bubbles to the parents.
+    const path: MockEl[] = [this];
+    for (let p = this.parent; p; p = p.parent) path.push(p);
+    if (path.some((el) => el.disabled)) return;
     if (this.type === "checkbox") {
       this.checked = !this.checked;
       this.dispatch("change");
     }
-    this.dispatch("click");
+    path.forEach((el) => el.dispatch("click"));
   }
   /** Set the value as a user typing would. */
   enter(value: string): void {
@@ -307,6 +310,9 @@ export class ButtonComponent {
     return this;
   }
   setIcon(icon: string): this {
+    // As in Obsidian: the icon replaces whatever the button held, label included.
+    this.buttonEl.empty();
+    this.buttonEl.textContent = "";
     this.buttonEl.icon = icon;
     return this;
   }
