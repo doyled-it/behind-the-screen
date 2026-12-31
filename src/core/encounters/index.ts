@@ -8,3 +8,5 @@ export { partyFromIndex } from "./party";
 export type { PartyOptions } from "./party";
 export { creatureFromEntry, findCreature, resolveCreatures } from "./creatures";
 export type { CreatureLine } from "./creatures";
+export { creatureWithEstimate, estimateHomebrewCr } from "./estimate";
+export type { HomebrewEstimate, ReasonItem } from "./estimate";

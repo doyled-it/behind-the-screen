@@ -26,8 +26,16 @@ The XP budget per character and the XP by challenge rating are factual tables fr
 
 ## Extension points
 
-- #21: `CreatureInput.estimate` carries `{ cr, reasoning }` (a number and a list of reasons) for a homebrew creature. It is used only when the creature writes no `cr`, and raises an `estimated-cr` driver.
+- #21: `CreatureInput.estimate` carries `{ cr, reasoning }` (a number and a list of reasons) for a homebrew creature. It is used only when the creature writes no `cr` and no `xp`, and raises an `estimated-cr` driver. `creatureWithEstimate(entry)` fills it from the note, using `estimateHomebrewCr` (see below).
 - #22: `EncounterInput.extras` adds XP for things the SRD table does not cover, and `RateOptions.driverRules` adds drivers of its own.
+
+## Homebrew estimate
+
+`estimateHomebrewCr(frontmatter)` in `src/core/encounters/estimate/` estimates a challenge rating for a creature note with no published CR. It reads Fantasy Statblocks frontmatter (`hp`, `ac`, `damage_resistances`, `damage_immunities`, `damage_vulnerabilities`, `traits`, `actions`, `bonus_actions`, `legendary_actions`, `lair_actions`) and never throws. Missing fields are tolerated and listed as assumptions.
+
+It returns `defensiveCr`, `offensiveCr`, the combined `cr` (their mean, snapped to the CR ladder), an optional `lairCr` and a `reasoning` list. Each item has an `id`, a plain-language `reason` and its `numbers`: effective hit points after resistances, effective armor class against the party, damage per round over three rounds (recharge and limited-use actions timed, legendary actions added), and the attack bonus and save DC against what is typical at that CR. Anything it cannot value (spellcasting, Legendary Resistance, regeneration, Magic Resistance) is listed as not counted. The text sent to the engine starts "Estimated, not published".
+
+The numbers come from the SRD 5.2.1 and nowhere else. The SRD has no creation table, so the per-CR expectations are fitted from its 330 stat blocks (`scripts/srd-fit/`, `src/core/encounters/estimate/tables.ts`). Out of sample the estimate is within one CR step for 89% of them. Read [the evidence](research/2026-12-31-homebrew-cr-evidence.md) for the method, the golden table and the limits.
 
 ## Comparison with Initiative Tracker
 
