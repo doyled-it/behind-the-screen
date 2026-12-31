@@ -31,24 +31,25 @@
       "worker": {
         "implementer": {
           "model": "claude-sonnet-5-5",
-          "effort": "medium"
+          "effort": "medium",
+          "note": "BLOCKED or fix round 4 escalates to claude-opus-5-6 at medium effort"
         },
         "mechanical": {
           "model": "claude-haiku-5-5",
           "note": "exact or same-shape edits"
         },
         "reviewer": {
-          "model": "claude-opus-4-8",
+          "model": "claude-opus-5-6",
           "effort": "medium",
-          "note": "prepared diff package; claude -p or an Orca worker, never the Agent opus alias"
+          "note": "prepared diff package; a nested Orca worker, never the Agent opus alias"
         },
         "security_reviewer": {
-          "model": "claude-opus-4-8",
+          "model": "claude-opus-5-6",
           "effort": "high",
           "note": "tokens, keys, the intake endpoint and anything published"
         },
         "final_reviewer": {
-          "model": "claude-opus-4-8",
+          "model": "claude-opus-5-6",
           "effort": "high"
         },
         "rereviewer": {
@@ -62,7 +63,7 @@
     },
     "rules": [
       "Fresh lead per issue: level 1 starts a new Sonnet lead session for each issue and closes it when that issue is done. Never re-brief one lead with issue after issue. Durable state stays in roadmap.json and report files, so the next lead starts from those. A lead that has already handled more than one issue is closed once its current issue is done.",
-      "Review cap: at most 2 Opus 4.8 review rounds per issue (the first review plus one re-review). Later rounds on that issue go to Sonnet, or Haiku for a one-file fix. Security, credential and privacy issues may take a third Opus 4.8 round.",
+      "Review cap: at most 2 Opus 5.6 review rounds per issue (the first review plus one re-review). Later rounds on that issue go to Sonnet, or Haiku for a one-file fix. Security, credential and privacy issues may take a third Opus 5.6 round.",
       "Sub-sessions are nested Orca workers: leads, implementers and reviewers start with `orca orchestration worker-start --environment local --worktree new-child --name <short-name> --agent claude --model <id> --effort <level>` from the starting session's checkout, not the Agent tool or claude -p (except a quick read-only lookup within one turn). Leads follow the same rule for their workers.",
       "Sidebar: start workers without --keep-open unless the owner asks to watch or talk to one, so finished workers close on their own. Before a lead reports worker_done, it closes every worker it kept open (orca terminal close --worktree <selector> --all) once that work is merged or handed on.",
       "Every lead brief and every handoff document carries these rules."
@@ -303,7 +304,7 @@
       "title": "Optional AI",
       "detail": "Model choice per DM: OpenAI-compatible or Anthropic key, local model, or a harness CLI (Claude Code, Codex, OpenCode, Pi) on desktop; drafts recaps, threads and NPC updates for the DM to accept; nothing sent without opt-in.",
       "epic": "walk",
-      "status": "in_progress",
+      "status": "in_review",
       "depends_on": [
         "post-session"
       ],
@@ -315,11 +316,13 @@
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/40"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/40"
         },
         {
           "gate": "U",
@@ -327,7 +330,8 @@
         }
       ],
       "ref": "doyled-it/behind-the-screen#13",
-      "url": "https://github.com/doyled-it/behind-the-screen/issues/13"
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/13",
+      "merge_request": "https://github.com/doyled-it/behind-the-screen/pull/40"
     },
     {
       "id": "table-test",
@@ -432,7 +436,7 @@
       "title": "dnd.doyled-it.com hub and guides",
       "detail": "The intake site becomes the Behind the Screen showcase: tools, guides, the vault standard, and the owner's campaigns.",
       "epic": "site",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [
         "publish"
       ],
@@ -798,6 +802,26 @@
       "author": "level 1 orchestrator",
       "title": "Homebrew CR estimate ready to merge after #29",
       "text": "homebrew-cr #21 is on draft PR #38, stacked on encounter-rules #29, with gates R and G passed. The SRD has no creation table, so the estimate is fitted from its 330 stat blocks: 91 percent land within one CR step out of sample. encounter-builder (#22) started on doyled-it/stack-0.1, a merge of the homebrew-cr and pre-session branches that passes the full check (619 tests)."
+    },
+    {
+      "date": "2026-12-31",
+      "author": "level 1 orchestrator",
+      "title": "Reviews move to Opus 5.6",
+      "text": "The owner retired Opus 4.8, which costs more per token. Task reviews use Opus 5.6 at medium effort; security, privacy and final reviews use it at high effort. The review cap is unchanged. Reviews already running on 4.8 may finish."
+    },
+    {
+      "date": "2026-12-31",
+      "author": "level 1 orchestrator",
+      "title": "Optional AI drafting ready for owner checks",
+      "text": "ai-optional #13 is on draft PR #40, stacked on pre-session #37, with gates R and S passed against stand-in providers. No real model was used, so the owner checks at least one before D and U. site-hub (#17) started on the publish draft in the site repo; no deploy.",
+      "children": [
+        {
+          "date": "2026-12-31",
+          "author": "level 1 orchestrator",
+          "title": "Fixes to parent work",
+          "text": "PR #40 also carries two fixes to the walkthroughs below it: the Draft button label (#11) and the missing recap and thread context in prep drafts (#12). Both only show when AI drafting is on."
+        }
+      ]
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
