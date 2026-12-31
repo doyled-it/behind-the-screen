@@ -132,3 +132,34 @@ describe("buildPrompt", () => {
     expect(p.user.split("\n").filter((l) => l.startsWith("Session:"))).toHaveLength(1);
   });
 });
+
+describe("round 1 security fixes", () => {
+  it("strips invisible characters from every outbound value", () => {
+    const tag = "\u{e0073}\u{e0065}";
+    const p = buildPrompt(
+      req({
+        campaign: `Hol${tag}low`,
+        session: { number: 1, name: `A\u202eB` },
+        input: `Hi\u200b${tag}!`,
+        context: [{ label: `Lab\u2065el`, path: "x.md", text: `te\u061cxt\r\nmore` }],
+      }),
+    );
+    expect(p.user).toBe(
+      [
+        "Campaign: Hollow",
+        "Session: 1 AB",
+        "<<<Text in the field>>>\nHi!\n<<<end>>>",
+        "<<<Label>>>\ntext\nmore\n<<<end>>>",
+      ].join("\n"),
+    );
+  });
+
+  it.each(["npc-update", "thread-update"] as const)(
+    "asks %s to leave out anything secret",
+    (kind) => {
+      expect(buildPrompt(req({ kind })).system).toContain(
+        "leave out anything the notes mark or imply is secret",
+      );
+    },
+  );
+});

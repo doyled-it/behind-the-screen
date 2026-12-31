@@ -1,3 +1,4 @@
+import { stripInvisible } from "./invisible";
 import type { DraftKind, DraftRequest } from "../post-session/draft-provider";
 
 export interface Prompt {
@@ -16,8 +17,10 @@ const KIND_SENTENCE: Record<DraftKind, string> = {
   log: "Write a short account of what happened in the session, in plain sentences.",
   recap:
     "Write a recap of the session for the players, in past tense, and leave out anything the notes mark or imply is secret.",
-  "npc-update": "Write one sentence saying what changed for this character.",
-  "thread-update": "Write one sentence saying where this story thread stands now.",
+  "npc-update":
+    "Write one sentence saying what changed for this character, and leave out anything the notes mark or imply is secret.",
+  "thread-update":
+    "Write one sentence saying where this story thread stands now, and leave out anything the notes mark or imply is secret.",
   "next-seeds": "Suggest what could happen in the next session, one item per line.",
   "strong-start": "Write an opening scene for the next session, in a few plain sentences.",
   "scene-ideas": "Suggest scenes for the next session, one item per line.",
@@ -26,13 +29,14 @@ const KIND_SENTENCE: Record<DraftKind, string> = {
 };
 
 /** Delimiters inside data become look-alikes, so data cannot close or open a block. */
-function neutralise(text: string): string {
+function neutralise(raw: string): string {
+  const text = stripInvisible(raw.replace(/\r\n?/g, "\n"));
   return text.replace(/<<</g, "‹‹‹").replace(/>>>/g, "›››");
 }
 
 /** A value that sits on a header line: no line breaks, no delimiters. */
 function oneLine(text: string): string {
-  return neutralise(text.replace(/[\r\n\u2028\u2029]+/g, " ").trim());
+  return neutralise(text.replace(/[\r\n\u2028\u2029]+/g, " ")).trim();
 }
 
 function block(label: string, text: string): string {

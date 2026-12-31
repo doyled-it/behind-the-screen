@@ -101,11 +101,28 @@ export function buildCliSpec(
       "--offline",
       "--system-prompt",
       prompt.system,
+      // An empty value skips the APPEND_SYSTEM.md lookup, so nothing unseen is added.
+      "--append-system-prompt",
+      "",
       ...modelArgs,
     ],
     env: {},
     stdin: prompt.user,
   };
+}
+
+const VERSION_LINES: Record<CliProviderId, RegExp> = {
+  "claude-code": /^(\d+\.\d+\.\d+) \(Claude Code\)$/,
+  pi: /^(\d+\.\d+\.\d+)$/,
+};
+
+/** The x.y.z of a line that is exactly the program's version line, or null. */
+export function parseVersionLine(id: CliProviderId, output: string): string | null {
+  for (const line of output.split("\n")) {
+    const m = VERSION_LINES[id].exec(line.trim());
+    if (m) return m[1] ?? null;
+  }
+  return null;
 }
 
 /** The first x.y.z in the output is compared with `min`. False when there is none. */
@@ -137,17 +154,25 @@ function parseLine(line: string): Record<string, unknown> | null {
   }
 }
 
-/** True when any object nested in `value` has a `type` in `types`. Bounded in depth and size. */
-function hasBlockType(value: unknown, types: ReadonlySet<string>): boolean {
+/**
+ * "found" when any object nested in `value` has a `type` in `types`. "unchecked" when the size or
+ * depth budget ran out first, which the caller treats like a find.
+ */
+function hasBlockType(value: unknown, types: ReadonlySet<string>): "found" | "unchecked" | "none" {
   let budget = 20000;
+  let over = false;
   const walk = (v: unknown, depth: number): boolean => {
-    if (budget-- <= 0 || depth > 12) return false;
+    if (budget-- <= 0 || depth > 12) {
+      over = true;
+      return false;
+    }
     if (Array.isArray(v)) return v.some((x) => walk(x, depth + 1));
     if (!isRecord(v)) return false;
     if (typeof v.type === "string" && types.has(v.type)) return true;
     return Object.values(v).some((x) => walk(x, depth + 1));
   };
-  return walk(value, 0);
+  if (walk(value, 0)) return "found";
+  return over ? "unchecked" : "none";
 }
 
 const CLAUDE_TOOL_BLOCKS: ReadonlySet<string> = new Set([
@@ -156,6 +181,9 @@ const CLAUDE_TOOL_BLOCKS: ReadonlySet<string> = new Set([
   "mcp_tool_use",
 ]);
 const PI_TOOL_BLOCKS: ReadonlySet<string> = new Set(["toolCall"]);
+
+const UNCHECKED = (who: string): string =>
+  `${who} sent an event too large to check for tool use, so the run was stopped.`;
 
 const isEmptyArray = (v: unknown) => Array.isArray(v) && v.length === 0;
 
@@ -171,18 +199,21 @@ export function guardCliLine(id: CliProviderId, line: string): string | null {
     ) {
       return "Claude Code started with tools or MCP servers available, so the run was stopped.";
     }
-    if (hasBlockType(ev, CLAUDE_TOOL_BLOCKS))
-      return "Claude Code tried to use a tool, so the run was stopped.";
+    const found = hasBlockType(ev, CLAUDE_TOOL_BLOCKS);
+    if (found === "found") return "Claude Code tried to use a tool, so the run was stopped.";
+    if (found === "unchecked") return UNCHECKED("Claude Code");
     return null;
   }
   const inner = isRecord(ev.assistantMessageEvent) ? ev.assistantMessageEvent : null;
+  const found = hasBlockType(ev, PI_TOOL_BLOCKS);
   if (
     (typeof ev.type === "string" && ev.type.startsWith("tool_execution_")) ||
     (typeof inner?.type === "string" && inner.type.startsWith("toolcall_")) ||
-    hasBlockType(ev, PI_TOOL_BLOCKS)
+    found === "found"
   ) {
     return "Pi tried to use a tool, so the run was stopped.";
   }
+  if (found === "unchecked") return UNCHECKED("Pi");
   return null;
 }
 

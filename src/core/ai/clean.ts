@@ -1,3 +1,4 @@
+import { stripInvisible } from "./invisible";
 import type { DraftKind } from "../post-session/draft-provider";
 
 export type Shape = "prose" | "one-line" | "lines";
@@ -35,20 +36,16 @@ const LABELS = [
   "embeds",
   "headings or dividers",
   "text over the limit",
+  "text that kept changing",
 ] as const;
 type Label = (typeof LABELS)[number];
-
-// Control characters other than \n and \t, C1 controls, zero-width, bidi, soft hyphen and word joiners.
-const HIDDEN =
-  // eslint-disable-next-line no-control-regex -- this pattern exists to match control characters
-  /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u00ad\u180e\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff]/g;
 
 // A list prefix (bullets, numbers, nesting) at the start of a line.
 const LIST_PREFIX = /^[ \t]*(?:(?:[-*+•‣◦]|\d{1,9}[.)])(?:[ \t]+|$))+/;
 const TASK_BOX = /^\[[ xX]\](?:[ \t]+|$)/;
 
 function stripHidden(s: string, hit: (l: Label) => void): string {
-  const out = s.replace(HIDDEN, "");
+  const out = stripInvisible(s);
   if (out !== s) hit("hidden characters");
   return out;
 }
@@ -66,19 +63,21 @@ function stripTags(s: string, hit: (l: Label) => void): string {
 }
 
 function stripComments(s: string, hit: (l: Label) => void): string {
-  const out = s.replace(/%%+/g, "");
+  const out = s.replace(/%%+/g, "").replace(/\$\$+/g, "").replace(/::/g, ":");
   if (out !== s) hit("hidden characters");
   return out;
 }
 
 function stripLinks(s: string, hit: (l: Label) => void): string {
-  let out = s.replace(/^[ \t]*\[[^\]\n]*\]:[^\n]*$/gm, "");
+  let out = s.replace(/^[ \t>]*(?:(?:[-*+•‣◦]|\d{1,9}[.)])[ \t]+)*\[[^\]\n]*\]:[^\n]*$/gm, "");
   out = out.replace(/(!?)\[([^\]\n]*)\]\(([^)\n]*)\)/g, (_m, bang: string, text: string) => {
     if (bang) hit("embeds");
     return text;
   });
   out = out.replace(/\]\(/g, "] (");
   out = out.replace(/[a-z][a-z0-9+.-]*:\/\/\S*/gi, "(link removed)");
+  out = out.replace(/\b(?:https?|ftp|wss?):\/+\S*/gi, "(link removed)");
+  out = out.replace(/(^|[\s([])\/\/[a-z0-9]\S*/gi, "$1(link removed)");
   out = out.replace(/\b(?:data|javascript|vbscript|file|mailto|obsidian):\S+/gi, "(link removed)");
   if (out !== s) hit("links");
   return out;
@@ -150,18 +149,27 @@ export function cleanDraft(raw: string, kind: DraftKind): Cleaned {
   const hit = (l: Label) => void found.add(l);
 
   let text = raw.replace(/\r\n/g, "\n").replace(/[\u2028\u2029]/g, "\n");
+  text = text.replace(/\p{Zs}/gu, " ");
   text = stripHidden(text, hit);
   // Cap before the passes: some of their patterns are quadratic, and a program can print megabytes.
   if (text.length > MAX_DRAFT) {
     text = cutAt(text, MAX_DRAFT);
     found.add("text over the limit");
   }
+  text = text.trim();
+  let settled = false;
   for (let i = 0; i < 8; i++) {
-    const next = pass(text, kind, hit);
-    if (next === text) break;
+    const next = pass(text, kind, hit).trim();
+    if (next === text) {
+      settled = true;
+      break;
+    }
     text = next;
   }
-  text = text.trim();
+  if (!settled) {
+    found.add("text that kept changing");
+    return { text: "", removed: LABELS.filter((l) => found.has(l)) };
+  }
   if (text.length > MAX_DRAFT) {
     text = cutAt(text, MAX_DRAFT);
     found.add("text over the limit");

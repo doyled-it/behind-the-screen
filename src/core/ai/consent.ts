@@ -9,6 +9,9 @@ export interface Destination {
 
 export type Readiness = { ready: true } | { ready: false; reason: string };
 
+const OWN_SETTINGS =
+  "The program's own settings and environment variables can change where it sends.";
+
 const NEEDS_MODEL = new Set<ProviderId>(["anthropic", "openai", "local"]);
 
 export function destinationOf(s: AiSettings, id: ProviderId): Destination {
@@ -19,13 +22,13 @@ export function destinationOf(s: AiSettings, id: ProviderId): Destination {
     if (id === "claude-code") {
       return {
         fingerprint: `claude-code|${program}`,
-        description: `Your notes are given to ${shown}, which sends them to the account Claude Code is signed in to.`,
+        description: `Your notes are given to ${shown}, which sends them to the account Claude Code is signed in to. ${OWN_SETTINGS}`,
         problem: null,
       };
     }
     return {
       fingerprint: `pi|${program}|${p.model.trim()}`,
-      description: `Your notes are given to ${shown}, which sends them to the model provider set up in Pi.`,
+      description: `Your notes are given to ${shown}, which sends them to the model provider set up in Pi. ${OWN_SETTINGS}`,
       problem: null,
     };
   }

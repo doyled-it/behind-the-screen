@@ -180,6 +180,10 @@ describe("previewText", () => {
     expect(t.split("\n")).toContain('""');
     expect(t).toContain("CLAUDE_CODE_DISABLE_ATTACHMENTS=1");
     expect(t).toContain("Also inherits Obsidian's environment.");
+    expect(t).toContain("The program is first run with --version, which gets no notes.");
+    expect(t).toContain(
+      "The program adds a few lines of its own that are not shown, such as the model name, the date and the temporary folder it runs in (on Windows that folder path holds the account name).",
+    );
     expect(t).toContain("PATH also gets the program's folder and the usual install folders.");
     expect(t).toContain(c.spec.stdin);
     expect(t).toContain("SECRET-DM-TEXT");
@@ -381,7 +385,7 @@ describe("sendCall over a program", () => {
 
   it("refuses an old CLI before sending the prompt", async () => {
     const { runner, calls } = fakeRunner(() =>
-      Promise.resolve({ code: 0, stdout: "2.1.357", stderr: "" }),
+      Promise.resolve({ code: 0, stdout: "2.1.357 (Claude Code)", stderr: "" }),
     );
     await expect(
       sendCall(
@@ -399,7 +403,7 @@ describe("sendCall over a program", () => {
     for (const out of [
       { code: 0, stdout: "no version here", stderr: "" },
       { code: 1, stdout: "", stderr: "boom" },
-      { code: null, stdout: "2.1.358", stderr: "" },
+      { code: null, stdout: "2.1.358 (Claude Code)", stderr: "" },
     ]) {
       const { runner, calls } = fakeRunner(() => Promise.resolve(out));
       await expect(
@@ -417,7 +421,7 @@ describe("sendCall over a program", () => {
     const { runner } = fakeRunner((_c, n) =>
       Promise.resolve(
         n === 1
-          ? { code: 0, stdout: "", stderr: "pi 1.12.0" }
+          ? { code: 0, stdout: "", stderr: "1.12.0" }
           : {
               code: 0,
               stdout: JSON.stringify({
@@ -458,7 +462,7 @@ describe("sendCall over a program", () => {
     const { runner, calls } = fakeRunner((_c, n) =>
       Promise.resolve(
         n === 1
-          ? { code: 0, stdout: "2.1.358", stderr: "" }
+          ? { code: 0, stdout: "2.1.358 (Claude Code)", stderr: "" }
           : { code: 0, stdout: `${initOk}\n${resultLine}`, stderr: "" },
       ),
     );
@@ -486,7 +490,7 @@ describe("sendCall over a program", () => {
     const { runner } = fakeRunner((_c, n) =>
       Promise.resolve(
         n === 1
-          ? { code: 0, stdout: "2.1.358", stderr: "" }
+          ? { code: 0, stdout: "2.1.358 (Claude Code)", stderr: "" }
           : { code: 0, stdout: `${badInit}\n${resultLine}`, stderr: "" },
       ),
     );
@@ -522,7 +526,9 @@ describe("sendCall over a program", () => {
     const stderr = "noise ".repeat(200) + "token sk-leak-777 refused";
     const { runner } = fakeRunner((_c, n) =>
       Promise.resolve(
-        n === 1 ? { code: 0, stdout: "2.1.358", stderr: "" } : { code: 2, stdout: "", stderr },
+        n === 1
+          ? { code: 0, stdout: "2.1.358 (Claude Code)", stderr: "" }
+          : { code: 2, stdout: "", stderr },
       ),
     );
     const err = await sendCall(
@@ -561,7 +567,7 @@ describe("sendCall over a program", () => {
     const ac = new AbortController();
     let second: AbortSignal | undefined;
     const { runner } = fakeRunner((c, n) => {
-      if (n === 1) return Promise.resolve({ code: 0, stdout: "2.1.358", stderr: "" });
+      if (n === 1) return Promise.resolve({ code: 0, stdout: "2.1.358 (Claude Code)", stderr: "" });
       second = c.signal;
       return never();
     });
@@ -574,5 +580,21 @@ describe("sendCall over a program", () => {
     ac.abort();
     await expect(p).rejects.toEqual(new DraftError("Cancelled."));
     expect(second?.aborted).toBe(true);
+  });
+});
+
+describe("round 1 version checks", () => {
+  it("M10: refuses a look-alike version line before sending the prompt", async () => {
+    const { runner, calls } = fakeRunner(() =>
+      Promise.resolve({ code: 0, stdout: "requires node 22.0.0; claude 9.0.0", stderr: "" }),
+    );
+    await expect(
+      sendCall(
+        prepareCall(settings("claude-code"), request, "/bin/claude"),
+        { transport: vi.fn(), runner, key: null, timers: new FakeTimers() },
+        new AbortController().signal,
+      ),
+    ).rejects.toBeInstanceOf(DraftError);
+    expect(calls).toHaveLength(1);
   });
 });

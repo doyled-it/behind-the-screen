@@ -15,6 +15,7 @@ import {
   guardCliLine,
   parseCliOutput,
   programProblem,
+  parseVersionLine,
   versionAtLeast,
   type CliSpec,
 } from "./cli";
@@ -103,6 +104,8 @@ export function previewText(call: PreparedCall, hasKey: boolean): string {
   for (const a of s.args) lines.push(a === "" ? '""' : a);
   for (const [k, v] of Object.entries(s.env)) lines.push(`${k}=${v}`);
   lines.push(
+    "The program is first run with --version, which gets no notes.",
+    "The program adds a few lines of its own that are not shown, such as the model name, the date and the temporary folder it runs in (on Windows that folder path holds the account name).",
     "Also inherits Obsidian's environment.",
     "PATH also gets the program's folder and the usual install folders.",
     "",
@@ -165,10 +168,9 @@ async function sendCli(
     { signal, guard: () => null },
   );
   if (v.code !== 0) throw new DraftError(`Could not check the version of ${label}.`);
-  const versionText = /\d+\.\d+\.\d+/.test(v.stdout) ? v.stdout : v.stderr;
-  if (!/\d+\.\d+\.\d+/.test(versionText))
-    throw new DraftError(`${label} did not report a version.`);
-  if (!versionAtLeast(versionText, min)) {
+  const found = parseVersionLine(id, v.stdout) ?? parseVersionLine(id, v.stderr);
+  if (found === null) throw new DraftError(`${label} did not report a version.`);
+  if (!versionAtLeast(found, min)) {
     throw new DraftError(`${label} is older than ${min}. Update it and try again.`);
   }
 

@@ -20,10 +20,10 @@ describe("destinationOf", () => {
       "Your notes are sent to http://localhost:11434/v1 on this device.",
     );
     expect(destinationOf(s, "claude-code").description).toBe(
-      "Your notes are given to claude, which sends them to the account Claude Code is signed in to.",
+      "Your notes are given to claude, which sends them to the account Claude Code is signed in to. The program\u0027s own settings and environment variables can change where it sends.",
     );
     expect(destinationOf(s, "pi").description).toBe(
-      "Your notes are given to pi, which sends them to the model provider set up in Pi.",
+      "Your notes are given to pi, which sends them to the model provider set up in Pi. The program\u0027s own settings and environment variables can change where it sends.",
     );
     expect(destinationOf(s, "claude-code").fingerprint).toBe("claude-code|");
     expect(destinationOf(s, "pi").fingerprint).toBe("pi||");

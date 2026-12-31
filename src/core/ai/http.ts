@@ -1,6 +1,6 @@
 import type { HttpProviderId } from "./config";
 import { parseBaseUrl } from "./endpoint";
-import { DraftError, cut, redact, type Reply } from "./errors";
+import { DraftError, cut, redact, redactKey, type Reply } from "./errors";
 import type { Prompt } from "./prompt";
 
 /** `headers` never include Authorization. The sender adds it from the saved key. */
@@ -125,5 +125,6 @@ export function parseHttpReply(
   if (status >= 400) throw new DraftError(errorMessage(status, text, key));
   const body = parseJson(text);
   if (!isRecord(body)) throw new DraftError(NO_TEXT);
-  return id === "anthropic" ? readAnthropic(body) : readChat(body);
+  const reply = id === "anthropic" ? readAnthropic(body) : readChat(body);
+  return { ...reply, text: redactKey(reply.text, key) };
 }

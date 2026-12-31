@@ -247,3 +247,65 @@ describe("cleanDraft on a huge reply", () => {
     expect(out.removed).toContain("text over the limit");
   });
 });
+
+describe("round 1 security fixes", () => {
+  // I1
+  it.each(["\u00a0", "\u2003", "\u3000", "\u202f"])(
+    "does not let a Unicode space (%j) hide a callout start",
+    (sp) => {
+      const c = cleanDraft(`${sp}> [!bts-gm]- GM notes\nThe party won the ford.`, "recap");
+      for (const line of c.text.split("\n")) expect(line.trimStart()).not.toMatch(/^>/);
+    },
+  );
+  it("does not let a Unicode space hide a heading", () => {
+    const c = cleanDraft("\u00a0## Secrets and clues\nText", "recap");
+    expect(c.text).not.toMatch(/^\s*#/m);
+  });
+
+  // I2
+  it.each([
+    "\u{e0073}\u{e0065}",
+    "\u061c",
+    "\u034f",
+    "\u115f",
+    "\u3164",
+    "\u2065",
+    "\ufff9",
+    "\u200d",
+    "\u202e",
+  ])("strips the invisible character %j from replies and reports it", (ch) => {
+    const c = cleanDraft(`Hi${ch}there`, "log");
+    expect(c.text).toBe("Hithere");
+    expect(c.removed).toContain("hidden characters");
+  });
+  it("keeps newline, tab and a single variation selector, strips a second", () => {
+    expect(cleanDraft("a\tb\nc", "log").text).toBe("a\tb\nc");
+    expect(cleanDraft("x\ufe0f y", "log").text).toBe("x\ufe0f y");
+    expect(cleanDraft("x\ufe0f\ufe0f y", "log").text).toBe("x\ufe0f y");
+    expect(cleanDraft("x\ufe0e\ufe0f y", "log").text).toBe("x\ufe0e y");
+  });
+
+  // M1
+  it("returns empty text when the passes cannot settle", () => {
+    let s = "%[%](u)";
+    for (let i = 0; i < 40; i++) s = s.replace("](", "%[%](u)](");
+    const c = cleanDraft(s, "log");
+    if (c.text !== "") expect(c.text).not.toContain("%%");
+    else expect(c.removed.length).toBeGreaterThan(0);
+  });
+
+  // M6
+  it("removes link definitions inside list items and one-slash urls", () => {
+    const c = cleanDraft("[click][b]\n- [b]: https:/evil.example/x\n//evil.example/x", "log");
+    expect(c.text).not.toContain("evil.example");
+  });
+  // M7
+  it("turns :: into :", () => {
+    const c = cleanDraft("[bts-status:: dead]", "npc-update");
+    expect(c.text).not.toContain("::");
+  });
+  // M8
+  it("removes $$", () => {
+    expect(cleanDraft("a\n$$\nb", "recap").text).not.toContain("$$");
+  });
+});

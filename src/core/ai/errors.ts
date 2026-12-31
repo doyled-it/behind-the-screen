@@ -11,13 +11,19 @@ export interface Reply {
   truncated: boolean;
 }
 
-/** The key (raw or JSON-escaped), anything shaped like `sk-...` and any `Bearer x` become `[key]`. */
-export function redact(text: string, key: string | null): string {
+/** Only the exact key, raw or JSON-escaped, becomes `[key]`. */
+export function redactKey(text: string, key: string | null): string {
   let out = text;
   if (key) {
     const escaped = JSON.stringify(key).slice(1, -1);
     for (const v of escaped === key ? [key] : [escaped, key]) out = out.split(v).join("[key]");
   }
+  return out;
+}
+
+/** The key (raw or JSON-escaped), anything shaped like `sk-...` and any `Bearer x` become `[key]`. */
+export function redact(text: string, key: string | null): string {
+  let out = redactKey(text, key);
   out = out.replace(/Bearer\s+[^\s"']+/gi, "[key]");
   out = out.replace(/(^|[^A-Za-z0-9])sk-[A-Za-z0-9_-]+/g, "$1[key]");
   return out;

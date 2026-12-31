@@ -7,6 +7,7 @@ import {
   parseCliOutput,
   programProblem,
   versionAtLeast,
+  parseVersionLine,
 } from "../../src/core/ai/cli";
 import { DraftError } from "../../src/core/ai/errors";
 
@@ -98,6 +99,8 @@ describe("buildCliSpec", () => {
       "--offline",
       "--system-prompt",
       "SYS rules",
+      "--append-system-prompt",
+      "",
     ]);
     expect(s.env).toEqual({});
     expect(s.stdin).toBe(prompt.user);
@@ -349,5 +352,35 @@ describe("parseCliOutput for pi", () => {
     expect(() => parseCliOutput("pi", j({ type: "agent_start" }))).toThrow(DraftError);
     expect(() => parseCliOutput("pi", j(end({ role: "user", content: [] })))).toThrow(DraftError);
     expect(() => parseCliOutput("pi", j(end(asst("  "))))).toThrow(DraftError);
+  });
+});
+
+describe("round 1 security fixes in cli", () => {
+  it("M10: matches the whole version line and refuses suffixes and other programs", () => {
+    expect(parseVersionLine("claude-code", "2.1.358 (Claude Code)\n")).toBe("2.1.358");
+    expect(parseVersionLine("pi", "1.12.0\n")).toBe("1.12.0");
+    for (const bad of [
+      "requires node 22.0.0; claude 1.0.0",
+      "2.1.358-beta.1 (Claude Code)",
+      "2.1.358",
+      "x 2.1.358 (Claude Code)",
+    ]) {
+      expect(parseVersionLine("claude-code", bad)).toBeNull();
+    }
+    for (const bad of ["pi (some other tool) 3.1.4", "1.12.0-beta.1", "pi 1.12.0", ""]) {
+      expect(parseVersionLine("pi", bad)).toBeNull();
+    }
+  });
+
+  it("M2: stops the run when the event is too big or deep to check", () => {
+    const big = {
+      type: "assistant",
+      message: { content: [...(Array(20001).fill(0) as number[]), { type: "tool_use" }] },
+    };
+    expect(guardCliLine("claude-code", JSON.stringify(big))).not.toBeNull();
+    expect(guardCliLine("pi", JSON.stringify(big))).not.toBeNull();
+    let deep: unknown = { type: "toolCall" };
+    for (let i = 0; i < 20; i++) deep = { a: deep };
+    expect(guardCliLine("claude-code", JSON.stringify({ type: "x", deep }))).not.toBeNull();
   });
 });

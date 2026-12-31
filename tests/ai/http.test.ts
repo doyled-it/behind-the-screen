@@ -244,3 +244,33 @@ describe("parseHttpReply", () => {
     );
   });
 });
+
+describe("M9: a key echoed in a successful reply", () => {
+  it("is replaced in anthropic and chat replies", () => {
+    const key = "my-secret-key-123";
+    const a = parseHttpReply(
+      "anthropic",
+      200,
+      JSON.stringify({ content: [{ type: "text", text: `hdr Bearer ${key} end` }] }),
+      key,
+    );
+    expect(a.text).not.toContain(key);
+    expect(a.text).toContain("[key]");
+    const c = parseHttpReply(
+      "local",
+      200,
+      JSON.stringify({ choices: [{ message: { content: `x ${key} y` } }] }),
+      key,
+    );
+    expect(c.text).toBe("x [key] y");
+  });
+  it("leaves other key-shaped text alone", () => {
+    const r = parseHttpReply(
+      "local",
+      200,
+      JSON.stringify({ choices: [{ message: { content: "a sk-abc b" } }] }),
+      "other-key",
+    );
+    expect(r.text).toBe("a sk-abc b");
+  });
+});
