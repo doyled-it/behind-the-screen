@@ -1,7 +1,7 @@
 """Extract the stat blocks of SRD 5.2.1 (CC-BY-4.0) from the PDF.
 
 Usage: python3 extract.py SRD_CC_v5.2.1.pdf OUTDIR
-Writes OUTDIR/monsters.txt (column-ordered text of document pages 257 to 364) and OUTDIR/blocks.json.
+Writes OUTDIR/monsters.txt (column-ordered text of PDF pages 257 to 364) and OUTDIR/blocks.json.
 Needs pdftotext (poppler). Run structure.py next.
 """
 import subprocess,sys,os
