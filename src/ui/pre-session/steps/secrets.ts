@@ -1,5 +1,5 @@
 import { heading, note, textArea } from "../../post-session/steps/form-kit";
-import { splitLines, type PrepStepRender } from "./types";
+import { priorContext, splitLines, type PrepStepRender } from "./types";
 
 export const renderSecrets: PrepStepRender = (el, env) => {
   const { prep } = env;
@@ -16,6 +16,7 @@ export const renderSecrets: PrepStepRender = (el, env) => {
     desc: "One per line. Each becomes a task with a block id so you can tick it when revealed.",
     value: text,
     kind: "secret-ideas",
+    context: priorContext(prep),
     rows: 5,
     onChange: (v) => {
       text = v;

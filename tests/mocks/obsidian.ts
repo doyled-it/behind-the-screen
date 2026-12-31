@@ -55,12 +55,15 @@ export class MockEl {
   }
   focus(): void {}
   click(): void {
-    if (this.disabled) return;
+    // As in the DOM: nothing inside a disabled button fires, and a click bubbles to the parents.
+    const path: MockEl[] = [this];
+    for (let p = this.parent; p; p = p.parent) path.push(p);
+    if (path.some((el) => el.disabled)) return;
     if (this.type === "checkbox") {
       this.checked = !this.checked;
       this.dispatch("change");
     }
-    this.dispatch("click");
+    path.forEach((el) => el.dispatch("click"));
   }
   /** Set the value as a user typing would. */
   enter(value: string): void {
@@ -164,7 +167,7 @@ export class TFolder {
   constructor(public path: string) {}
 }
 
-export const Platform = { isMobile: false };
+export const Platform = { isMobile: false, isDesktopApp: true };
 
 /** Set `supported` to false to exercise the fallbacks for older Obsidian versions. */
 export const apiVersion = { supported: true };
@@ -214,6 +217,10 @@ export class Setting {
     cb(new DropdownComponent(this.controlEl));
     return this;
   }
+  addToggle(cb: (c: ToggleComponent) => void): this {
+    cb(new ToggleComponent(this.controlEl));
+    return this;
+  }
   addButton(cb: (c: ButtonComponent) => void): this {
     cb(new ButtonComponent(this.controlEl));
     return this;
@@ -250,6 +257,28 @@ export class TextComponent {
   }
 }
 
+export class ToggleComponent {
+  toggleEl: MockEl;
+  constructor(parent: MockEl) {
+    this.toggleEl = parent.createEl("input", { type: "checkbox" });
+  }
+  setValue(value: boolean): this {
+    this.toggleEl.checked = value;
+    return this;
+  }
+  getValue(): boolean {
+    return this.toggleEl.checked;
+  }
+  setDisabled(disabled: boolean): this {
+    this.toggleEl.disabled = disabled;
+    return this;
+  }
+  onChange(cb: (value: boolean) => void): this {
+    this.toggleEl.addEventListener("change", () => cb(this.toggleEl.checked));
+    return this;
+  }
+}
+
 export class DropdownComponent {
   selectEl: MockEl;
   options: { value: string; label: string }[] = [];
@@ -258,6 +287,7 @@ export class DropdownComponent {
   }
   addOption(value: string, label: string): this {
     this.options.push({ value, label });
+    this.selectEl.createEl("option", { text: label, value });
     return this;
   }
   addOptions(options: Record<string, string>): this {
@@ -293,6 +323,9 @@ export class ButtonComponent {
     return this;
   }
   setIcon(icon: string): this {
+    // As in Obsidian: the icon replaces whatever the button held, label included.
+    this.buttonEl.empty();
+    this.buttonEl.textContent = "";
     this.buttonEl.icon = icon;
     return this;
   }
@@ -356,9 +389,44 @@ export class Plugin {
     el.addEventListener(type, handler);
   }
 
+  settingTabs: unknown[] = [];
+  cleanups: (() => void)[] = [];
+
+  addSettingTab(tab: unknown): void {
+    this.settingTabs.push(tab);
+  }
+
+  register(cb: () => void): void {
+    this.cleanups.push(cb);
+  }
+
   async onload(): Promise<void> {}
 
-  onunload(): void {}
+  onunload(): void {
+    this.cleanups.splice(0).forEach((c) => c());
+  }
+}
+
+export class PluginSettingTab {
+  containerEl = new MockEl();
+  constructor(
+    public app: unknown,
+    public plugin: unknown,
+  ) {}
+  display(): void {}
+  hide(): void {}
+}
+
+export interface RequestUrlParamMock {
+  url: string;
+  method?: string;
+  headers?: Record<string, string>;
+  body?: string;
+  throw?: boolean;
+}
+/** Tests never reach a network. A test that gets here has forgotten to inject a transport. */
+export function requestUrl(_req: RequestUrlParamMock | string): Promise<never> {
+  return Promise.reject(new Error("requestUrl is not available in tests"));
 }
 
 export const notices: string[] = [];
@@ -427,6 +495,23 @@ export class MockApp {
   private pendingLayout: (() => void)[] = [];
 
   constructor(public files: Record<string, { text?: string; frontmatter?: Frontmatter }>) {}
+
+  localStorage = new Map<string, unknown>();
+  loadLocalStorage(key: string): unknown {
+    const v = this.localStorage.get(key);
+    return v === undefined ? null : structuredClone(v);
+  }
+  saveLocalStorage(key: string, data: unknown): void {
+    if (data === null) this.localStorage.delete(key);
+    else this.localStorage.set(key, structuredClone(data));
+  }
+  secrets = new Map<string, string>();
+  secretStorage = {
+    getSecret: (id: string): string | null => this.secrets.get(id) ?? null,
+    setSecret: (id: string, value: string): void => {
+      this.secrets.set(id, value);
+    },
+  };
 
   folders = new Set<string>();
   /** Every adapter write, so a test can prove nothing was written. */
@@ -511,6 +596,7 @@ export class MockApp {
   };
 
   workspace = {
+    on: (name: string, cb: Handler) => this.on(`ws:${name}`, cb),
     onLayoutReady: (cb: () => void): void => {
       if (this.layoutReady) cb();
       else this.pendingLayout.push(cb);
