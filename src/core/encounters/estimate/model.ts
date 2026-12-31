@@ -258,7 +258,12 @@ export function estimateFromFeatures(f: Features, m: Model): HomebrewEstimate {
   if (cr !== undefined) result.cr = cr;
   if (def) result.defensiveCr = def.cr;
   if (off) result.offensiveCr = off.cr;
-  if (lairOff && def) result.lairCr = snapToLadder((def.cr + lairOff.cr) / 2);
+  // A lair only adds actions, so it never lowers the CR. The floor guards against the accuracy
+  // adjustment, which is read at a different table row once the lair adds damage.
+  if (lairOff && def) {
+    const lair = snapToLadder((def.cr + lairOff.cr) / 2);
+    result.lairCr = cr === undefined ? lair : Math.max(cr, lair);
+  }
   if (cr !== undefined) {
     const head =
       def && off
