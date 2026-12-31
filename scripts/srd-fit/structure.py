@@ -6,6 +6,7 @@ Usage: python3 structure.py OUTDIR
 import re, json, os, sys
 outdir=sys.argv[1]
 blocks=json.load(open(os.path.join(outdir,"blocks.json")))
+DAMAGE_TYPES = {"Acid","Bludgeoning","Cold","Fire","Force","Lightning","Necrotic","Piercing","Poison","Psychic","Radiant","Slashing","Thunder"}
 HEAD = ["Traits","Actions","Bonus Actions","Reactions","Legendary Actions","Lair Actions"]
 def dehyph(t):
     return re.sub(r"(\w)-\n(\w)", r"\1\2", t)
@@ -17,7 +18,7 @@ def split_entries(lines):
         if not l: continue
         m=re.match(r"^([A-Z][A-Za-z'’ /\-]{0,40}?(?: \([^)]{1,40}\))?)\. (.*)$",l)
         prev_end = cur is None or re.search(r"[.!?:)]$",cur[1].rstrip()) is not None
-        is_start = bool(m) and prev_end and not re.match(r"^(Hit|Failure|Success|Miss|Hit or Miss|Failure or Success)\b",m.group(1)) and not m.group(1).split(" ")[0] in ("The",) 
+        is_start = bool(m) and prev_end and not re.match(r"^(Hit|Failure|Success|Miss|Hit or Miss|Failure or Success)\b",m.group(1)) and not m.group(1).split(" ")[0] in ("The",) and not re.search(r"\b(damage|Damage)$",m.group(1)) and m.group(1).split(" ")[0] not in DAMAGE_TYPES 
         if is_start:
             cur=[m.group(1),m.group(2)]
             entries.append(cur)
