@@ -270,6 +270,7 @@ describe("round 1: Windows behaviour with fake modules", () => {
   function winModules(existing: string[], env: Record<string, string> = {}) {
     const calls: Call[] = [];
     const removed: string[] = [];
+    const closers: (() => void)[] = [];
     const mkChild = (pid: number) => {
       const handlers: Record<string, ((...a: unknown[]) => void)[]> = {};
       const stream = { on: () => undefined, destroy: () => undefined };
@@ -280,6 +281,7 @@ describe("round 1: Windows behaviour with fake modules", () => {
         stdin: { on: () => undefined, end: () => undefined },
         on: (n: string, cb: (...a: unknown[]) => void) => {
           (handlers[n] ??= []).push(cb);
+          if (n === "close") closers.push(() => cb(null));
         },
         unref: () => undefined,
         kill: () => undefined,
@@ -307,7 +309,7 @@ describe("round 1: Windows behaviour with fake modules", () => {
       env: { PATH: "C:\\bin", SystemRoot: "C:\\Windows", ...env },
       platform: "win32",
     };
-    return { fake, calls, removed };
+    return { fake, calls, removed, closers };
   }
 
   it("I6: does not search folders at the drive root", () => {
@@ -346,5 +348,19 @@ describe("round 1: Windows behaviour with fake modules", () => {
     expect(kill?.args).toEqual(["/pid", "4321", "/T", "/F"]);
     expect(kill?.opts.windowsHide).toBe(true);
     expect(kill?.opts.shell).toBe(false);
+  });
+
+  it("removes the working folder again once a killed program has closed", async () => {
+    const { fake, removed, closers } = winModules(["C:\\bin\\claude.exe"]);
+    const r = createNodeRunner(fake, { killGraceMs: 10, timers: nodeTimers });
+    const ac = new AbortController();
+    const p = r.run(spec("claude"), { signal: ac.signal, ...noGuard });
+    const failed = expect(p).rejects.toThrow("Cancelled.");
+    ac.abort();
+    await failed;
+    expect(removed).toHaveLength(1);
+    closers[0]?.();
+    expect(removed).toHaveLength(2);
+    expect(removed[1]).toBe(removed[0]);
   });
 });

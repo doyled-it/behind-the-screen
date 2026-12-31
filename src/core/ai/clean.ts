@@ -156,7 +156,7 @@ export function cleanDraft(raw: string, kind: DraftKind): Cleaned {
   const found = new Set<Label>();
   const hit = (l: Label) => void found.add(l);
 
-  let text = raw.replace(/\r\n/g, "\n").replace(/[\u2028\u2029]/g, "\n");
+  let text = raw.replace(/\r\n?/g, "\n").replace(/[\u2028\u2029]/g, "\n");
   text = text.replace(/\p{Zs}/gu, " ");
   text = stripHidden(text, hit);
   // Cap before the passes: some of their patterns are quadratic, and a program can print megabytes.

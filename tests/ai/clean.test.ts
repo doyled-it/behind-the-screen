@@ -175,7 +175,7 @@ describe("cleanDraft", () => {
 
   it("removes control, zero-width and bidi characters and normalises CRLF", () => {
     const c = cleanDraft("a\u0000b\u202ec\u200bd\u2066e\ufefff\r\ng\rh\u2028i", "log");
-    expect(c.text).toBe("abcdef\ngh\ni");
+    expect(c.text).toBe("abcdef\ng\nh\ni");
     expect(c.removed).toContain("hidden characters");
   });
 
@@ -280,9 +280,24 @@ describe("round 1 security fixes", () => {
   });
   it("keeps newline, tab and a single variation selector, strips a second", () => {
     expect(cleanDraft("a\tb\nc", "log").text).toBe("a\tb\nc");
-    expect(cleanDraft("x\ufe0f y", "log").text).toBe("x\ufe0f y");
-    expect(cleanDraft("x\ufe0f\ufe0f y", "log").text).toBe("x\ufe0f y");
-    expect(cleanDraft("x\ufe0e\ufe0f y", "log").text).toBe("x\ufe0e y");
+    expect(cleanDraft("\u2764\ufe0f y", "log").text).toBe("\u2764\ufe0f y");
+    expect(cleanDraft("\u2764\ufe0f\ufe0f y", "log").text).toBe("\u2764\ufe0f y");
+    expect(cleanDraft("\u2764\ufe0e\ufe0f y", "log").text).toBe("\u2764\ufe0e y");
+  });
+
+  it("strips blank-looking characters and noncharacters", () => {
+    expect(cleanDraft("a\u2800b\ufffec", "log").text).toBe("abc");
+  });
+
+  it("keeps a variation selector only where it changes a symbol", () => {
+    expect(cleanDraft("a\ufe0fx\ufe0e y", "log").text).toBe("ax y");
+    expect(cleanDraft("\u2764\ufe0f 1\ufe0f\u20e3 #\ufe0f", "log").text).toBe(
+      "\u2764\ufe0f 1\ufe0f\u20e3 #\ufe0f",
+    );
+  });
+
+  it("reads a lone carriage return as a line break, not as nothing", () => {
+    expect(cleanDraft("a\rb", "log").text).toBe("a\nb");
   });
 
   // M1

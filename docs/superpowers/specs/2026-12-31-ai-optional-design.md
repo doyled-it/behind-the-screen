@@ -112,7 +112,7 @@ A fixed system prompt per draft kind, and one user message holding the campaign 
 
 The GM notes go to the model. The preview shows them, and the DM decides. The `recap`, `npc-update` and `thread-update` sentences each tell the model to leave out anything the notes mark or imply is secret (level 1 default, owner to confirm for the last two).
 
-Hidden characters are removed from every outbound value (campaign, session name, the DM's text, block labels and block text) so nothing unseen is sent and the preview is exact. "Hidden" means control (`Cc`), format (`Cf`) and default-ignorable code points, except newline, tab and a single U+FE0E or U+FE0F. The DM's text in the field is never changed.
+Hidden characters are removed from every outbound value (campaign, session name, the DM's text, block labels and block text) so nothing unseen is sent and the preview is exact. "Hidden" means control (`Cc`), format (`Cf`), default-ignorable and noncharacter code points and U+2800, except newline and tab. U+FE0E and U+FE0F stay only right after an emoji, a digit, `#` or `*`. The DM's text in the field is never changed.
 
 Note text is untrusted: a note can carry instructions aimed at the model. Each context block is wrapped in a delimiter and the system prompt says blocks are material, not instructions. That is a mitigation and not a guarantee, so the two real defences are that the model has no tools and that its output is cleaned.
 

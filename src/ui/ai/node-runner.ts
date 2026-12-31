@@ -164,15 +164,18 @@ export function createNodeRunner(node: NodeModules, limits: Limits = {}): Proces
         timers.set(() => killGroup("SIGKILL"), killGraceMs);
       };
 
-      const cleanup = (): void => {
-        live.delete(onDispose);
-        opts.signal.removeEventListener("abort", onAbort);
-        if (exitTimer) timers.clear(exitTimer);
+      const removeCwd = (): void => {
         try {
           node.fs.rmSync(cwd, { recursive: true, force: true });
         } catch {
           // best effort
         }
+      };
+      const cleanup = (): void => {
+        live.delete(onDispose);
+        opts.signal.removeEventListener("abort", onAbort);
+        if (exitTimer) timers.clear(exitTimer);
+        removeCwd();
       };
       const fail = (error: DraftError, immediate = false): void => {
         if (settled) return;
@@ -242,7 +245,11 @@ export function createNodeRunner(node: NodeModules, limits: Limits = {}): Proces
         exited = true;
         exitTimer = timers.set(() => succeed(code), killGraceMs);
       });
-      child.on("close", (code) => succeed(code));
+      child.on("close", (code) => {
+        // Windows cannot remove a folder a program still stands in, so try again once it is gone.
+        if (settled) removeCwd();
+        succeed(code);
+      });
 
       child.stdin?.on("error", () => undefined);
       child.stdin?.end(spec.stdin);
