@@ -30,6 +30,10 @@ function targetText(read: BuildRead, aim: Aim): string {
   const from = fmt(read.target.above + 1);
   const goal = `Aim: ${AIM[aim]}, ${from} to ${fmt(read.target.upTo)} XP.`;
   if (read.lines.length === 0) return goal;
+  // With an unknown XP the total is a minimum: it can be over, but it cannot be on target.
+  if (!read.rating.complete && read.offTarget <= 0) {
+    return `${goal} At least ${fmt(read.rating.totalXp)} XP, cannot tell yet.`;
+  }
   if (read.offTarget === 0) return `${goal} On target.`;
   const away = fmt(Math.abs(read.offTarget));
   return `${goal} ${read.offTarget < 0 ? `${away} XP short.` : `${away} XP over.`}`;

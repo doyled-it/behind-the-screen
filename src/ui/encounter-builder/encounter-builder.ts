@@ -8,6 +8,7 @@ import type { NoteEntry } from "../../core/note-index";
 import { buildContext } from "../../core/post-session/context";
 import type { EncounterBuilder, EncounterSpec } from "../../core/pre-session/encounter-builder";
 import { EncounterBuilderModal } from "./builder-modal";
+import type { SavedBuild } from "./builder-types";
 
 export interface EncounterBuilderDeps {
   app: App;
@@ -20,25 +21,44 @@ export interface EncounterBuilderDeps {
 
 /** The pre-session walkthrough's builder: opens the screen and rates any spec. */
 export function createEncounterBuilder(deps: EncounterBuilderDeps): EncounterBuilder {
+  // A build the DM closed or cancelled, per campaign and session, offered again on the next open.
+  const kept = new Map<string, SavedBuild>();
   return {
     id: "behind-the-screen",
     label: "Open encounter builder",
     isAvailable: () => true,
-    async build(_request, signal): Promise<EncounterSpec | null> {
+    async build(request, signal): Promise<EncounterSpec | null> {
       const campaign = deps.activeCampaign();
       if (!campaign || signal?.aborted) return null;
       const index = deps.index();
       const campaigns = deps.campaigns();
       const ctx = buildContext(index, campaign, campaigns);
       const trackerWarning = await deps.trackerWarning();
+      const key = `${campaign.id}\n${request.session.number}\n${request.session.name}`;
       return new Promise((resolve) => {
         const modal = new EncounterBuilderModal({
           app: deps.app,
           ctx,
           index,
           campaigns,
-          mode: { kind: "return", onDone: resolve },
+          mode: {
+            kind: "return",
+            onDone: resolve,
+            savedDraft: kept.get(key) ?? null,
+            onDraft: (state) => {
+              if (state) {
+                kept.set(key, {
+                  campaignId: campaign.id,
+                  state,
+                  savedAt: new Date().toISOString(),
+                });
+              } else {
+                kept.delete(key);
+              }
+            },
+          },
           advisor: deps.advisor(),
+          ...(request.takenNames !== undefined && { takenNames: request.takenNames }),
           ...(trackerWarning !== undefined && { trackerWarning }),
         });
         signal?.addEventListener("abort", () => modal.close());

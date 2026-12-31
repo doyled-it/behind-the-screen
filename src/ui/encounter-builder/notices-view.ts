@@ -4,6 +4,8 @@ import { banner, iconButton } from "./ui-kit";
 export interface NoticesEnv {
   tracker: string | undefined;
   missing: string[];
+  /** One line for each creature name that two or more notes share. */
+  duplicates: string[];
   saved: BuilderState | null;
   resume(saved: BuilderState): void;
   discard(): void;
@@ -21,6 +23,9 @@ export function renderNotices(el: HTMLElement, env: NoticesEnv): void {
       "bts-enc-missing",
     );
   }
+  if (env.duplicates.length > 0) {
+    banner(el, "alert-triangle", env.duplicates.join(" "), "bts-enc-duplicates");
+  }
   const saved = env.saved;
   if (!saved) return;
   const box = el.createDiv({ cls: "bts-walk-banner bts-enc-resume" });
@@ -34,8 +39,8 @@ export function renderNotices(el: HTMLElement, env: NoticesEnv): void {
   });
   iconButton(box, {
     icon: "trash-2",
-    label: "Discard",
-    text: "Discard",
+    label: "Discard and start new",
+    text: "Discard and start new",
     cls: "bts-enc-discard-btn",
     onClick: () => env.discard(),
   });

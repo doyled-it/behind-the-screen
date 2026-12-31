@@ -83,6 +83,7 @@ async function open(
     saved?: SavedBuild | null;
     tracker?: string;
     files?: Record<string, string>;
+    takenNames?: string[];
   } = {},
 ): Promise<Harness> {
   const vault = new InMemoryWritableVault(opts.files ?? files());
@@ -94,7 +95,12 @@ async function open(
   const done: (EncounterSpec | null)[] = [];
   const mode: BuilderMode =
     opts.kind === "return"
-      ? { kind: "return", onDone: (s) => void done.push(s) }
+      ? {
+          kind: "return",
+          onDone: (s) => void done.push(s),
+          savedDraft: opts.saved ?? null,
+          onDraft: (s) => void drafts.push(s ? structuredClone(s) : null),
+        }
       : {
           kind: "write",
           vault,
@@ -115,6 +121,7 @@ async function open(
     campaigns,
     mode,
     advisor: noEncounterAdvisor,
+    ...(opts.takenNames !== undefined && { takenNames: opts.takenNames }),
     ...(opts.tracker !== undefined && { trackerWarning: opts.tracker }),
   });
   modal.open();
@@ -471,5 +478,174 @@ describe("how the screen reads", () => {
     await add(h, "Wyrm");
     expect(row(h, "Captain")!.find("bts-enc-adjust")!.allText()).not.toContain("lair");
     expect(row(h, "Wyrm")!.find("bts-enc-adjust")!.allText()).toContain("HP and lair");
+  });
+});
+
+describe("review fixes on the screen", () => {
+  const saved = (state: BuilderState): SavedBuild => ({
+    campaignId: "camp",
+    state,
+    savedAt: "2026-12-31T00:00:00Z",
+  });
+  const named = (title: string, party = partyPicks([{ name: "A", level: 3 }])): BuilderState => {
+    const s = emptyState(party, null);
+    s.name = title;
+    s.monsters = [{ name: "Bandit", count: 2 }];
+    return s;
+  };
+
+  it("F5 refuses a name another new encounter in the walkthrough already has", async () => {
+    const h = await open({ kind: "return", takenNames: ["Ambush"] });
+    await add(h, "Captain");
+    name(h, "ambush");
+    expect(h.el.find("bts-walk-next")!.disabled).toBe(true);
+    expect(h.el.find("bts-enc-footer-hint")?.textContent).toContain("already has an encounter");
+    name(h, "Other");
+    expect(h.el.find("bts-walk-next")!.disabled).toBe(false);
+  });
+
+  it("F6 shows only the banner while a saved build waits, and closing leaves it alone", async () => {
+    const h = await open({ saved: saved(named("Old")) });
+    expect(h.el.find("bts-enc-resume")).toBeDefined();
+    expect(h.el.find("bts-enc-name")).toBeUndefined();
+    expect(h.el.find("bts-enc-add-name")).toBeUndefined();
+    expect(h.el.find("bts-walk-next")).toBeUndefined();
+    expect(h.el.find("bts-enc-discard-btn")?.allText()).toContain("Discard and start new");
+    h.modal.close();
+    await settle();
+    expect(h.drafts).toHaveLength(0);
+  });
+
+  it("F6 shows the form after Discard and start new, and clears the saved build", async () => {
+    const h = await open({ saved: saved(named("Old")) });
+    await click(h.el.find("bts-enc-discard-btn"));
+    expect(h.drafts.at(-1)).toBeNull();
+    expect(h.el.find("bts-enc-name")).toBeDefined();
+    expect(h.el.find("bts-enc-resume")).toBeUndefined();
+  });
+
+  it("F7 keeps a cancelled pre-session build and offers it again, until it is used", async () => {
+    const h = await open({ kind: "return" });
+    await bandits(h);
+    name(h, "Ford ambush");
+    h.modal.close();
+    expect(h.done).toEqual([null]);
+    const kept = h.drafts.at(-1)!;
+    expect(kept.name).toBe("Ford ambush");
+
+    const g = await open({ kind: "return", saved: saved(kept) });
+    expect(g.el.find("bts-enc-resume")).toBeDefined();
+    expect(g.el.find("bts-enc-name")).toBeUndefined();
+    g.modal.close();
+    expect(g.drafts).toHaveLength(0);
+
+    const u = await open({ kind: "return", saved: saved(kept) });
+    await click(u.el.find("bts-enc-resume-btn"));
+    await click(u.el.find("bts-walk-next"));
+    expect(u.done[0]?.name).toBe("Ford ambush");
+    expect(u.drafts.at(-1)).toBeNull();
+  });
+
+  it("F7 createEncounterBuilder offers a closed build again for the same session only", async () => {
+    const vault = new InMemoryWritableVault(files());
+    const index = await buildNoteIndex(vault);
+    const campaigns = findCampaigns(index);
+    const builder = createEncounterBuilder({
+      app: {} as never,
+      index: () => index,
+      campaigns: () => campaigns,
+      activeCampaign: () => campaigns[0] ?? null,
+      trackerWarning: () => Promise.resolve(undefined),
+      advisor: () => noEncounterAdvisor,
+    });
+    const spy = vi.spyOn(EncounterBuilderModal.prototype, "open");
+    const request = (n: number) => ({
+      campaign: "camp",
+      session: { number: n, name: `Session ${n}` },
+      creatureNames: [],
+    });
+    const modalAt = (i: number) => spy.mock.contexts[i] as EncounterBuilderModal;
+    const first = builder.build(request(1));
+    await settle();
+    const m1 = modalAt(0);
+    const el1 = m1.contentEl as unknown as MockEl;
+    el1.find("bts-enc-add-name")!.enter("Captain");
+    await click(el1.find("bts-enc-add-btn"));
+    m1.close();
+    expect(await first).toBeNull();
+
+    const second = builder.build(request(1));
+    await settle();
+    const el2 = modalAt(1).contentEl as unknown as MockEl;
+    expect(el2.find("bts-enc-resume")).toBeDefined();
+    modalAt(1).close();
+    await second;
+
+    const other = builder.build(request(2));
+    await settle();
+    expect((modalAt(2).contentEl as unknown as MockEl).find("bts-enc-resume")).toBeUndefined();
+    modalAt(2).close();
+    await other;
+    spy.mockRestore();
+  });
+
+  it("F8 resumes with current levels, new characters, and no one who is gone", async () => {
+    const state = named("Old", [
+      { name: "A", level: 2, in: false },
+      { name: "B", level: 2, in: true },
+      { name: "Gone", level: 2, in: true },
+      { name: "Guest", level: 4, in: true, guest: true },
+    ]);
+    const f = files();
+    f["camp/pcs/E.md"] = fm({ "bts-type": "pc", level: 3 });
+    const h = await open({ files: f, saved: saved(state) });
+    await click(h.el.find("bts-enc-resume-btn"));
+    // A is still out, B, C, D, E and the guest are in, Gone is dropped: 5 of 6.
+    expect(h.el.allText()).toContain("Party: 5 of 6 in the fight");
+    expect(h.el.allText()).not.toContain("Gone");
+  });
+
+  it("F10 does not say On target or Lands on target when an XP is unknown", async () => {
+    const h = await open();
+    await add(h, "Captain");
+    await click(byLabel(h.el, "More Captain"));
+    await click(byLabel(h.el, "More Captain")); // 3 x 450 = 1,350, inside the window
+    expect(h.el.find("bts-enc-target")?.allText()).toContain("On target");
+    await add(h, "Mystery");
+    const target = h.el.find("bts-enc-target")?.allText() ?? "";
+    expect(target).toContain("At least 1,350 XP, cannot tell yet");
+    expect(target).not.toContain("On target");
+    expect(h.el.allText()).not.toContain("Lands on target");
+  });
+
+  it("M3 leaves the session link out when the new note is unticked", async () => {
+    const h = await open();
+    await bandits(h);
+    name(h, "Ford ambush");
+    await click(h.el.find("bts-walk-next"));
+    const files = h.el.findAll("bts-walk-file");
+    expect(files.length).toBe(2);
+    const note = files.find((b) => b.allText().includes("encounters/"))!;
+    await click(note.findTag("input")[0]);
+    await click(h.el.find("bts-walk-next"));
+    expect(await h.vault.read(SESSION)).not.toContain("bts-encounters");
+  });
+
+  it("M5 keeps a build that has only a hazard or notes", async () => {
+    const h = await open();
+    await click(h.el.find("bts-enc-add-condition"));
+    h.el.find("bts-enc-condition-name")!.enter("Rotten bridge");
+    h.modal.close();
+    await settle();
+    expect(h.drafts.at(-1)?.conditions[0]?.name).toBe("Rotten bridge");
+  });
+
+  it("M7 warns when two creature notes share a name and says which is used", async () => {
+    const f = files();
+    f["camp/old/Bandit.md"] = fm({ statblock: true, "bts-type": "creature", cr: 1, hp: 30 });
+    const h = await open({ files: f });
+    const text = h.el.find("bts-enc-duplicates")?.allText() ?? "";
+    expect(text).toContain("Bandit");
+    expect(text).toContain("camp/creatures/Bandit.md");
   });
 });

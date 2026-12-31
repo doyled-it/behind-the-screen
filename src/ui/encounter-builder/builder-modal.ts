@@ -7,12 +7,14 @@ import {
   findInCatalog,
   type CatalogCreature,
 } from "../../core/encounter-builder/catalog";
+import { duplicateCreatures } from "../../core/encounter-builder/catalog";
 import { suggestDials, type Dial } from "../../core/encounter-builder/dials";
 import { buildEncounterChangeSet } from "../../core/encounter-builder/output";
 import { readBuild, type BuildRead } from "../../core/encounter-builder/read";
 import {
   emptyState,
   partyFromContext,
+  refreshParty,
   type BuilderState,
 } from "../../core/encounter-builder/state";
 import { samePath, uniquePath } from "../../core/post-session/skeletons";
@@ -23,8 +25,9 @@ import { renderDetails, renderConditions, renderParty } from "./context-view";
 import { renderDials } from "./dials-view";
 import { renderAddForm, renderMonsters } from "./monsters-view";
 import { renderRead, statusText, type ReadParts } from "./read-view";
-import { applyReview } from "./apply-flow";
+import { applyReview, toggleIncluded } from "./apply-flow";
 import {
+  hasContent,
   usable,
   type BuilderModalOptions,
   type BuilderMode,
@@ -45,6 +48,7 @@ export class EncounterBuilderModal extends Modal {
   private missing: string[] = [];
   private step: "edit" | "review" = "edit";
   private review: { set: ChangeSet; included: Set<string> } | null = null;
+  private noticesEl: HTMLElement | null = null;
   private read: BuildRead;
   private undo: { title: string; prev: BuilderState } | null = null;
   private ideas = { busy: false, lines: [] as string[] };
@@ -67,8 +71,7 @@ export class EncounterBuilderModal extends Modal {
       partyFromContext(opts.ctx),
       write ? (defaultPrepSession(opts.ctx)?.path ?? null) : null,
     );
-    this.saved =
-      opts.mode.kind === "write" ? usable(opts.mode.savedDraft, opts.ctx.campaign.id) : null;
+    this.saved = usable(opts.mode.savedDraft ?? null, opts.ctx.campaign.id);
     this.read = readBuild(this.state, this.catalog);
   }
 
@@ -82,8 +85,9 @@ export class EncounterBuilderModal extends Modal {
   override onClose(): void {
     const { mode } = this.opts;
     if (!this.done) {
-      if (mode.kind === "write") void this.persist(mode);
-      else mode.onDone(null);
+      // A saved build still waiting was never touched, so closing leaves it as it is.
+      if (!this.saved) void this.persist(mode);
+      if (mode.kind === "return") mode.onDone(null);
     }
     this.contentEl.empty();
   }
@@ -99,14 +103,26 @@ export class EncounterBuilderModal extends Modal {
   private get nameTaken(): boolean {
     const name = this.state.name.trim();
     if (this.opts.mode.kind !== "return" || name === "") return false;
-    const path = uniquePath(encounterFolder(this.opts.ctx), name, new Set());
-    return samePath(path, this.opts.ctx.allPaths) !== undefined;
+    const folder = encounterFolder(this.opts.ctx);
+    const pathOf = (n: string) => uniquePath(folder, n, new Set());
+    const taken = [
+      ...this.opts.ctx.allPaths,
+      ...(this.opts.takenNames ?? []).filter((n) => n.trim() !== "").map(pathOf),
+    ];
+    return samePath(pathOf(name), taken) !== undefined;
   }
 
-  private async persist(mode: Extract<BuilderMode, { kind: "write" }>): Promise<void> {
-    if (this.state.name.trim() !== "" || this.state.monsters.length > 0) {
-      await mode.onDraft(structuredClone(this.state));
-    }
+  /** Keep the build for the next open, when it has anything in it. */
+  private async persist(mode: BuilderMode): Promise<void> {
+    if (!hasContent(this.state)) return;
+    if (mode.kind === "write") await mode.onDraft(structuredClone(this.state));
+    else mode.onDraft?.(structuredClone(this.state));
+  }
+
+  private clearDraft(): void {
+    const { mode } = this.opts;
+    if (mode.kind === "write") void mode.onDraft(null);
+    else mode.onDraft?.(null);
   }
 
   private show(moveFocus: boolean): void {
@@ -133,13 +149,24 @@ export class EncounterBuilderModal extends Modal {
     });
     const body = shell.createDiv({ cls: "bts-walk-body bts-enc-body" });
     if (onReview) this.renderReviewBody(body);
+    else if (this.saved) this.renderWaiting(body);
     else this.renderEdit(body);
     this.renderFooter(shell);
     if (moveFocus) title.focus();
   }
 
+  /** A saved build is waiting: nothing to edit until the DM picks, so nothing can overwrite it. */
+  private renderWaiting(body: HTMLElement): void {
+    this.parts = null;
+    this.paintRows = null;
+    this.footer = null;
+    this.noticesEl = body.createDiv({ cls: "bts-enc-notices" });
+    this.renderNotices();
+  }
+
   private renderEdit(body: HTMLElement): void {
     const notices = body.createDiv({ cls: "bts-enc-notices" });
+    this.noticesEl = notices;
     const grid = body.createDiv({ cls: "bts-enc-grid" });
 
     const side = grid.createDiv({
@@ -189,11 +216,16 @@ export class EncounterBuilderModal extends Modal {
   }
 
   private renderNotices(): void {
-    const el = this.parts?.notices;
+    const el = this.noticesEl;
     if (!el) return;
+    const duplicates = duplicateCreatures(this.catalog).map(
+      (d) =>
+        `Two creature notes are named ${d.name}. The builder uses ${d.used}, not ${d.others.join(", ")}.`,
+    );
     renderNotices(el, {
       tracker: this.opts.trackerWarning,
       missing: this.missing,
+      duplicates,
       saved: this.saved,
       resume: (saved) => this.resume(saved),
       discard: () => this.discard(),
@@ -202,6 +234,8 @@ export class EncounterBuilderModal extends Modal {
 
   private resume(saved: BuilderState): void {
     const next = structuredClone(saved);
+    // Levels and who is in the campaign come from the notes now. Ticks and guests stay.
+    next.party = refreshParty(next.party, partyFromContext(this.opts.ctx));
     if (
       next.sessionPath !== null &&
       !this.opts.ctx.sessions.some((s) => s.path === next.sessionPath)
@@ -221,8 +255,8 @@ export class EncounterBuilderModal extends Modal {
 
   private discard(): void {
     this.saved = null;
-    if (this.opts.mode.kind === "write") void this.opts.mode.onDraft(null);
-    this.renderNotices();
+    this.clearDraft();
+    this.show(false);
     this.addInput?.focus();
   }
 
@@ -327,8 +361,7 @@ export class EncounterBuilderModal extends Modal {
     const review = this.review;
     if (!review) return;
     renderReview(body, review.set, review.included, (path, on) => {
-      if (on) review.included.add(path);
-      else review.included.delete(path);
+      toggleIncluded(review, path, on, this.state.sessionPath);
       this.show(false);
     });
   }
@@ -350,6 +383,7 @@ export class EncounterBuilderModal extends Modal {
     }
     const cancel = foot.createEl("button", { cls: "bts-walk-cancel", text: "Cancel" });
     cancel.addEventListener("click", () => this.close());
+    if (this.saved) return;
     foot.createDiv({ cls: "bts-walk-spacer" });
     const hint = foot.createDiv({
       cls: "bts-enc-footer-hint",
@@ -380,6 +414,7 @@ export class EncounterBuilderModal extends Modal {
     const { mode } = this.opts;
     if (mode.kind === "return") {
       this.done = true;
+      mode.onDraft?.(null);
       const spec = specOf(this.state);
       spec.name = spec.name.trim();
       mode.onDone(spec);

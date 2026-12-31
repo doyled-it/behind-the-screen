@@ -12,6 +12,7 @@ import { readBuild } from "../../src/core/encounter-builder/read";
 import {
   emptyState,
   partyFromContext,
+  refreshParty,
   wholeCount,
   type BuilderState,
   type PartyPick,
@@ -225,5 +226,27 @@ describe("M8 an estimate with no CR keeps its reason", () => {
     const [c] = creatureCatalog([entry], camp, [camp]);
     expect(c?.estimate).toBeDefined();
     expect(c?.estimate?.cr).toBeUndefined();
+  });
+});
+
+describe("F8 refreshParty", () => {
+  it("takes current levels, adds new characters ticked, drops the gone, keeps ticks and guests", () => {
+    const saved: PartyPick[] = [
+      { name: "A", level: 2, in: false },
+      { name: "B", level: 2, in: true },
+      { name: "Gone", level: 2, in: true },
+      { name: "Guest", level: 4, in: false, guest: true },
+    ];
+    const current: PartyPick[] = [
+      { name: "A", level: 3, in: true },
+      { name: "b", level: 3, in: true },
+      { name: "New", level: 1, in: true },
+    ];
+    expect(refreshParty(saved, current)).toEqual([
+      { name: "A", level: 3, in: false },
+      { name: "b", level: 3, in: true },
+      { name: "New", level: 1, in: true },
+      { name: "Guest", level: 4, in: false, guest: true },
+    ]);
   });
 });

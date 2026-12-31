@@ -6,6 +6,7 @@ import { readBuild } from "./read";
 import {
   wholeCount,
   emptyState,
+  refreshParty,
   type BuilderState,
   type Condition,
   type MonsterLine,
@@ -66,7 +67,7 @@ function asMeta(value: unknown): BuildMeta | undefined {
  */
 export function stateFromSpec(spec: EncounterSpec, party: PartyPick[]): BuilderState {
   const meta = asMeta(spec.build);
-  const state = emptyState(meta ? meta.party.map((p) => ({ ...p })) : party, null);
+  const state = emptyState(meta ? refreshParty(meta.party, party) : party, null);
   state.name = spec.name;
   state.notes = spec.notes ?? "";
   state.monsters = spec.creatures.map((c) => {

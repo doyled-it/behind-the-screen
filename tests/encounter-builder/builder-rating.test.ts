@@ -38,7 +38,7 @@ describe("specOf and rateSpec", () => {
   it("gives the same totals as readBuild", () => {
     // Captain 450 + 4 x 25 + Homebrew 200 + Wyrm in lair 2300 = 3050 creature XP.
     const read = readBuild(state, catalog);
-    const rating = rateSpec(specOf(state), [], catalog);
+    const rating = rateSpec(specOf(state), party, catalog);
     expect(read.rating.creatureXp).toBe(3050);
     expect(rating.xp).toBe(read.rating.creatureXp);
     expect(rating.difficulty).toBe(noteKeys(read).difficulty);
@@ -53,14 +53,14 @@ describe("specOf and rateSpec", () => {
   });
 
   it("says each estimated creature is not published", () => {
-    const rating = rateSpec(specOf(state), [], catalog);
+    const rating = rateSpec(specOf(state), party, catalog);
     expect(rating.warnings.filter((w) => /Homebrew.*not published/.test(w))).toHaveLength(1);
   });
 });
 
 describe("stateFromSpec", () => {
   it("restores party, hazards and per-line settings from the build meta", () => {
-    const back = stateFromSpec(specOf(state), []);
+    const back = stateFromSpec(specOf(state), party);
     expect(back.party).toEqual(party);
     expect(back.conditions).toEqual(state.conditions);
     expect(back.monsters).toEqual(state.monsters);
@@ -69,7 +69,7 @@ describe("stateFromSpec", () => {
   it("takes names and counts from the creatures, so an edited count counts", () => {
     const spec = specOf(state);
     spec.creatures = [{ name: "bandit", count: 6 }];
-    const back = stateFromSpec(spec, []);
+    const back = stateFromSpec(spec, party);
     expect(back.monsters).toEqual([{ name: "bandit", count: 6, hp: 14 }]);
   });
 

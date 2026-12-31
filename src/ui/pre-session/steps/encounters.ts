@@ -147,6 +147,7 @@ export const renderEncounters: PrepStepRender = (el, env) => {
               campaign: env.ctx.campaign.name,
               session: { number: env.session?.number ?? 0, name: env.session?.name ?? "" },
               creatureNames,
+              takenNames: added.map((a) => a.name).filter((n) => n.trim() !== ""),
             })
             .then((spec) => {
               if (!spec) return;

@@ -22,7 +22,14 @@ export type BuilderMode =
       onDraft(s: BuilderState | null): Promise<void>;
       onApplied(j: Journal): Promise<void>;
     }
-  | { kind: "return"; onDone(spec: EncounterSpec | null): void };
+  | {
+      kind: "return";
+      onDone(spec: EncounterSpec | null): void;
+      /** A build kept in memory from an earlier open of this walkthrough step. */
+      savedDraft?: SavedBuild | null;
+      /** Keep a closed build, or clear it with null once it is used. */
+      onDraft?(s: BuilderState | null): void;
+    };
 
 export interface BuilderModalOptions {
   app: App;
@@ -31,6 +38,8 @@ export interface BuilderModalOptions {
   campaigns: Campaign[];
   mode: BuilderMode;
   trackerWarning?: string;
+  /** Names of new encounters already in the pre-session step, which this one cannot reuse. */
+  takenNames?: string[];
   advisor: EncounterAdvisor;
 }
 
@@ -40,4 +49,16 @@ export function usable(saved: SavedBuild | null, campaignId: string): BuilderSta
   if (!saved || saved.campaignId !== campaignId || !s) return null;
   const ok = [s.party, s.monsters, s.conditions].every(Array.isArray);
   return ok && typeof s.name === "string" ? s : null;
+}
+
+/** Whether a build has anything worth keeping. */
+export function hasContent(s: BuilderState): boolean {
+  return (
+    s.name.trim() !== "" ||
+    s.notes.trim() !== "" ||
+    s.monsters.length > 0 ||
+    s.conditions.some(
+      (c) => c.name.trim() !== "" || (c.text ?? "").trim() !== "" || c.xp !== undefined,
+    )
+  );
 }

@@ -49,3 +49,22 @@ export async function applyReview(
     return "error";
   }
 }
+
+/**
+ * Tick or untick a file in the review. The new note and the session link go together: leaving the
+ * note out leaves the link out, so nothing points at a note that is not written.
+ */
+export function toggleIncluded(
+  review: Review,
+  path: string,
+  on: boolean,
+  sessionPath: string | null,
+): void {
+  const created = review.set.changes.find((c) => c.kind === "create")?.path;
+  const paths = path === created && sessionPath !== null ? [path, sessionPath] : [path];
+  for (const p of paths) {
+    if (!review.set.changes.some((c) => c.path === p)) continue;
+    if (on) review.included.add(p);
+    else review.included.delete(p);
+  }
+}

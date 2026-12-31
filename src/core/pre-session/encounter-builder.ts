@@ -32,6 +32,8 @@ export interface BuildRequest {
   session: { number: number; name: string };
   /** Names of the creature notes the DM could pick from. */
   creatureNames: string[];
+  /** Names of the new encounters already in this step. A build cannot reuse one of them. */
+  takenNames?: string[];
 }
 
 /**

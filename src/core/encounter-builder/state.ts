@@ -102,3 +102,18 @@ export function partyFromContext(ctx: CampaignContext): PartyPick[] {
       .map((pc) => ({ name: pc.name, level: pc.fm["level"] })),
   );
 }
+
+/**
+ * A saved party brought up to date: levels come from the campaign now, characters who joined are
+ * ticked, those who are gone (or dead, or retired) are dropped, and the DM's ticks and guests stay.
+ */
+export function refreshParty(
+  saved: readonly PartyPick[],
+  current: readonly PartyPick[],
+): PartyPick[] {
+  const key = (name: string) => name.trim().toLowerCase();
+  const before = new Map(saved.filter((p) => p.guest !== true).map((p) => [key(p.name), p]));
+  const out: PartyPick[] = current.map((c) => ({ ...c, in: before.get(key(c.name))?.in ?? true }));
+  for (const g of saved) if (g.guest === true) out.push({ ...g });
+  return out;
+}
