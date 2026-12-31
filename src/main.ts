@@ -9,6 +9,7 @@ import { INITIATIVE_TRACKER_SETTINGS_PATH } from "./core/validator";
 import { buildContext } from "./core/post-session/context";
 import type { Draft } from "./core/post-session/draft";
 import { noModelProvider, type DraftProvider } from "./core/post-session/draft-provider";
+import { applyImportPlan, planStrongStartImport } from "./core/import/strong-start";
 import type { PrepDraft } from "./core/pre-session/draft";
 import {
   manualEncounterBuilder,
@@ -17,9 +18,13 @@ import {
 import { CampaignSuggestModal } from "./ui/campaign-modal";
 import { EncounterBuilderModal, type SavedBuild } from "./ui/encounter-builder/builder-modal";
 import { createEncounterBuilder } from "./ui/encounter-builder/encounter-builder";
-import { indexFromMetadataCache } from "./ui/obsidian-vault-adapter";
+import {
+  indexFromMetadataCache,
+  ObsidianWritableVault as ImportVault,
+} from "./ui/obsidian-vault-adapter";
 import { ObsidianWritableVault } from "./ui/post-session/obsidian-writable-vault";
 import { WalkthroughModal } from "./ui/post-session/walkthrough-modal";
+import { StrongStartImportModal } from "./ui/strong-start-import-modal";
 import { PrepModal } from "./ui/pre-session/prep-modal";
 import { renderStatus } from "./ui/status-bar";
 
@@ -70,6 +75,11 @@ export default class BehindTheScreenPlugin extends Plugin {
       callback: () => this.openSelector(),
     });
 
+    this.addCommand({
+      id: "import-strong-start",
+      name: "Import from Strong Start",
+      callback: () => void this.openStrongStartImport(),
+    });
     this.addCommand({
       id: "post-session",
       name: "Run post-session walkthrough",
@@ -171,6 +181,21 @@ export default class BehindTheScreenPlugin extends Plugin {
         (campaign) => this.selectCampaign(campaign),
       ).open();
     }
+  }
+
+  /** Plan the import (a dry run), show the report, and write only when the user confirms. */
+  async openStrongStartImport(): Promise<void> {
+    const vault = new ImportVault(this.app);
+    const plan = await planStrongStartImport(vault);
+    if (plan.notes.length === 0) {
+      new Notice("No Strong Start notes found");
+      return;
+    }
+    new StrongStartImportModal(this.app, plan, async () => {
+      const result = await applyImportPlan(vault, plan);
+      this.refresh();
+      return result;
+    }).open();
   }
 
   async selectCampaign(campaign: Campaign): Promise<void> {

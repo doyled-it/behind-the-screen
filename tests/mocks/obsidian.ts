@@ -107,6 +107,10 @@ export class MockEl {
   setText(text: string): void {
     this.textContent = text;
   }
+  remove(): void {
+    if (this.parent) this.parent.children = this.parent.children.filter((c) => c !== this);
+    this.parent = null;
+  }
   empty(): void {
     this.children.forEach((c) => (c.parent = null));
     this.children = [];
@@ -116,6 +120,7 @@ export class MockEl {
     this.listeners.set(type, [...(this.listeners.get(type) ?? []), handler]);
   }
   dispatch(type: string, event: unknown = {}): void {
+    if (type === "click" && this.disabled) return;
     (this.listeners.get(type) ?? []).forEach((h) => h(event));
   }
   createEl(tag: string, options: ElOptions = {}): MockEl {
@@ -378,13 +383,15 @@ export class Modal {
   open(): void {
     this.opened = true;
     openedModals.push(this);
-    (this as unknown as { onOpen?(): void }).onOpen?.();
+    this.onOpen();
   }
   close(): void {
     if (!this.opened) return;
     this.opened = false;
-    (this as unknown as { onClose?(): void }).onClose?.();
+    this.onClose();
   }
+  onOpen(): void {}
+  onClose(): void {}
 }
 
 export const openedModals: Modal[] = [];
@@ -462,21 +469,9 @@ export class MockApp {
       this.folders.add(path);
       return Promise.resolve();
     },
-    modify: (file: TFile, text: string): Promise<void> => {
-      const entry = this.files[file.path];
-      if (entry) entry.text = text;
-      return Promise.resolve();
-    },
     trash: (file: TFile, _system: boolean): Promise<void> => {
       delete this.files[file.path];
       return Promise.resolve();
-    },
-    read: (file: TFile): Promise<string> => Promise.resolve(this.files[file.path]?.text ?? ""),
-    process: (file: TFile, fn: (data: string) => string): Promise<string> => {
-      const entry = this.files[file.path];
-      if (!entry) return Promise.reject(new Error(`No such file: ${file.path}`));
-      entry.text = fn(entry.text ?? "");
-      return Promise.resolve(entry.text);
     },
     getMarkdownFiles: (): TFile[] =>
       Object.keys(this.files)
@@ -488,6 +483,19 @@ export class MockApp {
     },
     cachedRead: (file: TFile): Promise<string> =>
       Promise.resolve(this.files[file.path]?.text ?? ""),
+    read: (file: TFile): Promise<string> => Promise.resolve(this.files[file.path]?.text ?? ""),
+    modify: (file: TFile, data: string): Promise<void> => {
+      const entry = this.files[file.path];
+      if (!entry) return Promise.reject(new Error(`No such file: ${file.path}`));
+      entry.text = data;
+      return Promise.resolve();
+    },
+    process: (file: TFile, fn: (data: string) => string): Promise<string> => {
+      const entry = this.files[file.path];
+      if (!entry) return Promise.reject(new Error(`No such file: ${file.path}`));
+      entry.text = fn(entry.text ?? "");
+      return Promise.resolve(entry.text);
+    },
     on: (name: string, cb: Handler) => this.on(`vault:${name}`, cb),
   };
 
