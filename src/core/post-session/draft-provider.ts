@@ -23,6 +23,8 @@ export interface DraftRequest {
 export interface DraftProvider {
   /** `"none"` for the built-in provider. */
   readonly id: string;
+  /** True when the provider tells the DM about a cancelled or failed draft itself. */
+  readonly reportsOwnOutcome?: true;
   isAvailable(): boolean;
   draft(request: DraftRequest, signal?: AbortSignal): Promise<string | null>;
 }

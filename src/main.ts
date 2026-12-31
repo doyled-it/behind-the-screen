@@ -15,6 +15,7 @@ import { indexFromMetadataCache } from "./ui/obsidian-vault-adapter";
 import { ObsidianWritableVault } from "./ui/post-session/obsidian-writable-vault";
 import { WalkthroughModal } from "./ui/post-session/walkthrough-modal";
 import { PrepModal } from "./ui/pre-session/prep-modal";
+import { registerAi } from "./ui/ai/register";
 import { renderStatus } from "./ui/status-bar";
 
 export interface BehindTheScreenSettings {
@@ -41,7 +42,7 @@ export default class BehindTheScreenPlugin extends Plugin {
   override settings: BehindTheScreenSettings = { ...DEFAULT_SETTINGS };
   campaigns: Campaign[] = [];
   private statusEl: HTMLElement | null = null;
-  /** Who drafts text in the post-session walkthrough. The AI issue replaces this. */
+  /** Who drafts text in the walkthroughs. Optional AI replaces this when the DM turns it on. */
   draftProvider: DraftProvider = noModelProvider;
   /** Who builds encounters in the pre-session walkthrough. The builder issue replaces this. */
   encounterBuilder: EncounterBuilder = manualEncounterBuilder;
@@ -94,6 +95,8 @@ export default class BehindTheScreenPlugin extends Plugin {
     this.registerEvent(this.app.metadataCache.on("deleted", refresh));
     this.registerEvent(this.app.vault.on("rename", refresh));
     this.app.workspace.onLayoutReady(() => this.refresh());
+
+    registerAi(this);
   }
 
   async loadSettings(): Promise<void> {
