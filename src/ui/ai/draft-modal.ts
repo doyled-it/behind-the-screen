@@ -84,6 +84,9 @@ class DraftModal extends Modal {
     });
     const pre = el.createEl("pre", { cls: "bts-ai-preview" });
     pre.setText(this.o.preview);
+    // It scrolls, so a keyboard user needs to be able to focus it to read all of it.
+    pre.setAttribute("tabindex", "0");
+    pre.setAttribute("aria-label", "What will be sent");
     const row = el.createDiv({ cls: "bts-ai-buttons" });
     this.button(row, "Send", ["bts-ai-send", "mod-cta"], "send", () => this.startSend());
     this.button(row, "Cancel", ["bts-ai-cancel"], "x", () => this.choose(null));

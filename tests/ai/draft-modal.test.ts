@@ -39,6 +39,13 @@ describe("draft modal", () => {
     expect(send).toHaveBeenCalledTimes(1);
   });
 
+  it("lets the keyboard reach the preview so all of it can be read", () => {
+    const { el } = open();
+    const pre = el.find("bts-ai-preview");
+    expect(pre?.getAttribute("tabindex")).toBe("0");
+    expect(pre?.getAttribute("aria-label")).toBe("What will be sent");
+  });
+
   it("does not call the provider after Cancel", async () => {
     const { handle, send, el } = open();
     el.find("bts-ai-cancel")?.click();
