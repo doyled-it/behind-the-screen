@@ -38,7 +38,7 @@ describe("the SRD dataset", () => {
 describe("golden creatures: published CR against the out-of-sample estimate", () => {
   // [name, published CR, accepted distance in ladder steps]. One step is the width between
   // neighbouring CRs (0, 1/8, 1/4, 1/2, 1, 2, ...). Most are within 1; the ones given 2 are
-  // the giants and dragons, where the SRD has few creatures per CR to fit from.
+  // a fire giant, a vampire and the lich and ancient dragon, where the SRD has few creatures per CR.
   const golden: [string, number, number][] = [
     ["Rat", 0, 0],
     ["Zombie", 0.25, 0],
@@ -62,15 +62,15 @@ describe("golden creatures: published CR against the out-of-sample estimate", ()
     ["Cloud Giant", 9, 1],
     ["Fire Giant", 9, 2],
     ["Aboleth", 10, 0],
-    ["Roc", 11, 2],
+    ["Roc", 11, 1],
     ["Archmage", 12, 1],
     ["Vampire", 13, 2],
     ["Storm Giant", 13, 1],
     ["Purple Worm", 15, 0],
-    ["Adult Red Dragon", 17, 2],
-    ["Pit Fiend", 20, 0],
-    ["Lich", 21, 1],
-    ["Ancient Red Dragon", 24, 1],
+    ["Adult Red Dragon", 17, 1],
+    ["Pit Fiend", 20, 1],
+    ["Lich", 21, 2],
+    ["Ancient Red Dragon", 24, 2],
     ["Tarrasque", 30, 0],
   ];
 

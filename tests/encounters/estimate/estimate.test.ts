@@ -4,7 +4,7 @@ import { parseNote } from "../../../src/core/frontmatter";
 import { buildNoteIndex } from "../../../src/core/note-index";
 import { rateEncounter } from "../../../src/core/encounters/rate";
 import { creatureWithEstimate, estimateHomebrewCr } from "../../../src/core/encounters/estimate";
-import { CR_LADDER, hit, valueAt } from "../../../src/core/encounters/estimate/curves";
+import { CR_LADDER, hit, invert, valueAt } from "../../../src/core/encounters/estimate/curves";
 import { TABLES } from "../../../src/core/encounters/estimate/tables";
 import { InMemoryVault } from "../../helpers/in-memory-vault";
 
@@ -131,5 +131,51 @@ describe("creatureWithEstimate and the encounter engine", () => {
     const driver = r.drivers.find((d) => d.id === "estimated-cr");
     expect(driver?.reason).toMatch(/Estimated, not published/);
     expect(r.complete).toBe(true);
+  });
+});
+
+describe("the shipped tables invert without jumps", () => {
+  it.each(["hp", "dpr"] as const)(
+    "%s: a small change in value moves the CR a small amount",
+    (key) => {
+      let prev = invert(TABLES[key], 1, true);
+      // Up to the table's top value; above a flat top the answer is 30 by design.
+      for (let v = 1.05; v < (TABLES[key][CR_LADDER.length - 1] ?? 0); v += 0.05) {
+        const cr = invert(TABLES[key], v, true);
+        expect(cr - prev).toBeGreaterThanOrEqual(0);
+        expect(cr - prev).toBeLessThan(0.5);
+        prev = cr;
+      }
+    },
+  );
+});
+
+describe("hostile numbers", () => {
+  const attack = {
+    name: "Bite",
+    desc: "Melee Weapon Attack: +5 to hit, reach 5 ft. Hit: 10 piercing damage.",
+  };
+  it("a legendary action with cost 0 or a huge number of uses finishes quickly", () => {
+    const start = Date.now();
+    const e = estimateHomebrewCr({
+      hp: 100,
+      ac: 15,
+      actions: [attack],
+      legendary_actions: [
+        { name: "", desc: "Legendary Action Uses: 99999." },
+        { ...attack, name: "Slam (Costs 0 Actions)" },
+        ...Array.from({ length: 8 }, (_, i) => ({
+          ...attack,
+          name: `Hit ${i} (Costs ${(i % 3) + 1} Actions)`,
+        })),
+      ],
+    });
+    expect(e.cr).toBeDefined();
+    expect(e.assumptions.join(" ")).toMatch(/counted 20/);
+    expect(Date.now() - start).toBeLessThan(1000);
+  });
+  it("hit points too large to hold are rated at the top, not at zero", () => {
+    const e = estimateHomebrewCr({ hp: 1e308, ac: 1e308, actions: [attack] });
+    expect(e.defensiveCr).toBe(30);
   });
 });

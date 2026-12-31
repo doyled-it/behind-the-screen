@@ -362,3 +362,24 @@ describe("multiattack that names more attacks than the stat block lists", () => 
     expect(plan.assumptions).toEqual([]);
   });
 });
+
+describe("legendary actions with an odd cost", () => {
+  const slam = (name: string) => ({
+    name,
+    desc: "Melee Weapon Attack: +5 to hit, reach 5 ft. Hit: 10 bludgeoning damage.",
+  });
+  it("treats a cost of 0 as 1 and does not recurse forever", () => {
+    const r = legendaryDamage(
+      [{ name: "", desc: "Legendary Action Uses: 3." }, slam("Slam (Costs 0 Actions)")],
+      [],
+    );
+    expect(r.perRound).toBe(30);
+  });
+  it("treats a huge cost as unaffordable", () => {
+    const r = legendaryDamage(
+      [{ name: "", desc: "Legendary Action Uses: 3." }, slam("Slam (Costs 99 Actions)")],
+      [],
+    );
+    expect(r.perRound).toBe(0);
+  });
+});

@@ -110,7 +110,7 @@ writeFileSync(
   JSON.stringify(
     {
       source:
-        "System Reference Document 5.2.1, CC-BY-4.0. Numbers read from its stat blocks; no prose.",
+        "System Reference Document 5.2.1, CC-BY-4.0. Numbers read from its stat blocks, plus our own notes; no SRD description text.",
       records: records.map((r) => ({
         ...r,
         actionTypes: actionTypes.get(r.name),

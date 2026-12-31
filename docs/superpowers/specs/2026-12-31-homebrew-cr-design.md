@@ -19,7 +19,7 @@ The route is original work from CC-BY data, as the brief allows:
 3. Derive per-CR expectations (HP, AC, attack bonus, save DC, damage per round) as the median of each feature per CR, made monotone by pooled adjacent violators, with missing CRs interpolated in log space. The generated tables live in `src/core/encounters/estimate/tables.ts` with the SRD attribution.
 4. Report accuracy honestly: in sample, and leave-one-out (each creature estimated from tables fitted without it). Both are recorded in the PR and in `docs/research/2026-12-31-homebrew-cr-evidence.md`.
 
-The committed dataset holds numbers only (name, CR, AC, HP, defenses, parsed damage figures), not SRD prose. The scripts regenerate it from the PDF. Attribution is the SRD 5.2.1 statement already used in `srd.ts`, repeated in `tables.ts`, the evidence doc and `docs/encounter-rules.md`.
+The committed dataset holds numbers (name, CR, AC, HP, defenses, parsed damage figures) and our own short notes, and no SRD description text. The scripts regenerate it from the PDF. Attribution is the SRD 5.2.1 statement already used in `srd.ts`, repeated in `tables.ts`, the evidence doc and `docs/encounter-rules.md`.
 
 Limits of this route, stated up front: the SRD is 330 creatures, thin above CR 17 (CR 18, 25 to 29 have no or one block, so those tables are interpolated), and its authors did not design by this method. So the estimate describes "what an SRD creature of this strength looks like", which is the bar a homebrew creature is usually held to, not a restatement of the DMG.
 
@@ -95,8 +95,9 @@ Concessions: casters are under-valued, and CR above 17 rests on interpolation. B
 Full record: [evidence](../../research/2026-12-31-homebrew-cr-evidence.md).
 
 - Route: original fit from the SRD 5.2.1's 330 stat blocks. The SRD has no creation table, so no DMG number is used.
-- Out of sample (leave one out): 58% exact, 89% within one CR step, 96% within two, 98% within three. Mean error 0.59 steps, bias +0.20.
+- Out of sample (leave one out): 58% exact, 91% within one CR step, 97% within two, 98% within three. Mean error 0.57 steps, bias +0.12.
 - Golden table: 32 SRD creatures from CR 0 to 30, each within its stated tolerance (0 to 2 steps). Tolerances were set after seeing the result.
 - Known misses (pinned in tests): Balor, Mummy Lord, Hydra, Kraken, all at least 3 steps low, because prose-only features are not valued.
 - Lair figure: weak, shown as a separate `lairCr` only, floored at `cr`.
-- Tests: 133 estimate tests in 8 files, 411 in the suite. Lint, typecheck, build and format check clean.
+- Tests: 143 estimate tests in 8 files, 421 in the suite. Lint, typecheck, build and format check clean.
+- Gate R (Opus 4.8): three important findings fixed (flat-table `invert`, flat-top clamp, cost-0 legendary recursion). See the evidence doc.

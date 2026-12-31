@@ -9,7 +9,7 @@ This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1
 The SRD 5.2.1 has no table of monster statistics by challenge rating. It has XP by CR, proficiency bonus by CR and 330 stat blocks. The classic creation table lives only in the Dungeon Master's Guide, so it is not used and no number in this change comes from it. The route is original work from CC-BY data: per-CR expectations are fitted from the SRD's own stat blocks.
 
 - Extraction: `scripts/srd-fit/extract.py` and `structure.py` read the SRD PDF (pages 257 to 364) into structured stat blocks. The PDF is not committed.
-- Numbers: `docs/research/data/srd-5.2.1-numbers.json` holds the numbers read from each stat block (hit points, armor class, damage per round, attack bonus, save DC, damage types) and no SRD prose.
+- Numbers: `docs/research/data/srd-5.2.1-numbers.json` holds the numbers read from each stat block (hit points, armor class, damage per round, attack bonus, save DC, damage types), our own short notes (assumptions, what was not counted) and action names. It holds no SRD description text.
 - Fit: `scripts/srd-fit/fit.ts` writes `src/core/encounters/estimate/tables.ts`. Per CR it takes the median of each number, makes the medians non-decreasing by pool-adjacent-violators weighted by creature count, and interpolates CRs with no creature (log space for hit points and damage, linear for the rest).
 
 ## Fitted tables (330 SRD stat blocks)
@@ -59,14 +59,14 @@ Each of the 330 creatures is estimated with tables fitted without it (leave one 
 
 | Distance from published CR | Creatures | Share |
 |---|---|---|
-| Exact | 193 | 58% |
-| Within 1 ladder step | 294 | 89% |
-| Within 2 steps | 316 | 96% |
+| Exact | 191 | 58% |
+| Within 1 ladder step | 301 | 91% |
+| Within 2 steps | 320 | 97% |
 | Within 3 steps | 323 | 98% |
 
-Mean error 0.59 ladder steps. Bias +0.20 steps, so the estimate runs slightly high. One step is the width between neighbouring CRs (0, 1/8, 1/4, 1/2, 1, 2 and so on). In sample the figures are 195 exact and 294 within one step, so the fit is not memorising.
+Mean error 0.57 ladder steps. Bias +0.12 steps, so the estimate runs slightly high. One step is the width between neighbouring CRs (0, 1/8, 1/4, 1/2, 1, 2 and so on). In sample the figures are 195 exact, 298 within one step and mean 0.56, so the fit is not memorising.
 
-The tolerances in the golden table were set after seeing the out-of-sample result. They record what the method does and are not an independent target. The full-dataset thresholds in `golden.test.ts` (at least 85% within one step, at least 95% within three, mean error under 0.75) sit a little under the measured values.
+The tolerances in the golden table were set after seeing the out-of-sample result. They record what the method does and are not an independent target. The full-dataset thresholds in `golden.test.ts` (at least 85% within one step, at least 95% within three, mean error under 0.75, bias under 0.4) sit a little under the measured values.
 
 ## Golden table
 
@@ -91,20 +91,20 @@ Published CR against the out-of-sample estimate for 32 SRD creatures from CR 0 t
 | Mage | 6 | 6 | 4.2 | 7.3 | 0 | 0 |
 | Young White Dragon | 6 | 6 | 8.1 | 4.9 | 0 | 0 |
 | Wyvern | 6 | 7 | 5.3 | 7.7 | 1 | 1 |
-| Stone Giant | 7 | 8 | 8.2 | 8.3 | 1 | 1 |
-| Frost Giant | 8 | 9 | 8.1 | 10.2 | 1 | 1 |
-| Cloud Giant | 9 | 10 | 8.8 | 11.3 | 1 | 1 |
+| Stone Giant | 7 | 8 | 8.2 | 8.2 | 1 | 1 |
+| Frost Giant | 8 | 9 | 8.1 | 9.5 | 1 | 1 |
+| Cloud Giant | 9 | 10 | 8.9 | 11.3 | 1 | 1 |
 | Fire Giant | 9 | 11 | 10.5 | 11.4 | 2 | 2 |
-| Aboleth | 10 | 10 | 8.9 | 10.7 | 0 | 0 |
-| Roc | 11 | 13 | 14.3 | 11.2 | 2 | 2 |
-| Archmage | 12 | 11 | 9.6 | 12.1 | 1 | 1 |
+| Aboleth | 10 | 10 | 8.9 | 10.5 | 0 | 0 |
+| Roc | 11 | 12 | 13.7 | 11.2 | 1 | 1 |
+| Archmage | 12 | 11 | 9.6 | 12.5 | 1 | 1 |
 | Vampire | 13 | 11 | 9.8 | 11.8 | 2 | 2 |
-| Storm Giant | 13 | 14 | 14.5 | 13.2 | 1 | 1 |
+| Storm Giant | 13 | 14 | 14.0 | 13.2 | 1 | 1 |
 | Purple Worm | 15 | 15 | 16.4 | 13.3 | 0 | 0 |
-| Adult Red Dragon | 17 | 19 | 18.4 | 19.2 | 2 | 2 |
-| Pit Fiend | 20 | 20 | 21.6 | 19.2 | 0 | 0 |
-| Lich | 21 | 20 | 20.3 | 19.1 | 1 | 1 |
-| Ancient Red Dragon | 24 | 23 | 23.9 | 21.4 | 1 | 1 |
+| Adult Red Dragon | 17 | 18 | 18.4 | 18.1 | 1 | 1 |
+| Pit Fiend | 20 | 19 | 21.6 | 17.4 | 1 | 1 |
+| Lich | 21 | 19 | 20.3 | 16.7 | 2 | 2 |
+| Ancient Red Dragon | 24 | 22 | 23.9 | 20.8 | 2 | 2 |
 | Tarrasque | 30 | 30 | 30.0 | 30.0 | 0 | 0 |
 
 ## Largest misses
@@ -118,19 +118,19 @@ Published CR against the out-of-sample estimate for 32 SRD creatures from CR 0 t
 | Mummy Lord | 15 | 11 | 4 |
 | Planetar | 16 | 12 | 4 |
 | Stone Golem | 10 | 14 | 4 |
-| Adult Green Dragon | 15 | 18 | 3 |
-| Dragon Turtle | 17 | 20 | 3 |
 | Horned Devil | 11 | 14 | 3 |
 | Hydra | 8 | 5 | 3 |
-| Marilith | 16 | 13 | 3 |
+| Sphinx of Valor | 17 | 14 | 3 |
+| Air Elemental | 5 | 7 | 2 |
+| Ancient Red Dragon | 24 | 22 | 2 |
 
-Four of these are pinned in `golden.test.ts` as known misses: Balor, Mummy Lord, Hydra and Kraken. The estimate counts the attacks and saves it can read. It does not value features that the stat block only describes in prose. Balor (death throes, teleport, fire aura), Mummy Lord and Kraken (spellcasting, legendary resistance) are low for that reason, and the Hydra attacks once per head, which the parser cannot read. Each of these shows up in the estimate's own `not-counted` and `assumption` items. The overshoots (Ancient Bronze Dragon, Stone Golem, Young Gold Dragon, Adult Green Dragon, Horned Devil, Dragon Turtle) have no single cause that this work established; the fitted damage table is flat or thin at those CRs.
+Four of these are pinned in `golden.test.ts` as known misses: Balor, Mummy Lord, Hydra and Kraken. The estimate counts the attacks and saves it can read. It does not value features that the stat block only describes in prose. Balor (death throes, teleport, fire aura), Mummy Lord and Kraken (spellcasting, legendary resistance) are low for that reason, and the Hydra attacks once per head, which the parser cannot read. Each of these shows up in the estimate's own `not-counted` and `assumption` items. The overshoots (Stone Golem, Ancient Bronze Dragon, the young dragons) have no single cause that this work established; the fitted damage table is flat or thin at those CRs.
 
 ## Lair
 
 The SRD gives a lair XP for 27 creatures, and each is exactly one CR step above its normal CR. The estimate reports a separate `lairCr`, built from the extra legendary action use ("3 (4 in Lair)") and the best lair action, and never folds it into `cr`. A failing test on the Ancient Black Dragon showed the lair figure dipping below the normal CR through the accuracy adjustment, so `lairCr` is floored at `cr`.
 
-The lair figure is weak. It adds one step for 3 of the 27, no step for 18, has no lair information for 3 (Kraken, Lich, Mummy Lord, whose lair text the SRD does not give) and jumps four or five steps for 3 (the Ancient Gold, Red and Silver Dragons, where the damage table is flat). Its distance from the published lair CR is 0 for 3, 1 for 14, 2 for 4 and 3 for 3 of 24. Treat it as a note beside the CR, not a rating.
+The lair figure is weak. It adds nothing for 14 of the 27, one step for 6, two for 1, and has no lair information for 3 (Kraken, Lich, Mummy Lord, whose lair text the SRD does not give). It jumps five steps for 3 (the Ancient Gold, Red and Silver Dragons) because their damage with a lair passes 165 a round, the top of the fitted table, which reads as CR 30. Its distance from the published lair CR is 0 for 7, 1 for 10, 2 for 3, 3 for 3 and 4 for 1 of 24. Treat it as a note beside the CR, not a rating.
 
 ## Hand-checked arithmetic
 
@@ -138,15 +138,25 @@ The lair figure is weak. It adds one step for 3 of the 27, no step for 18, has n
 
 ## Tests and checks
 
-Estimate tests: 133 in 8 files (curves 7, damage 30, estimate 13, features 7, fit 7, golden 44, model 21, read 4). Whole suite: 411 passed in 23 files.
+Estimate tests: 143 in 8 files (curves 11, damage 32, estimate 17, features 7, fit 7, golden 44, model 21, read 4). Whole suite: 421 passed in 23 files.
 
 ```
 npm run lint          exit 0
 npm run typecheck     exit 0
-npm test              23 files, 411 tests passed
+npm test              23 files, 421 tests passed
 npm run build         exit 0
 npm run format:check  All matched files use Prettier code style!
 ```
+
+## Gate R review and fixes
+
+An Opus 4.8 reviewer (medium effort) checked arithmetic, method and licensing on the diff against the parent branch. It found no leakage in the leave-one-out, no DMG numbers or prose, and no arithmetic error in the defense, accuracy or lair maths. It found three important problems, all fixed with a test first:
+
+1. `invert` landed on the top of a flat table stretch, so a 0.01 change in damage moved the CR by 3 (103.59 gave 15.99, 103.6 gave 19). It now treats the first CR of a flat stretch as the knot and interpolates to the next higher value. Re-measured out of sample: within one step went from 294 to 301 of 330, bias from +0.20 to +0.12. The cost is at high CR: Pit Fiend, Lich and Ancient Red Dragon moved one step further from their published CR, and their golden tolerances were widened to match.
+2. A value at or above the top of a flat top stretch went straight to CR 30. It now goes to the first CR of the stretch at the value itself, and to 30 only above it. A creature that does more than 165 a round (the top of the table) is still rated CR 30 on offense, by design, since no SRD creature does more.
+3. A legendary action named "Slam (Costs 0 Actions)" recursed without end, breaking the never-throws rule. A cost below 1 now counts as 1, and the search for the best legendary actions is a small dynamic program instead of a walk through every combination, with uses capped at 20 (said as an assumption). Hit points too large to hold now rate at the top and not at zero.
+
+Two nits (a creature listed in the prose and not in the table, and "numbers only" wording on a dataset that also holds our own notes) are fixed.
 
 ## Limits
 

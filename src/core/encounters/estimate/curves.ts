@@ -25,17 +25,28 @@ export function valueAt(table: readonly number[], cr: number, log = false): numb
 /**
  * The CR whose expectation is `value`, interpolated between ladder steps and clamped to 0 and 30.
  * The table must not decrease. A value that is not a finite positive number gives 0.
+ *
+ * A fitted table can be flat for several CRs. The inverse treats the first CR of a flat stretch as
+ * the knot, and interpolates from there to the first CR of the next higher value, so a flat stretch
+ * never makes the answer jump. The value of a flat top is the first CR of that top stretch, and
+ * anything above it is 30.
  */
 export function invert(table: readonly number[], value: number, log = false): number {
+  if (value === Number.POSITIVE_INFINITY) return 30;
   if (!Number.isFinite(value) || value <= 0) return 0;
   const first = table[0] ?? 0;
   if (value <= first) return 0;
-  if (value >= (table[LAST] ?? 0)) return 30;
-  let i = 0;
-  while (i < LAST - 1 && (table[i + 1] ?? 0) <= value) i++;
-  const [v0, v1] = [table[i] ?? 0, table[i + 1] ?? 0];
-  const [c0, c1] = [CR_LADDER[i] ?? 0, CR_LADDER[i + 1] ?? 30];
-  if (v1 === v0) return c0;
+  const topValue = table[LAST] ?? 0;
+  const knots: number[] = [0];
+  for (let i = 1; i <= LAST; i++) if ((table[i] ?? 0) > (table[i - 1] ?? 0)) knots.push(i);
+  if (value > topValue) return 30;
+  const topKnot = knots[knots.length - 1] ?? LAST;
+  if (value === topValue) return CR_LADDER[topKnot] ?? 30;
+  let k = 0;
+  while (k < knots.length - 2 && (table[knots[k + 1] ?? 0] ?? 0) <= value) k++;
+  const [a, n] = [knots[k] ?? 0, knots[k + 1] ?? LAST];
+  const [v0, v1] = [table[a] ?? 0, table[n] ?? 0];
+  const [c0, c1] = [CR_LADDER[a] ?? 0, CR_LADDER[n] ?? 30];
   const t =
     log && v0 > 0 && v1 > 0
       ? (Math.log(value) - Math.log(v0)) / (Math.log(v1) - Math.log(v0))

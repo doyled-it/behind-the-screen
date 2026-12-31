@@ -71,3 +71,35 @@ describe("snapToLadder", () => {
     expect(snapToLadder(Number.NaN)).toBe(0);
   });
 });
+
+describe("invert on a table with flat stretches", () => {
+  // Value 100 at ladder indices 9 to 13 (CR 6 to 10), then 200 at index 14 (CR 11).
+  const flat = CR_LADDER.map((_, i) => (i < 10 ? 10 * (i + 1) : i < 14 ? 100 : 100 * (i - 12)));
+  const top = CR_LADDER.map((_, i) => (i < 29 ? 10 * (i + 1) : 300));
+
+  it("is continuous across a plateau: a tiny change in value moves the CR a tiny amount", () => {
+    expect(invert(flat, 99.99)).toBeCloseTo(invert(flat, 100), 1);
+    expect(invert(flat, 100.01)).toBeCloseTo(invert(flat, 100), 1);
+  });
+
+  it("puts the plateau's own value at its first CR and spreads values above it up to the next step", () => {
+    expect(invert(flat, 100)).toBe(6);
+    expect(invert(flat, 150)).toBeCloseTo(6 + 0.5 * (11 - 6), 6);
+    expect(invert(flat, 199.99)).toBeCloseTo(11, 2);
+  });
+
+  it("is non-decreasing across the whole range", () => {
+    let prev = -1;
+    for (let v = 1; v < 400; v += 0.7) {
+      const cr = invert(flat, v);
+      expect(cr).toBeGreaterThanOrEqual(prev);
+      prev = cr;
+    }
+  });
+
+  it("goes to 30 only above a flat top, and to the top plateau's first CR at the value itself", () => {
+    expect(invert(top, 299.9)).toBeLessThan(30);
+    expect(invert(top, 300)).toBe(CR_LADDER[29]);
+    expect(invert(top, 300.1)).toBe(30);
+  });
+});

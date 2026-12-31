@@ -72,7 +72,7 @@ export function parseAction(entry: ActionEntry): ParsedAction {
   const usage = parseUsage(name);
   const costMatch = /Costs?\s+(\d+)\s+(?:Legendary\s+)?Actions?/i.exec(name);
   const base: ParsedAction = { name, kind: "other", damage: 0, types: [], usage, area: false };
-  if (costMatch) base.cost = Number(costMatch[1]);
+  if (costMatch) base.cost = Math.max(1, Number(costMatch[1]));
 
   const attack =
     /Attack(?: Roll)?:\s*([+-]\d+)/i.exec(desc) ??
@@ -349,6 +349,9 @@ function resolveLegendary(entry: ActionEntry, actions: ActionEntry[]): ParsedAct
   return { ...parseAction(target), name: own.name, cost: own.cost, usage: own.usage };
 }
 
+/** No real stat block has more; it keeps hostile input from a long search. */
+const MAX_LEGENDARY_USES = 20;
+
 const ONCE = /can(?:'|’)?t (?:take|use) this (?:action|option) again|can(?:no|')?t be used again/i;
 
 /** `usesOverride` replaces the uses read from the text, to value the lair's extra use. */
@@ -376,23 +379,35 @@ export function legendaryDamage(
       once: o.once,
     }));
 
-  let bestDamage = 0;
-  let chosen: string[] = [];
-  const walk = (i: number, left: number, dmg: number, picked: string[]): void => {
-    if (dmg > bestDamage) {
-      bestDamage = dmg;
-      chosen = picked;
-    }
-    for (let j = i; j < options.length; j++) {
-      const o = options[j];
-      if (!o || o.cost > left) continue;
-      // An action that says it can't be taken again until the next turn is used once; any
-      // other option may be taken again while uses remain.
-      walk(o.once ? j + 1 : j, left - o.cost, dmg + o.damage, [...picked, o.name]);
-    }
-  };
   if (usesOverride !== undefined) uses = usesOverride;
-  walk(0, uses, 0, []);
+  if (!Number.isFinite(uses) || uses < 0) uses = 0;
+  if (uses > MAX_LEGENDARY_USES) {
+    assumptions.push(
+      `${uses} legendary action uses is more than any real stat block; counted ${MAX_LEGENDARY_USES}.`,
+    );
+    uses = MAX_LEGENDARY_USES;
+  }
+  // Best damage for each budget of uses. An option that can't be taken again is used at most once
+  // (budget walked downward); any other option may repeat (budget walked upward).
+  interface Cell {
+    dmg: number;
+    picks: number[];
+  }
+  const best: Cell[] = Array.from({ length: uses + 1 }, () => ({ dmg: 0, picks: [] }));
+  options.forEach((o, j) => {
+    const step = (b: number): void => {
+      const from = best[b - o.cost];
+      const here = best[b];
+      if (from && here && from.dmg + o.damage > here.dmg) {
+        best[b] = { dmg: from.dmg + o.damage, picks: [...from.picks, j] };
+      }
+    };
+    if (o.once) for (let b = uses; b >= o.cost; b--) step(b);
+    else for (let b = o.cost; b <= uses; b++) step(b);
+  });
+  const top = best[uses] ?? { dmg: 0, picks: [] };
+  const bestDamage = top.dmg;
+  const chosen = [...top.picks].sort((x, y) => x - y).map((j) => options[j]?.name ?? "");
   const lairUses = lairUsesOf(entries.filter((e) => !text(e?.name)));
   return {
     uses,
