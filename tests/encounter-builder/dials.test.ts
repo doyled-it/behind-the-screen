@@ -207,6 +207,7 @@ describe("suggestDials wording and HP direction", () => {
 
   it("never calls lower HP tougher when the stat block is outside its hit dice", () => {
     // 50 HP written on a 2d8 creature (maximum 16): halfway to the maximum would be 33.
+    // 3 x 450 = 1350 XP is on target, so both directions are candidates.
     const odd = [
       {
         name: "Odd",
@@ -217,7 +218,7 @@ describe("suggestDials wording and HP direction", () => {
         lairActions: [],
       },
     ];
-    const dials = suggestDials(build({ monsters: [{ name: "Odd", count: 1 }] }), odd, 20);
+    const dials = suggestDials(build({ monsters: [{ name: "Odd", count: 3 }] }), odd, 20);
     expect(dials.find((d) => d.id === "hp:tougher:Odd")).toBeUndefined();
     expect(dials.find((d) => d.id === "hp:frailer:Odd")?.next.monsters[0]?.hp).toBe(26);
   });
