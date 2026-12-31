@@ -236,7 +236,7 @@
       "title": "Post-session walkthrough",
       "detail": "Guided steps that capture what happened and update sessions, NPCs, threads, loot and calendar; each step skippable; step list agreed with the owner first.",
       "epic": "walk",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [
         "plugin-scaffold"
       ],
@@ -244,7 +244,9 @@
       "gates": [
         {
           "gate": "D",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner (Michael)",
+          "approved_on": "2026-12-31"
         },
         {
           "gate": "R",
@@ -258,7 +260,9 @@
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner (Michael)",
+          "approved_on": "2026-12-31"
         }
       ],
       "ref": "doyled-it/behind-the-screen#11",
@@ -270,7 +274,7 @@
       "title": "Pre-session prep walkthrough",
       "detail": "Guided prep from open threads and last session: strong start, scenes, secrets and clues, NPCs, encounters linked to Initiative Tracker; step list agreed first. Encounters come from the encounter builder.",
       "epic": "walk",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [
         "post-session"
       ],
@@ -278,7 +282,9 @@
       "gates": [
         {
           "gate": "D",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner (Michael)",
+          "approved_on": "2026-12-31"
         },
         {
           "gate": "R",
@@ -292,7 +298,9 @@
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner (Michael)",
+          "approved_on": "2026-12-31"
         }
       ],
       "ref": "doyled-it/behind-the-screen#12",
@@ -472,9 +480,9 @@
     {
       "id": "srd-creator",
       "title": "SRD character creator",
-      "detail": "Character builder on SRD 5.2 (CC-BY-4.0) plus homebrew peoples, attribution included, output as a PC note and intake submission; closes intake issue #5.",
+      "detail": "Character builder on SRD 5.2 (CC-BY-4.0) plus homebrew peoples, public on dnd.doyled-it.com, attribution included, output as a PC note and intake submission; closes intake issue #5.",
       "epic": "creator",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [
         "intake-sync"
       ],
@@ -537,7 +545,7 @@
       "title": "Encounter difficulty engine",
       "detail": "Difficulty from the 2024 encounter-building guidance (XP budget per character level, Low, Moderate, High), with what drives the rating; tested against published examples; compared with Initiative Tracker's current rating.",
       "epic": "encounters",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [
         "plugin-scaffold"
       ],
@@ -545,7 +553,9 @@
       "gates": [
         {
           "gate": "D",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner (Michael)",
+          "approved_on": "2026-12-31"
         },
         {
           "gate": "R",
@@ -567,7 +577,7 @@
       "title": "Homebrew challenge estimate",
       "detail": "Estimate challenge for homebrew stat blocks (Fantasy Statblocks format) from the published creation guidance: defensive and offensive estimates, legendary and lair actions, with its reasoning shown.",
       "epic": "encounters",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [
         "encounter-rules"
       ],
@@ -593,7 +603,7 @@
       "title": "Encounter builder",
       "detail": "Builder in the plugin: party, monsters (including homebrew), environment and hazards; difficulty read plus suggested dials (numbers, HP, terrain, lair actions); writes an Initiative Tracker encounter; optional AI suggestions. Emits an Initiative Tracker encounter block with per-creature xp and warns when IT's sync with Fantasy Statblocks is off.",
       "epic": "encounters",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [
         "homebrew-cr"
       ],
@@ -601,7 +611,9 @@
       "gates": [
         {
           "gate": "D",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner (Michael)",
+          "approved_on": "2026-12-31"
         },
         {
           "gate": "R",
@@ -615,7 +627,9 @@
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner (Michael)",
+          "approved_on": "2026-12-31"
         }
       ],
       "ref": "doyled-it/behind-the-screen#22",
@@ -854,6 +868,26 @@
           "author": "level 1 orchestrator",
           "title": "Refresh the site copy before release",
           "text": "The guides are pinned to plugin branches still in review, and the front page says the encounter screen is not finished, which encounter-builder (#22) has since built. Point the guides at main and update that line once the plugin PRs merge."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "author": "level 1 orchestrator",
+      "title": "Walkthroughs and encounter tools approved and merged",
+      "text": "The owner approved post-session (#11), pre-session (#12), encounter-rules (#20), homebrew-cr (#21) and encounter-builder (#22), including their listed defaults. PRs #32, #37, #29, #38 and #42 are on main. AI drafting (#13, PR #40) is the last 0.1 feature and waits for a check with a real provider. Nothing is released.",
+      "children": [
+        {
+          "date": "2026-12-31",
+          "author": "level 1 orchestrator",
+          "title": "Strong Start importer kept in the merge",
+          "text": "The feature branches began before the importer (#30) reached main and conflicted with it. Both sides were kept, and the checks passed on each merge (889 tests on main)."
+        },
+        {
+          "date": "2026-12-31",
+          "author": "level 1 orchestrator",
+          "title": "Character creator is public",
+          "text": "The owner chose a public creator with SRD content plus homebrew peoples, which replaces the 2026-11-18 decision to keep it private. srd-creator (#18) started on the intake-sync draft. The owner also asked about options beyond the SRD for their own players. That is not in scope until agreed."
         }
       ]
     }
