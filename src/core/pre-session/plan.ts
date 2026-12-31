@@ -111,7 +111,7 @@ async function planPeople(env: Env): Promise<void> {
 }
 
 /** The folder encounter notes live in: the most common `encounters` folder, else the default. */
-function encounterFolder(ctx: CampaignContext): string {
+export function encounterFolder(ctx: CampaignContext): string {
   const counts = new Map<string, number>();
   for (const p of ctx.allPaths) {
     const dir = p.slice(0, Math.max(0, p.lastIndexOf("/")));
@@ -150,7 +150,7 @@ async function planEncounters(env: Env): Promise<void> {
       links.push(linkFor(same, env.paths));
       continue;
     }
-    const spec = { name: a.name, creatures: a.creatures, notes: a.notes };
+    const spec = { name: a.name, creatures: a.creatures, notes: a.notes, build: a.build };
     const rating = await env.builder.rate(spec, { campaign: env.ctx.campaign.name });
     if (rating) env.sheet.notes.push(...rating.warnings);
     const path = uniquePath(folder, a.name, env.taken);
@@ -162,9 +162,9 @@ async function planEncounters(env: Env): Promise<void> {
         campaignLink: env.campaignLink,
         sessionLink: env.sessionLink,
         name: fileName(path),
-        notes: a.notes,
-        creatures: a.creatures,
-        difficulty: rating?.difficulty ?? a.difficulty,
+        notes: rating?.body ?? a.notes,
+        creatures: rating?.creatures ?? a.creatures,
+        difficulty: a.difficulty ?? rating?.difficulty,
         xp: rating?.xp,
         partyLevel: rating?.partyLevel,
       }),

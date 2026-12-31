@@ -278,15 +278,65 @@ describe("buildPrepChangeSet encounters", () => {
     const set = await plan(
       await salt(),
       draft({
-        added: [
-          { name: "Rated", difficulty: "low", creatures: [{ name: "Road Bandit", count: 3 }] },
-        ],
+        added: [{ name: "Rated", creatures: [{ name: "Road Bandit", count: 3 }] }],
       }),
       builder,
     );
     const fm = parseNote(after(set, `${DIR}/encounters/Rated.md`) ?? "").frontmatter ?? {};
     expect(fm).toMatchObject({ "bts-difficulty": "high", "bts-xp": 650, "bts-party-level": 3 });
     expect(set.notes).toContain("Deadly for 2 PCs.");
+  });
+
+  it("lets a difficulty the DM picked beat the rating's", async () => {
+    const builder: EncounterBuilder = {
+      ...manualEncounterBuilder,
+      rate: () => Promise.resolve({ difficulty: "high", xp: 650, warnings: [] }),
+    };
+    const set = await plan(
+      await salt(),
+      draft({
+        added: [
+          { name: "Picked", difficulty: "low", creatures: [{ name: "Road Bandit", count: 3 }] },
+        ],
+      }),
+      builder,
+    );
+    const fm = parseNote(after(set, `${DIR}/encounters/Picked.md`) ?? "").frontmatter ?? {};
+    expect(fm).toMatchObject({ "bts-difficulty": "low", "bts-xp": 650 });
+  });
+
+  it("writes the rating's creatures and body, and passes build to rate", async () => {
+    const seen: unknown[] = [];
+    const builder: EncounterBuilder = {
+      ...manualEncounterBuilder,
+      rate: (spec) => {
+        seen.push(spec.build);
+        return Promise.resolve({
+          warnings: [],
+          creatures: [{ name: "Road Bandit", count: 4, xp: 25 }],
+          body: "Rated body.",
+        });
+      },
+    };
+    const set = await plan(
+      await salt(),
+      draft({
+        added: [
+          {
+            name: "Built",
+            notes: "typed notes",
+            build: { marker: 1 },
+            creatures: [{ name: "Road Bandit", count: 3 }],
+          },
+        ],
+      }),
+      builder,
+    );
+    expect(seen).toEqual([{ marker: 1 }]);
+    const text = after(set, `${DIR}/encounters/Built.md`) ?? "";
+    expect(text).toContain("Rated body.");
+    expect(text).not.toContain("typed notes");
+    expect(text).toContain("4: {creature: Road Bandit, xp: 25}");
   });
 
   it("writes no xp with the manual builder and uses the DM's difficulty", async () => {

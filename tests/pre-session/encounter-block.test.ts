@@ -46,6 +46,45 @@ describe("encounterBlock", () => {
   });
 });
 
+describe("encounterBlock object form", () => {
+  type Creatures = Record<string, unknown>[];
+  const creaturesOf = (block: string) => (body(block) as { creatures: Creatures }).creatures;
+
+  it("writes xp and hp as an object entry", () => {
+    const block = encounterBlock("Ambush", [{ name: "Road Bandit", count: 4, xp: 25, hp: 14 }]);
+    expect(creaturesOf(block)).toEqual([{ "4": { creature: "Road Bandit", xp: 25, hp: 14 } }]);
+  });
+
+  it("writes only the keys that are set", () => {
+    const block = encounterBlock("Ambush", [
+      { name: "Captain", count: 1, xp: 450 },
+      { name: "Hound", count: 2, hp: 9 },
+    ]);
+    expect(creaturesOf(block)).toEqual([
+      { "1": { creature: "Captain", xp: 450 } },
+      { "2": { creature: "Hound", hp: 9 } },
+    ]);
+  });
+
+  it("writes xp: 0", () => {
+    const block = encounterBlock("Ambush", [{ name: "Commoner", count: 3, xp: 0 }]);
+    expect(block).toContain("xp: 0");
+    expect(creaturesOf(block)).toEqual([{ "3": { creature: "Commoner", xp: 0 } }]);
+  });
+
+  it("round-trips awkward names", () => {
+    const names = ["Bram's Lad (boss)", "Rat: the Big #1 [x]"];
+    const block = encounterBlock(
+      "Fight",
+      names.map((name) => ({ name, count: 1, xp: 10 })),
+    );
+    const got = creaturesOf(block).map(
+      (c) => (Object.values(c)[0] as { creature: string }).creature,
+    );
+    expect(got).toEqual(names);
+  });
+});
+
 describe("encounterNote", () => {
   const opts = {
     campaignLink: "[[The Salt Road]]",
@@ -67,5 +106,13 @@ describe("encounterNote", () => {
     const text = encounterNote(opts);
     expect(text).not.toContain("bts-xp");
     expect(text).not.toContain("bts-difficulty");
+  });
+
+  it("has no bts-session line without a session link and still validates", () => {
+    const { sessionLink: _unused, ...rest } = opts;
+    void _unused;
+    const text = encounterNote(rest);
+    expect(text).not.toContain("bts-session");
+    expect(validateNote("encounters/Bridge Fight.md", text).issues).toEqual([]);
   });
 });
