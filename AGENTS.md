@@ -33,6 +33,10 @@ Run lint, typecheck, test and build before claiming work is done.
 
 `src/core/import/strong-start/` is the one-time importer for Strong Start `lazyCampaign` notes (design: `docs/superpowers/specs/2026-12-25-strong-start-import-design.md`). `planStrongStartImport(vault)` returns an `ImportPlan` (a dry run); `formatImportReport` renders it; `applyImportPlan` writes it through a `WritableVault` with a per-note guard and rollback. The command `import-strong-start` shows the report in `StrongStartImportModal` and writes only on Apply. The importer only adds lines: it inserts `bts-` frontmatter before the closing `---` and appends body sections, never deleting or rewriting anything, and a note with `bts-type` is left alone, so a second run changes nothing. Every planned note is re-parsed and run through `validateNote`; one that fails is skipped. Fixtures are in `fixtures/strong-start/` (`before/` and `after/`, invented content). `applyImportPlan` is a minimal writer; it should move to the shared edit layer when that is on main.
 
+## Post-session walkthrough
+
+`docs/post-session.md` is the user guide; the design is `docs/superpowers/specs/2026-12-25-post-session-design.md`. Answers collect into a serialisable `Draft` (`src/core/post-session/draft.ts`); `buildChangeSet` (`plan.ts`) turns it into a `ChangeSet` of per-file diffs; `applyChangeSet` writes it once through a `WritableVault` and returns a `Journal` that `undoJournal` reverses. Generic helpers live in `src/core/edit/`: `patchFrontmatter` (keeps untouched YAML as written), `callout.ts` (`bts-gm` sections and secret tasks), `linkFor`, `changes.ts`. Step ids are `post-when`, `post-log`, `post-secrets`, `post-npcs`, `post-threads`, `post-loot`, `post-places`, `post-next`. The modal in `src/ui/post-session/` only collects answers and shows the review. Commands: `post-session`, `post-session-undo`. The optional AI seam is `DraftProvider` in `draft-provider.ts` (`plugin.draftProvider`, `setDraftProvider`); the issue `ai-optional` supplies a provider.
+
 ## Rules
 
 - Code in `src/core/` never imports `obsidian`. Read the vault through `VaultAdapter`.

@@ -54,11 +54,13 @@ describe("ObsidianVaultAdapter", () => {
 describe("plugin load", () => {
   it("registers the select and import commands with no default hotkey and one status bar item", async () => {
     const { mock } = await load(vaultWith(["alpha", "beta"]));
-    expect(mock.commands).toHaveLength(2);
-    expect(mock.commands[1]).toMatchObject({
-      id: "import-strong-start",
-      name: "Import from Strong Start",
-    });
+    expect(mock.commands.map((c) => c.id)).toEqual([
+      "select-campaign",
+      "import-strong-start",
+      "post-session",
+      "post-session-undo",
+    ]);
+    expect(mock.commands[1]).toMatchObject({ name: "Import from Strong Start" });
     expect(mock.commands[1]).not.toHaveProperty("hotkeys");
     expect(mock.commands[0]).toMatchObject({
       id: "select-campaign",
@@ -163,7 +165,7 @@ describe("select active campaign", () => {
     if (!beta) throw new Error("no item");
     await modal.chooseCampaign(beta);
     expect(plugin.settings.activeCampaignId).toBe("beta");
-    expect(await mock.loadData()).toEqual({ activeCampaignId: "beta" });
+    expect(await mock.loadData()).toMatchObject({ activeCampaignId: "beta" });
     expect(statusText(bar)).toBe("Beta");
   });
 
