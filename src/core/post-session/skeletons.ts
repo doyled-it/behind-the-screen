@@ -57,11 +57,18 @@ function clean(name: string): string {
   return name.replace(/[\\/:*?"<>|#^[\]]/g, "").trim();
 }
 
+/** The entry of `paths` that names the same file. macOS and iOS ignore case in file names. */
+export function samePath(path: string, paths: Iterable<string>): string | undefined {
+  const key = path.toLowerCase();
+  for (const p of paths) if (p.toLowerCase() === key) return p;
+  return undefined;
+}
+
 /** `<folder>/<name>.md`, or with ` 2`, ` 3` added until it is not in `taken`. */
 export function uniquePath(folder: string, name: string, taken: ReadonlySet<string>): string {
   const base = folder === "" ? "" : `${folder}/`;
   const safe = clean(name) || "Untitled";
   let path = `${base}${safe}.md`;
-  for (let n = 2; taken.has(path); n++) path = `${base}${safe} ${n}.md`;
+  for (let n = 2; samePath(path, taken) !== undefined; n++) path = `${base}${safe} ${n}.md`;
   return path;
 }

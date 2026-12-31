@@ -185,6 +185,17 @@ describe("buildPrepChangeSet notes", () => {
     expect(parseNote(place?.after ?? "").frontmatter?.["bts-campaign"]).toBe("[[The Salt Road]]");
   });
 
+  it("links the note that has the name in another case instead of creating it", async () => {
+    const set = await plan(await salt(), {
+      sessionPath: S2,
+      npcs: { appear: [], added: [{ name: "maro pell" }] },
+      encounters: { link: [], added: [{ name: "ambush at the ford", creatures: [] }] },
+    });
+    expect(set.changes.filter((c) => c.kind === "create")).toEqual([]);
+    const fm = parseNote(after(set, S2) ?? "").frontmatter ?? {};
+    expect(fm["bts-npcs"]).toContain("[[Maro Pell]]");
+  });
+
   it("is idempotent: planning again after applying gives no changes", async () => {
     const vault = await salt();
     const draft: PrepDraft = {

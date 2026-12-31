@@ -14,7 +14,7 @@ import type { VaultAdapter } from "../vault-adapter";
 import type { CampaignContext, SessionRef } from "./context";
 import { completedSteps, type Draft } from "./draft";
 import { nextSession } from "./pick-session";
-import { newNote, uniquePath, type NoteKind } from "./skeletons";
+import { newNote, samePath, uniquePath, type NoteKind } from "./skeletons";
 
 interface Env {
   ctx: CampaignContext;
@@ -51,7 +51,8 @@ function addNote(
 ): string {
   const same = uniquePath(folder, name, new Set());
   // A note of this campaign already has the name: link to it, so planning again changes nothing.
-  if (env.ctx.allPaths.includes(same)) return linkFor(same, env.paths);
+  const found = samePath(same, env.ctx.allPaths);
+  if (found !== undefined) return linkFor(found, env.paths);
   const path = uniquePath(folder, name, env.taken);
   env.taken.add(path);
   env.paths.push(path);

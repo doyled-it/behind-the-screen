@@ -5,7 +5,7 @@ import { linkFor, linkName } from "../edit/links";
 import { defined, Sheet } from "../edit/sheet";
 import { parseNote } from "../frontmatter";
 import type { CampaignContext, SessionRef } from "../post-session/context";
-import { newNote, uniquePath, type NoteKind } from "../post-session/skeletons";
+import { newNote, samePath, uniquePath, type NoteKind } from "../post-session/skeletons";
 import type { VaultAdapter } from "../vault-adapter";
 import { completedPrepSteps, type PrepDraft } from "./draft";
 import { encounterNote } from "./encounter-block";
@@ -46,7 +46,8 @@ function addNote(
   fields: Record<string, string>,
 ): string {
   const same = uniquePath(folder, name, new Set());
-  if (env.ctx.allPaths.includes(same) || env.taken.has(same)) return linkFor(same, env.paths);
+  const found = samePath(same, env.ctx.allPaths) ?? samePath(same, env.taken);
+  if (found !== undefined) return linkFor(found, env.paths);
   const path = uniquePath(folder, name, env.taken);
   env.taken.add(path);
   env.paths.push(path);
@@ -146,8 +147,9 @@ async function planEncounters(env: Env): Promise<void> {
   const folder = encounterFolder(env.ctx);
   for (const a of e.added) {
     const same = uniquePath(folder, a.name, new Set());
-    if (env.ctx.allPaths.includes(same) || env.taken.has(same)) {
-      links.push(linkFor(same, env.paths));
+    const found = samePath(same, env.ctx.allPaths) ?? samePath(same, env.taken);
+    if (found !== undefined) {
+      links.push(linkFor(found, env.paths));
       continue;
     }
     const spec = { name: a.name, creatures: a.creatures, notes: a.notes, build: a.build };
