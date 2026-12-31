@@ -124,6 +124,31 @@ function escapeRe(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+/**
+ * Extraction can split "Hit: 5 (1d6 + 2)\nPiercing damage" into two entries, the second named
+ * "Piercing damage". Join such an entry back onto the one before it.
+ */
+export function rejoinSplitEntries(entries: ActionEntry[]): ActionEntry[] {
+  const out: ActionEntry[] = [];
+  for (const e of Array.isArray(entries) ? entries : []) {
+    const name = text(e?.name);
+    const prev = out[out.length - 1];
+    if (
+      prev &&
+      /^[A-Za-z]+ damage$/i.test(name.trim()) &&
+      /\d\s*(?:\([^)]*\))?\s*$/.test(text(prev.desc))
+    ) {
+      out[out.length - 1] = {
+        name: prev.name,
+        desc: `${text(prev.desc)} ${name}. ${text(e?.desc)}`.trim(),
+      };
+    } else {
+      out.push({ name, desc: text(e?.desc) });
+    }
+  }
+  return out;
+}
+
 interface Contribution {
   action: ParsedAction;
   damage: number;
@@ -137,7 +162,10 @@ interface Multi {
 function readMultiattack(desc: string, candidates: ParsedAction[]): Multi {
   const parts: Contribution[] = [];
   const assumptions: string[] = [];
-  const strongest = candidates.reduce<ParsedAction | undefined>(
+  const pool = candidates.some((a) => a.kind === "attack")
+    ? candidates.filter((a) => a.kind === "attack")
+    : candidates;
+  const strongest = pool.reduce<ParsedAction | undefined>(
     (best, a) => (!best || a.damage > best.damage ? a : best),
     undefined,
   );
@@ -154,18 +182,26 @@ function readMultiattack(desc: string, candidates: ParsedAction[]): Multi {
       for (let i = 0; i < times; i++) parts.push({ action: a, damage: a.damage });
     }
   }
-  const generic = new Set(["melee", "ranged", "weapon", "spell", "additional", "of"]);
+  for (const a of candidates) {
+    const n = baseName(a.name);
+    if (new RegExp(`\\buses ${escapeRe(n)}\\b`, "i").test(desc)) {
+      known.add(n.toLowerCase());
+      parts.push({ action: a, damage: a.damage });
+    }
+  }
+  const generic = new Set(["melee", "ranged", "weapon", "spell", "additional", "other", "of"]);
   for (const m of desc.matchAll(new RegExp(`\\b${COUNT}\\s+([A-Za-z]+)\\s+attacks?\\b`, "gi"))) {
     const word = m[2].toLowerCase();
     if (generic.has(word) || known.has(word)) continue;
     if (candidates.some((a) => baseName(a.name).toLowerCase() === word)) continue;
-    assumptions.push(`Multiattack names ${m[2]}, which has no attack entry; skipped.`);
+    assumptions.push(`Multiattack names ${m[2]}, which has no damaging attack entry; skipped.`);
   }
-  if (parts.length === 0 && strongest) {
-    const g = new RegExp(`\\b${COUNT}\\s+(?:(?:melee|ranged|weapon)\\s+)*attacks?\\b`, "i").exec(
-      desc,
-    );
-    if (g) {
+  if (strongest) {
+    const g = new RegExp(
+      `\\b${COUNT}\\s+(?:(?:melee|ranged|weapon)\\s+)*(other\\s+|additional\\s+)?attacks?\\b`,
+      "i",
+    ).exec(desc);
+    if (g && (parts.length === 0 || g[2])) {
       const times = countOf(g[1]);
       for (let i = 0; i < times; i++) parts.push({ action: strongest, damage: strongest.damage });
       assumptions.push(
@@ -180,14 +216,13 @@ const sum = (cs: Contribution[]): number => cs.reduce((t, c) => t + c.damage, 0)
 
 export function planRounds(actions: ActionEntry[]): RoundPlan {
   const assumptions: string[] = [];
-  const list = Array.isArray(actions) ? actions : [];
+  const list = rejoinSplitEntries(actions);
   const parsed = list.map((e) => ({ entry: e, action: parseAction(e) }));
   const multiEntry = parsed.find((p) => /^multiattack/i.test(baseName(p.action.name)));
   const damaging = parsed
     .filter((p) => p !== multiEntry && p.action.kind !== "other" && p.action.damage > 0)
     .map((p) => p.action);
   const atWill = damaging.filter((a) => a.usage.kind === "at-will");
-  const attacks = atWill.filter((a) => a.kind === "attack");
   const best = atWill.reduce<ParsedAction | undefined>(
     (b, a) => (!b || a.damage > b.damage ? a : b),
     undefined,
@@ -195,10 +230,7 @@ export function planRounds(actions: ActionEntry[]): RoundPlan {
 
   let base: Contribution[] = best ? [{ action: best, damage: best.damage }] : [];
   if (multiEntry) {
-    const multi = readMultiattack(
-      text(multiEntry.entry.desc),
-      attacks.length > 0 ? attacks : atWill,
-    );
+    const multi = readMultiattack(text(multiEntry.entry.desc), atWill);
     assumptions.push(...multi.assumptions);
     if (multi.parts.length > 0) base = multi.parts;
     else if (best) assumptions.push("Multiattack not readable; used the best single action.");
@@ -294,7 +326,8 @@ function resolveLegendary(entry: ActionEntry, actions: ActionEntry[]): ParsedAct
 }
 
 export function legendaryDamage(legendary: ActionEntry[], actions: ActionEntry[]): LegendaryDamage {
-  const entries = Array.isArray(legendary) ? legendary : [];
+  const entries = rejoinSplitEntries(legendary);
+  actions = rejoinSplitEntries(actions);
   const assumptions: string[] = [];
   let uses = usesOf(entries.filter((e) => !text(e?.name)));
   if (uses === undefined) {

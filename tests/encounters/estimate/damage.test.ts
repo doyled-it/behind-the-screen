@@ -245,3 +245,42 @@ describe("legendaryDamage", () => {
     expect(legendaryDamage(undefined as never, undefined as never).perRound).toBe(0);
   });
 });
+
+describe("planRounds on real extracted shapes", () => {
+  it("rejoins an entry split before its damage type", () => {
+    const plan = planRounds([
+      { name: "Bite", desc: "Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2)" },
+      {
+        name: "Piercing damage",
+        desc: "If the target is Medium or smaller, it has the Prone condition.",
+      },
+    ]);
+    expect(plan.dpr).toBe(5);
+  });
+
+  it("adds 'other' attacks to a named one", () => {
+    const plan = planRounds([
+      {
+        name: "Multiattack",
+        desc: "The beast makes one Bite attack and three other attacks, using Claw or Tail in any combination.",
+      },
+      { name: "Bite", desc: "Melee Attack Roll: +9, reach 5 ft. Hit: 30 Piercing damage." },
+      { name: "Claw", desc: "Melee Attack Roll: +9, reach 5 ft. Hit: 20 Slashing damage." },
+    ]);
+    expect(plan.dpr).toBe(30 + 3 * 30);
+    expect(plan.assumptions.some((a) => a.includes("other"))).toBe(false);
+  });
+
+  it("reads 'uses Bite' as one use of a save action", () => {
+    const plan = planRounds([
+      { name: "Multiattack", desc: "The vampire makes two Claw attacks and uses Bite." },
+      { name: "Claw", desc: "Melee Attack Roll: +6, reach 5 ft. Hit: 8 Slashing damage." },
+      {
+        name: "Bite",
+        desc: "Constitution Saving Throw: DC 14, one creature. Failure: 15 Necrotic damage.",
+      },
+    ]);
+    expect(plan.dpr).toBe(31);
+    expect(plan.dc).toBe(14);
+  });
+});
