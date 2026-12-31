@@ -349,7 +349,7 @@ export function legendaryDamage(legendary: ActionEntry[], actions: ActionEntry[]
     }
     for (let j = i; j < options.length; j++) {
       const o = options[j];
-      if (o.cost <= left) walk(j + 1, left - o.cost, dmg + o.damage, [...picked, o.name]);
+      if (o && o.cost <= left) walk(j + 1, left - o.cost, dmg + o.damage, [...picked, o.name]);
     }
   };
   walk(0, uses, 0, []);
