@@ -333,3 +333,32 @@ describe("legendary actions that cannot be repeated", () => {
     expect(legendaryDamage(l, []).perRound).toBe(22);
   });
 });
+
+describe("multiattack that names more attacks than the stat block lists", () => {
+  it("counts what it can and says what is missing", () => {
+    const plan = planRounds([
+      {
+        name: "Multiattack",
+        desc: "The beetle makes two attacks, one with its bite and one with its stomp.",
+      },
+      {
+        name: "Bite",
+        desc: "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 9 (2d6 + 3) piercing damage.",
+      },
+    ]);
+    expect(plan.dpr).toBe(9);
+    expect(plan.assumptions.join(" ")).toMatch(/two attacks.*only 1/i);
+  });
+
+  it("says nothing when every named attack is found", () => {
+    const plan = planRounds([
+      { name: "Multiattack", desc: "The ogre makes two Slam attacks." },
+      {
+        name: "Slam",
+        desc: "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 9 bludgeoning damage.",
+      },
+    ]);
+    expect(plan.dpr).toBe(18);
+    expect(plan.assumptions).toEqual([]);
+  });
+});

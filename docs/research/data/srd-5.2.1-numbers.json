@@ -1,0 +1,11086 @@
+{
+ "source": "System Reference Document 5.2.1, CC-BY-4.0. Numbers read from its stat blocks; no prose.",
+ "records": [
+  {
+   "name": "Aboleth",
+   "cr": 10,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 24,
+    "saveDpr": 0,
+    "legendaryDpr": 36,
+    "legendaryLairDpr": 48,
+    "legendaryChosen": [
+     "Lash",
+     "Lash",
+     "Lash"
+    ],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor."
+    ],
+    "assumptions": [],
+    "hp": 150,
+    "ac": 17,
+    "dpr": 24,
+    "toHit": 9
+   },
+   "lairCr": 11,
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ],
+    [
+     "psychic"
+    ]
+   ]
+  },
+  {
+   "name": "Air Elemental",
+   "cr": 5,
+   "features": {
+    "defenses": {
+     "resist": [
+      "bludgeoning",
+      "lightning",
+      "piercing",
+      "slashing"
+     ],
+     "immune": [
+      "poison",
+      "thunder"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 28,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 90,
+    "ac": 15,
+    "dpr": 28,
+    "toHit": 8
+   },
+   "actionTypes": [
+    [
+     "thunder"
+    ],
+    [
+     "thunder"
+    ]
+   ]
+  },
+  {
+   "name": "Animated Armor",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "poison",
+      "psychic"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 10,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 33,
+    "ac": 18,
+    "dpr": 10,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Animated Flying Sword",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "poison",
+      "psychic"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 6,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 14,
+    "ac": 17,
+    "dpr": 6,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Animated Rug of Smothering",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "poison",
+      "psychic"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 10,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 27,
+    "ac": 12,
+    "dpr": 10,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Ankheg",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 13,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 45,
+    "ac": 14,
+    "dpr": 13,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "acid"
+    ]
+   ]
+  },
+  {
+   "name": "Assassin",
+   "cr": 8,
+   "features": {
+    "defenses": {
+     "resist": [
+      "poison"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 87,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Light Crossbow) each time."
+    ],
+    "hp": 97,
+    "ac": 16,
+    "dpr": 87,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "poison"
+    ],
+    [
+     "piercing",
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Awakened Shrub",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [
+      "piercing"
+     ],
+     "immune": [],
+     "vulnerable": [
+      "fire"
+     ],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 1,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 10,
+    "ac": 9,
+    "dpr": 1,
+    "toHit": 1
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Awakened Tree",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [
+      "bludgeoning",
+      "piercing"
+     ],
+     "immune": [],
+     "vulnerable": [
+      "fire"
+     ],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 14,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 59,
+    "ac": 13,
+    "dpr": 14,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Axe Beak",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 6,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 19,
+    "ac": 11,
+    "dpr": 6,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Azer Sentinel",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "fire",
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 11,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 39,
+    "ac": 17,
+    "dpr": 11,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "bludgeoning",
+     "fire"
+    ]
+   ]
+  },
+  {
+   "name": "Balor",
+   "cr": 19,
+   "features": {
+    "defenses": {
+     "resist": [
+      "cold",
+      "lightning"
+     ],
+     "immune": [
+      "fire",
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 35,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 287,
+    "ac": 19,
+    "dpr": 35,
+    "toHit": 14
+   },
+   "actionTypes": [
+    [
+     "force",
+     "fire"
+    ]
+   ]
+  },
+  {
+   "name": "Bandit",
+   "cr": 0.125,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 5,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 11,
+    "ac": 12,
+    "dpr": 5,
+    "toHit": 3
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ],
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Bandit Captain",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 16,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Pistol) each time."
+    ],
+    "hp": 52,
+    "ac": 15,
+    "dpr": 16,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ],
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Barbed Devil",
+   "cr": 5,
+   "features": {
+    "defenses": {
+     "resist": [
+      "cold"
+     ],
+     "immune": [
+      "fire",
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 58,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 110,
+    "ac": 15,
+    "dpr": 58,
+    "toHit": 5.413793103448276
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "slashing"
+    ],
+    [
+     "fire"
+    ]
+   ]
+  },
+  {
+   "name": "Basilisk",
+   "cr": 3,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 17,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 52,
+    "ac": 15,
+    "dpr": 17,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Bearded Devil",
+   "cr": 3,
+   "features": {
+    "defenses": {
+     "resist": [
+      "cold"
+     ],
+     "immune": [
+      "fire",
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 15,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 58,
+    "ac": 13,
+    "dpr": 15,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Behir",
+   "cr": 11,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "lightning"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 30,
+    "saveDpr": 28,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 168,
+    "ac": 17,
+    "dpr": 58,
+    "toHit": 10,
+    "dc": 18
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "lightning"
+    ],
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Berserker",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 9,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 67,
+    "ac": 13,
+    "dpr": 9,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Black Dragon Wyrmling",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "acid"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 14,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 33,
+    "ac": 17,
+    "dpr": 14,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "acid"
+    ]
+   ]
+  },
+  {
+   "name": "Young Black Dragon",
+   "cr": 7,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "acid"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 36,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 127,
+    "ac": 18,
+    "dpr": 36,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "acid"
+    ]
+   ]
+  },
+  {
+   "name": "Adult Black Dragon",
+   "cr": 14,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "acid"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 51,
+    "saveDpr": 0,
+    "legendaryDpr": 56,
+    "legendaryLairDpr": 73,
+    "legendaryChosen": [
+     "Cloud of Insects",
+     "Pounce",
+     "Pounce"
+    ],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 195,
+    "ac": 19,
+    "dpr": 51,
+    "toHit": 11
+   },
+   "lairCr": 15,
+   "actionTypes": [
+    [
+     "slashing",
+     "acid"
+    ],
+    [
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Ancient Black Dragon",
+   "cr": 21,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "acid"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 78,
+    "saveDpr": 0,
+    "legendaryDpr": 85,
+    "legendaryLairDpr": 111,
+    "legendaryChosen": [
+     "Cloud of Insects",
+     "Pounce",
+     "Pounce"
+    ],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 367,
+    "ac": 22,
+    "dpr": 78,
+    "toHit": 15
+   },
+   "lairCr": 22,
+   "actionTypes": [
+    [
+     "slashing",
+     "acid"
+    ],
+    [
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Black Pudding",
+   "cr": 4,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "acid",
+      "cold",
+      "lightning",
+      "slashing"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 17,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 68,
+    "ac": 7,
+    "dpr": 17,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "acid"
+    ]
+   ]
+  },
+  {
+   "name": "Blink Dog",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 5,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 22,
+    "ac": 13,
+    "dpr": 5,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Blue Dragon Wyrmling",
+   "cr": 3,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "lightning"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 22,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 65,
+    "ac": 17,
+    "dpr": 22,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "lightning"
+    ]
+   ]
+  },
+  {
+   "name": "Young Blue Dragon",
+   "cr": 9,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "lightning"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 51,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 152,
+    "ac": 18,
+    "dpr": 51,
+    "toHit": 9
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "lightning"
+    ]
+   ]
+  },
+  {
+   "name": "Adult Blue Dragon",
+   "cr": 16,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "lightning"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 63,
+    "saveDpr": 0,
+    "legendaryDpr": 63,
+    "legendaryLairDpr": 84,
+    "legendaryChosen": [
+     "Tail Swipe",
+     "Tail Swipe",
+     "Tail Swipe"
+    ],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 212,
+    "ac": 19,
+    "dpr": 63,
+    "toHit": 12
+   },
+   "lairCr": 17,
+   "actionTypes": [
+    [
+     "slashing",
+     "lightning"
+    ]
+   ]
+  },
+  {
+   "name": "Ancient Blue Dragon",
+   "cr": 23,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "lightning"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 87,
+    "saveDpr": 0,
+    "legendaryDpr": 87,
+    "legendaryLairDpr": 116,
+    "legendaryChosen": [
+     "Tail Swipe",
+     "Tail Swipe",
+     "Tail Swipe"
+    ],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 481,
+    "ac": 22,
+    "dpr": 87,
+    "toHit": 16
+   },
+   "lairCr": 24,
+   "actionTypes": [
+    [
+     "slashing",
+     "lightning"
+    ]
+   ]
+  },
+  {
+   "name": "Bone Devil",
+   "cr": 9,
+   "features": {
+    "defenses": {
+     "resist": [
+      "cold"
+     ],
+     "immune": [
+      "fire",
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 59,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 161,
+    "ac": 16,
+    "dpr": 59,
+    "toHit": 8
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ],
+    [
+     "piercing",
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Brass Dragon Wyrmling",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "fire"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 7,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 22,
+    "ac": 15,
+    "dpr": 7,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Young Brass Dragon",
+   "cr": 6,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "fire"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 45,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 110,
+    "ac": 17,
+    "dpr": 45,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Adult Brass Dragon",
+   "cr": 13,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "fire"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 63,
+    "saveDpr": 0,
+    "legendaryDpr": 69,
+    "legendaryLairDpr": 90,
+    "legendaryChosen": [
+     "Pounce",
+     "Pounce",
+     "Scorching Sands"
+    ],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 172,
+    "ac": 18,
+    "dpr": 63,
+    "toHit": 11
+   },
+   "lairCr": 14,
+   "actionTypes": [
+    [
+     "slashing",
+     "fire"
+    ],
+    [
+     "fire"
+    ]
+   ]
+  },
+  {
+   "name": "Ancient Brass Dragon",
+   "cr": 20,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "fire"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 78,
+    "saveDpr": 0,
+    "legendaryDpr": 88,
+    "legendaryLairDpr": 114,
+    "legendaryChosen": [
+     "Pounce",
+     "Pounce",
+     "Scorching Sands"
+    ],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 332,
+    "ac": 20,
+    "dpr": 78,
+    "toHit": 14
+   },
+   "lairCr": 21,
+   "actionTypes": [
+    [
+     "slashing",
+     "fire"
+    ],
+    [
+     "fire"
+    ]
+   ]
+  },
+  {
+   "name": "Bronze Dragon Wyrmling",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "lightning"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 16,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 39,
+    "ac": 15,
+    "dpr": 16,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Young Bronze Dragon",
+   "cr": 8,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "lightning"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 48,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 142,
+    "ac": 17,
+    "dpr": 48,
+    "toHit": 8
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Adult Bronze Dragon",
+   "cr": 15,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "lightning"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 63,
+    "saveDpr": 0,
+    "legendaryDpr": 63,
+    "legendaryLairDpr": 84,
+    "legendaryChosen": [
+     "Pounce",
+     "Pounce",
+     "Pounce"
+    ],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 212,
+    "ac": 18,
+    "dpr": 63,
+    "toHit": 12
+   },
+   "lairCr": 16,
+   "actionTypes": [
+    [
+     "slashing",
+     "lightning"
+    ],
+    [
+     "thunder"
+    ]
+   ]
+  },
+  {
+   "name": "Ancient Bronze Dragon",
+   "cr": 22,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "lightning"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 81,
+    "saveDpr": 0,
+    "legendaryDpr": 81,
+    "legendaryLairDpr": 108,
+    "legendaryChosen": [
+     "Pounce",
+     "Pounce",
+     "Pounce"
+    ],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 444,
+    "ac": 22,
+    "dpr": 81,
+    "toHit": 16
+   },
+   "lairCr": 23,
+   "actionTypes": [
+    [
+     "slashing",
+     "lightning"
+    ],
+    [
+     "thunder"
+    ]
+   ]
+  },
+  {
+   "name": "Bugbear Stalker",
+   "cr": 3,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 26,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 65,
+    "ac": 15,
+    "dpr": 26,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Bugbear Warrior",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 9,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 33,
+    "ac": 14,
+    "dpr": 9,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ],
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Bulette",
+   "cr": 5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 34,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 94,
+    "ac": 17,
+    "dpr": 34,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Centaur Trooper",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 18,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Pike) each time."
+    ],
+    "hp": 45,
+    "ac": 16,
+    "dpr": 18,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Chain Devil",
+   "cr": 8,
+   "features": {
+    "defenses": {
+     "resist": [
+      "bludgeoning",
+      "cold",
+      "piercing",
+      "slashing"
+     ],
+     "immune": [
+      "fire",
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 22,
+    "saveDpr": 9,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 85,
+    "ac": 15,
+    "dpr": 31,
+    "toHit": 7,
+    "dc": 15
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ],
+    [
+     "fire"
+    ]
+   ]
+  },
+  {
+   "name": "Chimera",
+   "cr": 6,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 28,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 114,
+    "ac": 14,
+    "dpr": 28,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "slashing"
+    ],
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Chuul",
+   "cr": 4,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 18,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 76,
+    "ac": 16,
+    "dpr": 18,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Clay Golem",
+   "cr": 9,
+   "features": {
+    "defenses": {
+     "resist": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "immune": [
+      "acid",
+      "poison",
+      "psychic"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 80,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 123,
+    "ac": 14,
+    "dpr": 80,
+    "toHit": 9
+   },
+   "actionTypes": [
+    [
+     "bludgeoning",
+     "acid"
+    ]
+   ]
+  },
+  {
+   "name": "Cloaker",
+   "cr": 8,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 29,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 91,
+    "ac": 14,
+    "dpr": 29,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Cloud Giant",
+   "cr": 9,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 56,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Thunderous Mace) each time."
+    ],
+    "hp": 200,
+    "ac": 14,
+    "dpr": 56,
+    "toHit": 12
+   },
+   "actionTypes": [
+    [
+     "bludgeoning",
+     "thunder"
+    ],
+    [
+     "thunder"
+    ]
+   ]
+  },
+  {
+   "name": "Cockatrice",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 3,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 22,
+    "ac": 11,
+    "dpr": 3,
+    "toHit": 3
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Commoner",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 2,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 4,
+    "ac": 10,
+    "dpr": 2,
+    "toHit": 2
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Copper Dragon Wyrmling",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "acid"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 7,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 22,
+    "ac": 16,
+    "dpr": 7,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Young Copper Dragon",
+   "cr": 7,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "acid"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 45,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 119,
+    "ac": 17,
+    "dpr": 45,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Adult Copper Dragon",
+   "cr": 14,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "acid"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 63,
+    "saveDpr": 0,
+    "legendaryDpr": 66,
+    "legendaryLairDpr": 87,
+    "legendaryChosen": [
+     "Giggling Magic",
+     "Pounce",
+     "Pounce"
+    ],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 184,
+    "ac": 18,
+    "dpr": 63,
+    "toHit": 11
+   },
+   "lairCr": 15,
+   "actionTypes": [
+    [
+     "slashing",
+     "acid"
+    ],
+    [
+     "psychic"
+    ]
+   ]
+  },
+  {
+   "name": "Ancient Copper Dragon",
+   "cr": 21,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "acid"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 84,
+    "saveDpr": 0,
+    "legendaryDpr": 87,
+    "legendaryLairDpr": 115,
+    "legendaryChosen": [
+     "Giggling Magic",
+     "Pounce",
+     "Pounce"
+    ],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 367,
+    "ac": 21,
+    "dpr": 84,
+    "toHit": 15
+   },
+   "lairCr": 22,
+   "actionTypes": [
+    [
+     "slashing",
+     "acid"
+    ],
+    [
+     "psychic"
+    ]
+   ]
+  },
+  {
+   "name": "Couatl",
+   "cr": 4,
+   "features": {
+    "defenses": {
+     "resist": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "immune": [
+      "psychic",
+      "radiant"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 11,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 60,
+    "ac": 19,
+    "dpr": 11,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Swarm of Crawling Claws",
+   "cr": 3,
+   "features": {
+    "defenses": {
+     "resist": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "immune": [
+      "necrotic",
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 20,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 49,
+    "ac": 12,
+    "dpr": 20,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "necrotic"
+    ]
+   ]
+  },
+  {
+   "name": "Cultist",
+   "cr": 0.125,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 4,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 9,
+    "ac": 12,
+    "dpr": 4,
+    "toHit": 3
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "necrotic"
+    ]
+   ]
+  },
+  {
+   "name": "Cultist Fanatic",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 13,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 44,
+    "ac": 13,
+    "dpr": 13,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "necrotic"
+    ]
+   ]
+  },
+  {
+   "name": "Darkmantle",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 6,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 22,
+    "ac": 11,
+    "dpr": 6,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Death Dog",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 8,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 39,
+    "ac": 12,
+    "dpr": 8,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Deva",
+   "cr": 10,
+   "features": {
+    "defenses": {
+     "resist": [
+      "radiant"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 50,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated.",
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 229,
+    "ac": 17,
+    "dpr": 50,
+    "toHit": 8
+   },
+   "actionTypes": [
+    [
+     "bludgeoning",
+     "radiant"
+    ]
+   ]
+  },
+  {
+   "name": "Djinni",
+   "cr": 11,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "lightning",
+      "thunder"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 57,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated.",
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Storm Blade) each time."
+    ],
+    "hp": 218,
+    "ac": 17,
+    "dpr": 57,
+    "toHit": 9
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "lightning"
+    ],
+    [
+     "thunder"
+    ]
+   ]
+  },
+  {
+   "name": "Doppelganger",
+   "cr": 3,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 22,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 52,
+    "ac": 14,
+    "dpr": 22,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Dragon Turtle",
+   "cr": 17,
+   "features": {
+    "defenses": {
+     "resist": [
+      "fire"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 90,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 356,
+    "ac": 20,
+    "dpr": 90,
+    "toHit": 13
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "fire"
+    ],
+    [
+     "bludgeoning"
+    ],
+    [
+     "fire"
+    ]
+   ]
+  },
+  {
+   "name": "Dretch",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [
+      "cold",
+      "fire",
+      "lightning"
+     ],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 4,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 18,
+    "ac": 11,
+    "dpr": 4,
+    "toHit": 3
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Drider",
+   "cr": 6,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 39,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Foreleg) each time."
+    ],
+    "hp": 123,
+    "ac": 19,
+    "dpr": 39,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Druid",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 20,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Verdant Wisp) each time."
+    ],
+    "hp": 44,
+    "ac": 13,
+    "dpr": 20,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "bludgeoning",
+     "poison"
+    ],
+    [
+     "radiant"
+    ]
+   ]
+  },
+  {
+   "name": "Dryad",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 8,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated.",
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 22,
+    "ac": 16,
+    "dpr": 8,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ],
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Earth Elemental",
+   "cr": 5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [
+      "thunder"
+     ],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 28,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Slam) each time."
+    ],
+    "hp": 147,
+    "ac": 17,
+    "dpr": 28,
+    "toHit": 8
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ],
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Efreeti",
+   "cr": 11,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "fire"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 78,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated.",
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Heated Blade) each time."
+    ],
+    "hp": 212,
+    "ac": 17,
+    "dpr": 78,
+    "toHit": 10
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "fire"
+    ],
+    [
+     "fire"
+    ]
+   ]
+  },
+  {
+   "name": "Erinyes",
+   "cr": 12,
+   "features": {
+    "defenses": {
+     "resist": [
+      "cold"
+     ],
+     "immune": [
+      "fire",
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 72,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 178,
+    "ac": 18,
+    "dpr": 72,
+    "toHit": 8
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "necrotic"
+    ],
+    [
+     "force"
+    ]
+   ]
+  },
+  {
+   "name": "Ettercap",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 14,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 44,
+    "ac": 13,
+    "dpr": 14,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "poison"
+    ],
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Ettin",
+   "cr": 4,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 28,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 85,
+    "ac": 12,
+    "dpr": 28,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ],
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Fire Elemental",
+   "cr": 5,
+   "features": {
+    "defenses": {
+     "resist": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "immune": [
+      "fire",
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 20,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 93,
+    "ac": 13,
+    "dpr": 20,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "fire"
+    ]
+   ]
+  },
+  {
+   "name": "Fire Giant",
+   "cr": 9,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "fire"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 62,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Flame Sword) each time."
+    ],
+    "hp": 162,
+    "ac": 18,
+    "dpr": 62,
+    "toHit": 11
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "fire"
+    ],
+    [
+     "bludgeoning",
+     "fire"
+    ]
+   ]
+  },
+  {
+   "name": "Flesh Golem",
+   "cr": 5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "lightning",
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 34,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 127,
+    "ac": 9,
+    "dpr": 34,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "bludgeoning",
+     "lightning"
+    ]
+   ]
+  },
+  {
+   "name": "Frost Giant",
+   "cr": 8,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "cold"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 56,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Frost Axe) each time."
+    ],
+    "hp": 149,
+    "ac": 15,
+    "dpr": 56,
+    "toHit": 9
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "cold"
+    ],
+    [
+     "piercing",
+     "cold"
+    ]
+   ]
+  },
+  {
+   "name": "Shrieker Fungus",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 0,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "No actions were found, so there is no offensive estimate.",
+     "No readable attack or save action."
+    ],
+    "hp": 13,
+    "ac": 5
+   },
+   "actionTypes": []
+  },
+  {
+   "name": "Violet Fungus",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 8,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 18,
+    "ac": 5,
+    "dpr": 8,
+    "toHit": 2
+   },
+   "actionTypes": [
+    [
+     "necrotic"
+    ]
+   ]
+  },
+  {
+   "name": "Gargoyle",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 14,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 67,
+    "ac": 15,
+    "dpr": 14,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Gelatinous Cube",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "acid"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 12,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 63,
+    "ac": 6,
+    "dpr": 12,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "acid"
+    ],
+    [
+     "acid"
+    ]
+   ]
+  },
+  {
+   "name": "Ghast",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [
+      "necrotic"
+     ],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 16,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 36,
+    "ac": 13,
+    "dpr": 16,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "necrotic"
+    ],
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Ghost",
+   "cr": 4,
+   "features": {
+    "defenses": {
+     "resist": [
+      "acid",
+      "bludgeoning",
+      "cold",
+      "fire",
+      "lightning",
+      "piercing",
+      "slashing",
+      "thunder"
+     ],
+     "immune": [
+      "necrotic",
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 38,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 45,
+    "ac": 11,
+    "dpr": 38,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "necrotic"
+    ],
+    [
+     "psychic"
+    ]
+   ]
+  },
+  {
+   "name": "Ghoul",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 16,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 22,
+    "ac": 12,
+    "dpr": 16,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "necrotic"
+    ],
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Gibbering Mouther",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 7,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 52,
+    "ac": 9,
+    "dpr": 7,
+    "toHit": 2
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "radiant"
+    ]
+   ]
+  },
+  {
+   "name": "Glabrezu",
+   "cr": 9,
+   "features": {
+    "defenses": {
+     "resist": [
+      "cold",
+      "fire",
+      "lightning"
+     ],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 32,
+    "saveDpr": 15,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated.",
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 189,
+    "ac": 17,
+    "dpr": 47,
+    "toHit": 9,
+    "dc": 17
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ],
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Gladiator",
+   "cr": 5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 33,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 112,
+    "ac": 16,
+    "dpr": 33,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Gnoll Warrior",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 6,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 27,
+    "ac": 15,
+    "dpr": 6,
+    "toHit": 3
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Goblin Minion",
+   "cr": 0.125,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 4,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 7,
+    "ac": 12,
+    "dpr": 4,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Goblin Warrior",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 5,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 10,
+    "ac": 15,
+    "dpr": 5,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ],
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Goblin Boss",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 10,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Scimitar) each time."
+    ],
+    "hp": 21,
+    "ac": 17,
+    "dpr": 10,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ],
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Gold Dragon Wyrmling",
+   "cr": 3,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "fire"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 18,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 60,
+    "ac": 17,
+    "dpr": 18,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Young Gold Dragon",
+   "cr": 10,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "fire"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 51,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 178,
+    "ac": 18,
+    "dpr": 51,
+    "toHit": 10
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Adult Gold Dragon",
+   "cr": 17,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "fire"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 63,
+    "saveDpr": 0,
+    "legendaryDpr": 63,
+    "legendaryLairDpr": 84,
+    "legendaryChosen": [
+     "Pounce",
+     "Pounce",
+     "Pounce"
+    ],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 243,
+    "ac": 19,
+    "dpr": 63,
+    "toHit": 14
+   },
+   "lairCr": 18,
+   "actionTypes": [
+    [
+     "slashing",
+     "fire"
+    ],
+    [
+     "force"
+    ]
+   ]
+  },
+  {
+   "name": "Ancient Gold Dragon",
+   "cr": 24,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "fire"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 84,
+    "saveDpr": 0,
+    "legendaryDpr": 84,
+    "legendaryLairDpr": 112,
+    "legendaryChosen": [
+     "Pounce",
+     "Pounce",
+     "Pounce"
+    ],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 546,
+    "ac": 22,
+    "dpr": 84,
+    "toHit": 17
+   },
+   "lairCr": 25,
+   "actionTypes": [
+    [
+     "slashing",
+     "fire"
+    ],
+    [
+     "force"
+    ]
+   ]
+  },
+  {
+   "name": "Gorgon",
+   "cr": 5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 18,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 114,
+    "ac": 19,
+    "dpr": 18,
+    "toHit": 8
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Gray Ooze",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [
+      "acid",
+      "cold",
+      "fire"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 10,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 22,
+    "ac": 9,
+    "dpr": 10,
+    "toHit": 3
+   },
+   "actionTypes": [
+    [
+     "acid"
+    ]
+   ]
+  },
+  {
+   "name": "Green Dragon Wyrmling",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 20,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 38,
+    "ac": 17,
+    "dpr": 20,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Young Green Dragon",
+   "cr": 8,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 54,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 136,
+    "ac": 18,
+    "dpr": 54,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Adult Green Dragon",
+   "cr": 15,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 66,
+    "saveDpr": 0,
+    "legendaryDpr": 66,
+    "legendaryLairDpr": 88,
+    "legendaryChosen": [
+     "Pounce",
+     "Pounce",
+     "Pounce"
+    ],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 207,
+    "ac": 19,
+    "dpr": 66,
+    "toHit": 11
+   },
+   "lairCr": 16,
+   "actionTypes": [
+    [
+     "slashing",
+     "poison"
+    ],
+    [
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Ancient Green Dragon",
+   "cr": 22,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 81,
+    "saveDpr": 0,
+    "legendaryDpr": 81,
+    "legendaryLairDpr": 108,
+    "legendaryChosen": [
+     "Pounce",
+     "Pounce",
+     "Pounce"
+    ],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 402,
+    "ac": 21,
+    "dpr": 81,
+    "toHit": 15
+   },
+   "lairCr": 23,
+   "actionTypes": [
+    [
+     "slashing",
+     "poison"
+    ],
+    [
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Green Hag",
+   "cr": 3,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 22,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 82,
+    "ac": 17,
+    "dpr": 22,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Grick",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 16,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 54,
+    "ac": 14,
+    "dpr": 16,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Griffon",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 16,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 59,
+    "ac": 12,
+    "dpr": 16,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Grimlock",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 8,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 11,
+    "ac": 11,
+    "dpr": 8,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "bludgeoning",
+     "psychic"
+    ]
+   ]
+  },
+  {
+   "name": "Guardian Naga",
+   "cr": 10,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 78,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 136,
+    "ac": 18,
+    "dpr": 78,
+    "toHit": 8
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "poison"
+    ],
+    [
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Guard",
+   "cr": 0.125,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 4,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 11,
+    "ac": 16,
+    "dpr": 4,
+    "toHit": 3
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Guard Captain",
+   "cr": 4,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 30,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Longsword) each time."
+    ],
+    "hp": 75,
+    "ac": 18,
+    "dpr": 30,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Half-Dragon",
+   "cr": 5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 12,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 105,
+    "ac": 18,
+    "dpr": 12,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Harpy",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 6,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 38,
+    "ac": 11,
+    "dpr": 6,
+    "toHit": 3
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Hell Hound",
+   "cr": 3,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "fire"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 20,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 58,
+    "ac": 15,
+    "dpr": 20,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "fire"
+    ]
+   ]
+  },
+  {
+   "name": "Hezrou",
+   "cr": 8,
+   "features": {
+    "defenses": {
+     "resist": [
+      "cold",
+      "fire",
+      "lightning"
+     ],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 45,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 157,
+    "ac": 18,
+    "dpr": 45,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Hill Giant",
+   "cr": 5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 36,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Tree Club) each time."
+    ],
+    "hp": 105,
+    "ac": 13,
+    "dpr": 36,
+    "toHit": 8
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ],
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Hippogriff",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 14,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 26,
+    "ac": 11,
+    "dpr": 14,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Hobgoblin Warrior",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 12,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 11,
+    "ac": 18,
+    "dpr": 12,
+    "toHit": 3
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ],
+    [
+     "piercing",
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Hobgoblin Captain",
+   "cr": 3,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 24,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Greatsword) each time."
+    ],
+    "hp": 58,
+    "ac": 17,
+    "dpr": 24,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "poison"
+    ],
+    [
+     "piercing",
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Homunculus",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 1,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 4,
+    "ac": 13,
+    "dpr": 1,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Horned Devil",
+   "cr": 11,
+   "features": {
+    "defenses": {
+     "resist": [
+      "cold"
+     ],
+     "immune": [
+      "fire",
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 78,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Hurl Flame) each time."
+    ],
+    "hp": 199,
+    "ac": 18,
+    "dpr": 78,
+    "toHit": 8
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "fire"
+    ],
+    [
+     "fire"
+    ]
+   ]
+  },
+  {
+   "name": "Hydra",
+   "cr": 8,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 10,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "Multiattack not readable; used the best single action."
+    ],
+    "hp": 184,
+    "ac": 15,
+    "dpr": 10,
+    "toHit": 8
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Ice Devil",
+   "cr": 14,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "cold",
+      "fire",
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 72,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 228,
+    "ac": 18,
+    "dpr": 72,
+    "toHit": 10
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "cold"
+    ],
+    [
+     "bludgeoning",
+     "cold"
+    ]
+   ]
+  },
+  {
+   "name": "Imp",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [
+      "cold"
+     ],
+     "immune": [
+      "fire",
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 13,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 21,
+    "ac": 13,
+    "dpr": 13,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Incubus",
+   "cr": 4,
+   "features": {
+    "defenses": {
+     "resist": [
+      "cold",
+      "fire",
+      "poison",
+      "psychic"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 30,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 66,
+    "ac": 15,
+    "dpr": 30,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "psychic"
+    ]
+   ]
+  },
+  {
+   "name": "Invisible Stalker",
+   "cr": 6,
+   "features": {
+    "defenses": {
+     "resist": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 33,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 97,
+    "ac": 14,
+    "dpr": 33,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "force"
+    ],
+    [
+     "thunder"
+    ]
+   ]
+  },
+  {
+   "name": "Iron Golem",
+   "cr": 16,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "fire",
+      "poison",
+      "psychic"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 72,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Fiery Bolt) each time."
+    ],
+    "hp": 252,
+    "ac": 20,
+    "dpr": 72,
+    "toHit": 10
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "fire"
+    ],
+    [
+     "fire"
+    ]
+   ]
+  },
+  {
+   "name": "Knight",
+   "cr": 3,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 30,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Heavy Crossbow) each time."
+    ],
+    "hp": 52,
+    "ac": 18,
+    "dpr": 30,
+    "toHit": 2
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "radiant"
+    ],
+    [
+     "piercing",
+     "radiant"
+    ]
+   ]
+  },
+  {
+   "name": "Kobold Warrior",
+   "cr": 0.125,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 4,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 7,
+    "ac": 14,
+    "dpr": 4,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Kraken",
+   "cr": 23,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "cold",
+      "lightning"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 48,
+    "saveDpr": 18,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor."
+    ],
+    "assumptions": [],
+    "hp": 481,
+    "ac": 18,
+    "dpr": 66,
+    "toHit": 17,
+    "dc": 25
+   },
+   "lairCr": 24,
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ],
+    [
+     "bludgeoning"
+    ],
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Lamia",
+   "cr": 4,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 28,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 97,
+    "ac": 13,
+    "dpr": 28,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "psychic"
+    ],
+    [
+     "psychic"
+    ]
+   ]
+  },
+  {
+   "name": "Lemure",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [
+      "cold"
+     ],
+     "immune": [
+      "fire",
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 2,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 9,
+    "ac": 9,
+    "dpr": 2,
+    "toHit": 2
+   },
+   "actionTypes": [
+    [
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Lich",
+   "cr": 21,
+   "features": {
+    "defenses": {
+     "resist": [
+      "cold",
+      "lightning"
+     ],
+     "immune": [
+      "necrotic",
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 93,
+    "saveDpr": 0,
+    "legendaryDpr": 31,
+    "legendaryLairDpr": 31,
+    "legendaryChosen": [
+     "Disrupt Life"
+    ],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Eldritch Burst) each time."
+    ],
+    "hp": 315,
+    "ac": 20,
+    "dpr": 93,
+    "toHit": 12
+   },
+   "lairCr": 22,
+   "actionTypes": [
+    [
+     "force"
+    ],
+    [
+     "cold"
+    ],
+    [
+     "necrotic"
+    ]
+   ]
+  },
+  {
+   "name": "Mage",
+   "cr": 6,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 48,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 81,
+    "ac": 15,
+    "dpr": 48,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "force"
+    ]
+   ]
+  },
+  {
+   "name": "Archmage",
+   "cr": 12,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "psychic"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 108,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated.",
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 170,
+    "ac": 17,
+    "dpr": 108,
+    "toHit": 9
+   },
+   "actionTypes": [
+    [
+     "force"
+    ]
+   ]
+  },
+  {
+   "name": "Magmin",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "fire"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 7,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 13,
+    "ac": 14,
+    "dpr": 7,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "fire"
+    ]
+   ]
+  },
+  {
+   "name": "Manticore",
+   "cr": 3,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 21,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Rend) each time."
+    ],
+    "hp": 68,
+    "ac": 14,
+    "dpr": 21,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ],
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Marilith",
+   "cr": 16,
+   "features": {
+    "defenses": {
+     "resist": [
+      "cold",
+      "fire",
+      "lightning"
+     ],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 102,
+    "saveDpr": 15,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 220,
+    "ac": 16,
+    "dpr": 117,
+    "toHit": 10,
+    "dc": 17
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "necrotic"
+    ],
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Medusa",
+   "cr": 6,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 39,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 127,
+    "ac": 15,
+    "dpr": 39,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ],
+    [
+     "piercing",
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Dust Mephit",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [
+      "fire"
+     ],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 4,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 17,
+    "ac": 12,
+    "dpr": 4,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Ice Mephit",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "cold",
+      "poison"
+     ],
+     "vulnerable": [
+      "fire"
+     ],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 2.777777777777778,
+    "saveDpr": 3.1111111111111107,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 21,
+    "ac": 11,
+    "dpr": 5.888888888888888,
+    "toHit": 3,
+    "dc": 10
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "cold"
+    ],
+    [
+     "cold"
+    ]
+   ]
+  },
+  {
+   "name": "Magma Mephit",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "fire",
+      "poison"
+     ],
+     "vulnerable": [
+      "cold"
+     ],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 6,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 18,
+    "ac": 11,
+    "dpr": 6,
+    "toHit": 3
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "fire"
+    ]
+   ]
+  },
+  {
+   "name": "Steam Mephit",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "fire",
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 2.2222222222222223,
+    "saveDpr": 2.222222222222222,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 17,
+    "ac": 10,
+    "dpr": 4.444444444444445,
+    "toHit": 2,
+    "dc": 10
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "fire"
+    ],
+    [
+     "fire"
+    ]
+   ]
+  },
+  {
+   "name": "Merfolk Skirmisher",
+   "cr": 0.125,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 5,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 11,
+    "ac": 11,
+    "dpr": 5,
+    "toHit": 2
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "cold"
+    ]
+   ]
+  },
+  {
+   "name": "Merrow",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 22,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Harpoon) each time."
+    ],
+    "hp": 45,
+    "ac": 13,
+    "dpr": 22,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "slashing"
+    ],
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Mimic",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "acid"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 11,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 58,
+    "ac": 12,
+    "dpr": 11,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "bludgeoning",
+     "acid"
+    ]
+   ]
+  },
+  {
+   "name": "Minotaur of Baphomet",
+   "cr": 3,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 20,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 85,
+    "ac": 14,
+    "dpr": 20,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "necrotic"
+    ],
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Mummy",
+   "cr": 3,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "necrotic",
+      "poison"
+     ],
+     "vulnerable": [
+      "fire"
+     ],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 36,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 58,
+    "ac": 11,
+    "dpr": 36,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "bludgeoning",
+     "necrotic"
+    ]
+   ]
+  },
+  {
+   "name": "Mummy Lord",
+   "cr": 15,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "necrotic",
+      "poison"
+     ],
+     "vulnerable": [
+      "fire"
+     ],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 25,
+    "saveDpr": 25,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated.",
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 187,
+    "ac": 17,
+    "dpr": 50,
+    "toHit": 9,
+    "dc": 17
+   },
+   "lairCr": 16,
+   "actionTypes": [
+    [
+     "bludgeoning",
+     "necrotic"
+    ],
+    [
+     "necrotic"
+    ],
+    [
+     "psychic"
+    ]
+   ]
+  },
+  {
+   "name": "Nalfeshnee",
+   "cr": 13,
+   "features": {
+    "defenses": {
+     "resist": [
+      "cold",
+      "fire",
+      "lightning"
+     ],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 81,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 184,
+    "ac": 18,
+    "dpr": 81,
+    "toHit": 10
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "force"
+    ]
+   ]
+  },
+  {
+   "name": "Night Hag",
+   "cr": 5,
+   "features": {
+    "defenses": {
+     "resist": [
+      "cold",
+      "fire"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 26,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated.",
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 112,
+    "ac": 17,
+    "dpr": 26,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Nightmare",
+   "cr": 3,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "fire"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 23,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 68,
+    "ac": 13,
+    "dpr": 23,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "bludgeoning",
+     "fire"
+    ]
+   ]
+  },
+  {
+   "name": "Noble",
+   "cr": 0.125,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 5,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 9,
+    "ac": 15,
+    "dpr": 5,
+    "toHit": 3
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Ochre Jelly",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [
+      "acid"
+     ],
+     "immune": [
+      "lightning",
+      "slashing"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 12,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 52,
+    "ac": 8,
+    "dpr": 12,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "acid"
+    ]
+   ]
+  },
+  {
+   "name": "Ogre",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 13,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 68,
+    "ac": 11,
+    "dpr": 13,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ],
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Oni",
+   "cr": 7,
+   "features": {
+    "defenses": {
+     "resist": [
+      "cold"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 38,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated.",
+     "Regeneration is not valued. It adds effective hit points the estimate does not count."
+    ],
+    "assumptions": [],
+    "hp": 119,
+    "ac": 17,
+    "dpr": 38,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "necrotic"
+    ],
+    [
+     "psychic"
+    ]
+   ]
+  },
+  {
+   "name": "Otyugh",
+   "cr": 5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 36,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 104,
+    "ac": 14,
+    "dpr": 36,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "piercing"
+    ],
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Owlbear",
+   "cr": 3,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 28,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 59,
+    "ac": 13,
+    "dpr": 28,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Pegasus",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 12,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 59,
+    "ac": 12,
+    "dpr": 12,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "bludgeoning",
+     "radiant"
+    ]
+   ]
+  },
+  {
+   "name": "Phase Spider",
+   "cr": 3,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 34,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 45,
+    "ac": 14,
+    "dpr": 34,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Pirate",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 10,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 33,
+    "ac": 14,
+    "dpr": 10,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Pirate Captain",
+   "cr": 6,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 45,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Pistol) each time."
+    ],
+    "hp": 84,
+    "ac": 17,
+    "dpr": 45,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Pit Fiend",
+   "cr": 20,
+   "features": {
+    "defenses": {
+     "resist": [
+      "cold"
+     ],
+     "immune": [
+      "fire",
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 113,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated.",
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 337,
+    "ac": 21,
+    "dpr": 113,
+    "toHit": 14
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "necrotic"
+    ],
+    [
+     "force",
+     "fire"
+    ]
+   ]
+  },
+  {
+   "name": "Planetar",
+   "cr": 16,
+   "features": {
+    "defenses": {
+     "resist": [
+      "radiant"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 0,
+    "saveDpr": 24,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated.",
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 262,
+    "ac": 19,
+    "dpr": 24,
+    "dc": 20
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "radiant"
+    ],
+    [
+     "radiant"
+    ]
+   ]
+  },
+  {
+   "name": "Priest Acolyte",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 7,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 11,
+    "ac": 13,
+    "dpr": 7,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "bludgeoning",
+     "radiant"
+    ]
+   ]
+  },
+  {
+   "name": "Priest",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 22,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Mace) each time."
+    ],
+    "hp": 38,
+    "ac": 13,
+    "dpr": 22,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "bludgeoning",
+     "radiant"
+    ]
+   ]
+  },
+  {
+   "name": "Pseudodragon",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 8,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 10,
+    "ac": 14,
+    "dpr": 8,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Purple Worm",
+   "cr": 15,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 73,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 247,
+    "ac": 18,
+    "dpr": 73,
+    "toHit": 14
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "piercing",
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Quasit",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [
+      "cold",
+      "fire",
+      "lightning"
+     ],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 5,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 25,
+    "ac": 13,
+    "dpr": 5,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Rakshasa",
+   "cr": 13,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [
+      "piercing"
+     ],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 93,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated.",
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 221,
+    "ac": 17,
+    "dpr": 93,
+    "toHit": 10
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "necrotic"
+    ],
+    [
+     "psychic"
+    ]
+   ]
+  },
+  {
+   "name": "Red Dragon Wyrmling",
+   "cr": 4,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "fire"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 24,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 75,
+    "ac": 17,
+    "dpr": 24,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "fire"
+    ]
+   ]
+  },
+  {
+   "name": "Young Red Dragon",
+   "cr": 10,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "fire"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 48,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 178,
+    "ac": 18,
+    "dpr": 48,
+    "toHit": 10
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "fire"
+    ]
+   ]
+  },
+  {
+   "name": "Adult Red Dragon",
+   "cr": 17,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "fire"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 54,
+    "saveDpr": 0,
+    "legendaryDpr": 54,
+    "legendaryLairDpr": 72,
+    "legendaryChosen": [
+     "Pounce",
+     "Pounce",
+     "Pounce"
+    ],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 256,
+    "ac": 19,
+    "dpr": 54,
+    "toHit": 14
+   },
+   "lairCr": 18,
+   "actionTypes": [
+    [
+     "slashing",
+     "fire"
+    ]
+   ]
+  },
+  {
+   "name": "Ancient Red Dragon",
+   "cr": 24,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "fire"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 87,
+    "saveDpr": 0,
+    "legendaryDpr": 87,
+    "legendaryLairDpr": 116,
+    "legendaryChosen": [
+     "Pounce",
+     "Pounce",
+     "Pounce"
+    ],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 507,
+    "ac": 22,
+    "dpr": 87,
+    "toHit": 17
+   },
+   "lairCr": 25,
+   "actionTypes": [
+    [
+     "slashing",
+     "fire"
+    ]
+   ]
+  },
+  {
+   "name": "Remorhaz",
+   "cr": 11,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "cold",
+      "fire"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 32,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 195,
+    "ac": 17,
+    "dpr": 32,
+    "toHit": 11
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "fire"
+    ]
+   ]
+  },
+  {
+   "name": "Roc",
+   "cr": 11,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 56,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 248,
+    "ac": 15,
+    "dpr": 56,
+    "toHit": 13
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Roper",
+   "cr": 5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 34,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "Multiattack names Tentacle, which has no damaging attack entry; skipped."
+    ],
+    "hp": 93,
+    "ac": 20,
+    "dpr": 34,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Rust Monster",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 5,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 33,
+    "ac": 14,
+    "dpr": 5,
+    "toHit": 3
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Sahuagin Warrior",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [
+      "acid",
+      "cold"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 8,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 22,
+    "ac": 12,
+    "dpr": 8,
+    "toHit": 3
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Salamander",
+   "cr": 5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "fire"
+     ],
+     "vulnerable": [
+      "cold"
+     ],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 40,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 90,
+    "ac": 15,
+    "dpr": 40,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "fire"
+    ],
+    [
+     "bludgeoning",
+     "fire"
+    ]
+   ]
+  },
+  {
+   "name": "Satyr",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 5,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 31,
+    "ac": 13,
+    "dpr": 5,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ],
+    [
+     "psychic"
+    ]
+   ]
+  },
+  {
+   "name": "Scout",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 12,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Longbow) each time."
+    ],
+    "hp": 16,
+    "ac": 13,
+    "dpr": 12,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Sea Hag",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 10,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 52,
+    "ac": 14,
+    "dpr": 10,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Shadow",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [
+      "acid",
+      "cold",
+      "fire",
+      "lightning",
+      "thunder"
+     ],
+     "immune": [
+      "necrotic",
+      "poison"
+     ],
+     "vulnerable": [
+      "radiant"
+     ],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 5,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 27,
+    "ac": 12,
+    "dpr": 5,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "necrotic"
+    ]
+   ]
+  },
+  {
+   "name": "Shambling Mound",
+   "cr": 5,
+   "features": {
+    "defenses": {
+     "resist": [
+      "cold",
+      "fire"
+     ],
+     "immune": [
+      "lightning"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 36,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 110,
+    "ac": 15,
+    "dpr": 36,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "bludgeoning",
+     "lightning"
+    ]
+   ]
+  },
+  {
+   "name": "Shield Guardian",
+   "cr": 7,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 36,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Regeneration is not valued. It adds effective hit points the estimate does not count."
+    ],
+    "assumptions": [],
+    "hp": 142,
+    "ac": 17,
+    "dpr": 36,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "bludgeoning",
+     "force"
+    ]
+   ]
+  },
+  {
+   "name": "Silver Dragon Wyrmling",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "cold"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 18,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 45,
+    "ac": 17,
+    "dpr": 18,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Young Silver Dragon",
+   "cr": 9,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "cold"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 45,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 168,
+    "ac": 18,
+    "dpr": 45,
+    "toHit": 10
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Adult Silver Dragon",
+   "cr": 16,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "cold"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 63,
+    "saveDpr": 0,
+    "legendaryDpr": 63,
+    "legendaryLairDpr": 84,
+    "legendaryChosen": [
+     "Pounce",
+     "Pounce",
+     "Pounce"
+    ],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 216,
+    "ac": 19,
+    "dpr": 63,
+    "toHit": 13
+   },
+   "lairCr": 17,
+   "actionTypes": [
+    [
+     "slashing",
+     "cold"
+    ],
+    [
+     "cold"
+    ]
+   ]
+  },
+  {
+   "name": "Ancient Silver Dragon",
+   "cr": 23,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "cold"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 84,
+    "saveDpr": 0,
+    "legendaryDpr": 84,
+    "legendaryLairDpr": 112,
+    "legendaryChosen": [
+     "Pounce",
+     "Pounce",
+     "Pounce"
+    ],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 468,
+    "ac": 22,
+    "dpr": 84,
+    "toHit": 17
+   },
+   "lairCr": 24,
+   "actionTypes": [
+    [
+     "slashing",
+     "cold"
+    ],
+    [
+     "cold"
+    ]
+   ]
+  },
+  {
+   "name": "Skeleton",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [
+      "bludgeoning"
+     ],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 6,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 13,
+    "ac": 14,
+    "dpr": 6,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Warhorse Skeleton",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [
+      "bludgeoning"
+     ],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 7,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 22,
+    "ac": 13,
+    "dpr": 7,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Minotaur Skeleton",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [
+      "bludgeoning"
+     ],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 15,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 45,
+    "ac": 12,
+    "dpr": 15,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Solar",
+   "cr": 21,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "poison",
+      "radiant"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 116,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated.",
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 297,
+    "ac": 21,
+    "dpr": 116,
+    "toHit": 15
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "radiant"
+    ]
+   ]
+  },
+  {
+   "name": "Specter",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [
+      "acid",
+      "bludgeoning",
+      "cold",
+      "fire",
+      "lightning",
+      "piercing",
+      "slashing",
+      "thunder"
+     ],
+     "immune": [
+      "necrotic",
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 7,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 22,
+    "ac": 12,
+    "dpr": 7,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "necrotic"
+    ]
+   ]
+  },
+  {
+   "name": "Sphinx of Wonder",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [
+      "necrotic",
+      "psychic",
+      "radiant"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 12,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 24,
+    "ac": 13,
+    "dpr": 12,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "radiant"
+    ]
+   ]
+  },
+  {
+   "name": "Sphinx of Lore",
+   "cr": 11,
+   "features": {
+    "defenses": {
+     "resist": [
+      "necrotic",
+      "radiant"
+     ],
+     "immune": [
+      "psychic"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 42,
+    "saveDpr": 0,
+    "legendaryDpr": 42,
+    "legendaryLairDpr": 56,
+    "legendaryChosen": [
+     "Arcane Prowl",
+     "Arcane Prowl",
+     "Arcane Prowl"
+    ],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 170,
+    "ac": 17,
+    "dpr": 42,
+    "toHit": 8
+   },
+   "lairCr": 12,
+   "actionTypes": [
+    [
+     "slashing"
+    ],
+    [
+     "psychic"
+    ]
+   ]
+  },
+  {
+   "name": "Sphinx of Valor",
+   "cr": 17,
+   "features": {
+    "defenses": {
+     "resist": [
+      "necrotic",
+      "radiant"
+     ],
+     "immune": [
+      "psychic"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 40,
+    "saveDpr": 0,
+    "legendaryDpr": 60,
+    "legendaryLairDpr": 80,
+    "legendaryChosen": [
+     "Arcane Prowl",
+     "Arcane Prowl",
+     "Arcane Prowl"
+    ],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 199,
+    "ac": 17,
+    "dpr": 40,
+    "toHit": 12
+   },
+   "lairCr": 18,
+   "actionTypes": [
+    [
+     "slashing"
+    ],
+    [
+     "thunder"
+    ]
+   ]
+  },
+  {
+   "name": "Spirit Naga",
+   "cr": 8,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 63,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Bite) each time."
+    ],
+    "hp": 135,
+    "ac": 17,
+    "dpr": 63,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Sprite",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 6,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 10,
+    "ac": 15,
+    "dpr": 6,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Spy",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 12,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 27,
+    "ac": 12,
+    "dpr": 12,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "poison"
+    ],
+    [
+     "piercing",
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Stirge",
+   "cr": 0.125,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 6,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 5,
+    "ac": 13,
+    "dpr": 6,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Stone Giant",
+   "cr": 7,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 44,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Stone Club) each time."
+    ],
+    "hp": 126,
+    "ac": 17,
+    "dpr": 44,
+    "toHit": 9
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ],
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Stone Golem",
+   "cr": 10,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "poison",
+      "psychic"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 48,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Slam) each time."
+    ],
+    "hp": 220,
+    "ac": 18,
+    "dpr": 48,
+    "toHit": 10
+   },
+   "actionTypes": [
+    [
+     "bludgeoning",
+     "force"
+    ]
+   ]
+  },
+  {
+   "name": "Storm Giant",
+   "cr": 13,
+   "features": {
+    "defenses": {
+     "resist": [
+      "cold"
+     ],
+     "immune": [
+      "lightning",
+      "thunder"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 72,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Storm Sword) each time."
+    ],
+    "hp": 230,
+    "ac": 16,
+    "dpr": 72,
+    "toHit": 14
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "lightning"
+    ],
+    [
+     "lightning"
+    ]
+   ]
+  },
+  {
+   "name": "Succubus",
+   "cr": 4,
+   "features": {
+    "defenses": {
+     "resist": [
+      "cold",
+      "fire",
+      "poison",
+      "psychic"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 16,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 71,
+    "ac": 15,
+    "dpr": 16,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "psychic"
+    ],
+    [
+     "psychic"
+    ]
+   ]
+  },
+  {
+   "name": "Tarrasque",
+   "cr": 30,
+   "features": {
+    "defenses": {
+     "resist": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "immune": [
+      "fire",
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 144,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Bite) each time."
+    ],
+    "hp": 697,
+    "ac": 25,
+    "dpr": 144,
+    "toHit": 19
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "slashing"
+    ],
+    [
+     "bludgeoning"
+    ],
+    [
+     "thunder"
+    ]
+   ]
+  },
+  {
+   "name": "Tough",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 6,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 32,
+    "ac": 12,
+    "dpr": 6,
+    "toHit": 3
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ],
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Tough Boss",
+   "cr": 4,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 26,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Heavy Crossbow) each time."
+    ],
+    "hp": 82,
+    "ac": 16,
+    "dpr": 26,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ],
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Treant",
+   "cr": 9,
+   "features": {
+    "defenses": {
+     "resist": [
+      "bludgeoning",
+      "piercing"
+     ],
+     "immune": [],
+     "vulnerable": [
+      "fire"
+     ],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 32,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 138,
+    "ac": 16,
+    "dpr": 32,
+    "toHit": 10
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ],
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Troll",
+   "cr": 5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 33,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Regeneration is not valued. It adds effective hit points the estimate does not count."
+    ],
+    "assumptions": [],
+    "hp": 94,
+    "ac": 15,
+    "dpr": 33,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Troll Limb",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 9,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Regeneration is not valued. It adds effective hit points the estimate does not count."
+    ],
+    "assumptions": [],
+    "hp": 14,
+    "ac": 13,
+    "dpr": 9,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Unicorn",
+   "cr": 5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 11,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor.",
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated.",
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 97,
+    "ac": 12,
+    "dpr": 11,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Vampire Familiar",
+   "cr": 3,
+   "features": {
+    "defenses": {
+     "resist": [
+      "necrotic"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 24,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 65,
+    "ac": 15,
+    "dpr": 24,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "necrotic"
+    ]
+   ]
+  },
+  {
+   "name": "Vampire Spawn",
+   "cr": 5,
+   "features": {
+    "defenses": {
+     "resist": [
+      "necrotic"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 16,
+    "saveDpr": 15,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 90,
+    "ac": 16,
+    "dpr": 31,
+    "toHit": 6,
+    "dc": 14
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ],
+    [
+     "piercing",
+     "necrotic"
+    ]
+   ]
+  },
+  {
+   "name": "Vampire",
+   "cr": 13,
+   "features": {
+    "defenses": {
+     "resist": [
+      "necrotic"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 30,
+    "saveDpr": 19,
+    "legendaryDpr": 45,
+    "legendaryLairDpr": 60,
+    "legendaryChosen": [
+     "Deathless Strike",
+     "Deathless Strike",
+     "Deathless Strike"
+    ],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor."
+    ],
+    "assumptions": [],
+    "hp": 195,
+    "ac": 16,
+    "dpr": 49,
+    "toHit": 9,
+    "dc": 17
+   },
+   "lairCr": 14,
+   "actionTypes": [
+    [
+     "bludgeoning",
+     "necrotic"
+    ],
+    [
+     "piercing",
+     "necrotic"
+    ]
+   ]
+  },
+  {
+   "name": "Vrock",
+   "cr": 6,
+   "features": {
+    "defenses": {
+     "resist": [
+      "cold",
+      "fire",
+      "lightning"
+     ],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 40,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Magic Resistance is not valued. It helps against spell-casting parties."
+    ],
+    "assumptions": [],
+    "hp": 152,
+    "ac": 15,
+    "dpr": 40,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "poison"
+    ],
+    [
+     "thunder"
+    ]
+   ]
+  },
+  {
+   "name": "Warrior Infantry",
+   "cr": 0.125,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 4,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 9,
+    "ac": 13,
+    "dpr": 4,
+    "toHit": 3
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Warrior Veteran",
+   "cr": 3,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 20,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 65,
+    "ac": 17,
+    "dpr": 20,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ],
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Water Elemental",
+   "cr": 5,
+   "features": {
+    "defenses": {
+     "resist": [
+      "acid",
+      "fire"
+     ],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 26,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 114,
+    "ac": 14,
+    "dpr": 26,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ],
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Werebear",
+   "cr": 5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 34,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Bite (Bear or Hybrid Form Only)) each time."
+    ],
+    "hp": 135,
+    "ac": 15,
+    "dpr": 34,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "slashing"
+    ],
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Wereboar",
+   "cr": 4,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 26,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Javelin (Humanoid or Hybrid Form Only)) each time."
+    ],
+    "hp": 97,
+    "ac": 15,
+    "dpr": 26,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "piercing"
+    ],
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Wererat",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 16,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Bite (Rat or Hybrid Form Only)) each time."
+    ],
+    "hp": 60,
+    "ac": 13,
+    "dpr": 16,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Weretiger",
+   "cr": 4,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 24,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Bite (Tiger or Hybrid Form Only)) each time."
+    ],
+    "hp": 120,
+    "ac": 12,
+    "dpr": 24,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "slashing"
+    ],
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Werewolf",
+   "cr": 3,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 24,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Bite (Wolf or Hybrid Form Only)) each time."
+    ],
+    "hp": 71,
+    "ac": 15,
+    "dpr": 24,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "slashing"
+    ],
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "White Dragon Wyrmling",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "cold"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 16,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 32,
+    "ac": 16,
+    "dpr": 16,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "cold"
+    ]
+   ]
+  },
+  {
+   "name": "Young White Dragon",
+   "cr": 6,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "cold"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 33,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 123,
+    "ac": 17,
+    "dpr": 33,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "cold"
+    ]
+   ]
+  },
+  {
+   "name": "Adult White Dragon",
+   "cr": 13,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "cold"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 51,
+    "saveDpr": 0,
+    "legendaryDpr": 51,
+    "legendaryLairDpr": 68,
+    "legendaryChosen": [
+     "Pounce",
+     "Pounce",
+     "Pounce"
+    ],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor."
+    ],
+    "assumptions": [],
+    "hp": 200,
+    "ac": 18,
+    "dpr": 51,
+    "toHit": 11
+   },
+   "lairCr": 14,
+   "actionTypes": [
+    [
+     "slashing",
+     "cold"
+    ],
+    [
+     "cold"
+    ]
+   ]
+  },
+  {
+   "name": "Ancient White Dragon",
+   "cr": 20,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "cold"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 72,
+    "saveDpr": 0,
+    "legendaryDpr": 72,
+    "legendaryLairDpr": 96,
+    "legendaryChosen": [
+     "Pounce",
+     "Pounce",
+     "Pounce"
+    ],
+    "lairDpr": 0,
+    "notCounted": [
+     "Legendary Resistance is not valued. It makes the creature harder to disable, so treat the defensive CR as a floor."
+    ],
+    "assumptions": [],
+    "hp": 333,
+    "ac": 20,
+    "dpr": 72,
+    "toHit": 14
+   },
+   "lairCr": 21,
+   "actionTypes": [
+    [
+     "slashing",
+     "cold"
+    ],
+    [
+     "cold"
+    ]
+   ]
+  },
+  {
+   "name": "Wight",
+   "cr": 3,
+   "features": {
+    "defenses": {
+     "resist": [
+      "necrotic"
+     ],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 0,
+    "saveDpr": 12,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "Multiattack gives a count only; used the strongest attack (Life Drain) each time."
+    ],
+    "hp": 82,
+    "ac": 14,
+    "dpr": 12,
+    "dc": 13
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "necrotic"
+    ],
+    [
+     "necrotic"
+    ]
+   ]
+  },
+  {
+   "name": "Will-o’-Wisp",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [
+      "acid",
+      "bludgeoning",
+      "cold",
+      "fire",
+      "necrotic",
+      "piercing",
+      "slashing"
+     ],
+     "immune": [
+      "lightning",
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 11,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 27,
+    "ac": 19,
+    "dpr": 11,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "lightning"
+    ]
+   ]
+  },
+  {
+   "name": "Winter Wolf",
+   "cr": 3,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "cold"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 11,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 75,
+    "ac": 13,
+    "dpr": 11,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Worg",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 7,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 26,
+    "ac": 13,
+    "dpr": 7,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Wraith",
+   "cr": 5,
+   "features": {
+    "defenses": {
+     "resist": [
+      "acid",
+      "bludgeoning",
+      "cold",
+      "fire",
+      "piercing",
+      "slashing"
+     ],
+     "immune": [
+      "necrotic",
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 21,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 67,
+    "ac": 13,
+    "dpr": 21,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "necrotic"
+    ]
+   ]
+  },
+  {
+   "name": "Wyvern",
+   "cr": 6,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 48,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 127,
+    "ac": 14,
+    "dpr": 48,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "piercing",
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Xorn",
+   "cr": 5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 41,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 84,
+    "ac": 19,
+    "dpr": 41,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Zombie",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 5,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 15,
+    "ac": 8,
+    "dpr": 5,
+    "toHit": 3
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Ogre Zombie",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [
+      "poison"
+     ],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 13,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 85,
+    "ac": 8,
+    "dpr": 13,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Allosaurus",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 15,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 51,
+    "ac": 13,
+    "dpr": 15,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Ankylosaurus",
+   "cr": 3,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 18,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 68,
+    "ac": 15,
+    "dpr": 18,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Ape",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 10,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 19,
+    "ac": 12,
+    "dpr": 10,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ],
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Archelon",
+   "cr": 4,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 28,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 90,
+    "ac": 17,
+    "dpr": 28,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Baboon",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 1,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 3,
+    "ac": 12,
+    "dpr": 1,
+    "toHit": 1
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Badger",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [
+      "poison"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 1,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 5,
+    "ac": 11,
+    "dpr": 1,
+    "toHit": 2
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Bat",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 1,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 1,
+    "ac": 12,
+    "dpr": 1,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Black Bear",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 10,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 19,
+    "ac": 11,
+    "dpr": 10,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Blood Hawk",
+   "cr": 0.125,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 4,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 7,
+    "ac": 12,
+    "dpr": 4,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Boar",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 4,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 13,
+    "ac": 11,
+    "dpr": 4,
+    "toHit": 3
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Brown Bear",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 12,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 22,
+    "ac": 11,
+    "dpr": 12,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Camel",
+   "cr": 0.125,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 4,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 17,
+    "ac": 10,
+    "dpr": 4,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Cat",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 1,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 2,
+    "ac": 12,
+    "dpr": 1,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Constrictor Snake",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 0,
+    "saveDpr": 7,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 13,
+    "ac": 13,
+    "dpr": 7,
+    "dc": 12
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Crab",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 1,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 3,
+    "ac": 11,
+    "dpr": 1,
+    "toHit": 2
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Crocodile",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 6,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 13,
+    "ac": 12,
+    "dpr": 6,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Deer",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 2,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 4,
+    "ac": 13,
+    "dpr": 2,
+    "toHit": 2
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Dire Wolf",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 8,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 22,
+    "ac": 14,
+    "dpr": 8,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Draft Horse",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 6,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 15,
+    "ac": 10,
+    "dpr": 6,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Eagle",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 4,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 4,
+    "ac": 12,
+    "dpr": 4,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Elephant",
+   "cr": 4,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 30,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 76,
+    "ac": 12,
+    "dpr": 30,
+    "toHit": 8
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Elk",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 6,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 11,
+    "ac": 10,
+    "dpr": 6,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Flying Snake",
+   "cr": 0.125,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 6,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 5,
+    "ac": 14,
+    "dpr": 6,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Frog",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 1,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 1,
+    "ac": 11,
+    "dpr": 1,
+    "toHit": 3
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Ape",
+   "cr": 7,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 44,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 168,
+    "ac": 12,
+    "dpr": 44,
+    "toHit": 9
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ],
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Badger",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [
+      "poison"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 6,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 15,
+    "ac": 13,
+    "dpr": 6,
+    "toHit": 3
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Bat",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 6,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 22,
+    "ac": 13,
+    "dpr": 6,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Boar",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 10,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 42,
+    "ac": 13,
+    "dpr": 10,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Centipede",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 4,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 9,
+    "ac": 14,
+    "dpr": 4,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Constrictor Snake",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 11,
+    "saveDpr": 13,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 60,
+    "ac": 12,
+    "dpr": 24,
+    "toHit": 6,
+    "dc": 14
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Crab",
+   "cr": 0.125,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 4,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 13,
+    "ac": 15,
+    "dpr": 4,
+    "toHit": 3
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Crocodile",
+   "cr": 5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 39,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 85,
+    "ac": 14,
+    "dpr": 39,
+    "toHit": 8
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Eagle",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [
+      "necrotic",
+      "radiant"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 16,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 26,
+    "ac": 13,
+    "dpr": 16,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "slashing",
+     "radiant"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Elk",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [
+      "necrotic",
+      "radiant"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 16,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 42,
+    "ac": 14,
+    "dpr": 16,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "bludgeoning",
+     "radiant"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Fire Beetle",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [
+      "fire"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 1,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 4,
+    "ac": 13,
+    "dpr": 1,
+    "toHit": 1
+   },
+   "actionTypes": [
+    [
+     "fire"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Frog",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 5,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 18,
+    "ac": 11,
+    "dpr": 5,
+    "toHit": 3
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Goat",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 6,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 19,
+    "ac": 11,
+    "dpr": 6,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Hyena",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 10,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 45,
+    "ac": 12,
+    "dpr": 10,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Lizard",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 6,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 19,
+    "ac": 12,
+    "dpr": 6,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Octopus",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 10,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 45,
+    "ac": 11,
+    "dpr": 10,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Owl",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [
+      "necrotic",
+      "radiant"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 7,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [
+     "Spellcasting is not valued. Spell damage and control are missing from the offensive CR, so a caster is under-estimated."
+    ],
+    "assumptions": [],
+    "hp": 19,
+    "ac": 12,
+    "dpr": 7,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Rat",
+   "cr": 0.125,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 5,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 7,
+    "ac": 13,
+    "dpr": 5,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Scorpion",
+   "cr": 3,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 30,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 52,
+    "ac": 15,
+    "dpr": 30,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ],
+    [
+     "piercing",
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Seahorse",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 9,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 16,
+    "ac": 14,
+    "dpr": 9,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Shark",
+   "cr": 5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 44,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 92,
+    "ac": 13,
+    "dpr": 44,
+    "toHit": 9
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Spider",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 14,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 26,
+    "ac": 14,
+    "dpr": 14,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Toad",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 10,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 39,
+    "ac": 11,
+    "dpr": 10,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Venomous Snake",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 10,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 11,
+    "ac": 14,
+    "dpr": 10,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Vulture",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [
+      "necrotic"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 9,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 25,
+    "ac": 10,
+    "dpr": 9,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Wasp",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 10,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 22,
+    "ac": 13,
+    "dpr": 10,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Weasel",
+   "cr": 0.125,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 5,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 9,
+    "ac": 13,
+    "dpr": 5,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Giant Wolf Spider",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 10,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 11,
+    "ac": 13,
+    "dpr": 10,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Goat",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 1,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 4,
+    "ac": 10,
+    "dpr": 1,
+    "toHit": 2
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Hawk",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 1,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 1,
+    "ac": 13,
+    "dpr": 1,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Hippopotamus",
+   "cr": 4,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 32,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 82,
+    "ac": 14,
+    "dpr": 32,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Hunter Shark",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 14,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 45,
+    "ac": 12,
+    "dpr": 14,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Hyena",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 3,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 5,
+    "ac": 11,
+    "dpr": 3,
+    "toHit": 2
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Jackal",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 1,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 3,
+    "ac": 12,
+    "dpr": 1,
+    "toHit": 1
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Killer Whale",
+   "cr": 3,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 21,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 90,
+    "ac": 12,
+    "dpr": 21,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Lion",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 14,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 22,
+    "ac": 12,
+    "dpr": 14,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Lizard",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 1,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 2,
+    "ac": 10,
+    "dpr": 1,
+    "toHit": 2
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Mammoth",
+   "cr": 6,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 36,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 126,
+    "ac": 13,
+    "dpr": 36,
+    "toHit": 10
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Mastiff",
+   "cr": 0.125,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 4,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 5,
+    "ac": 12,
+    "dpr": 4,
+    "toHit": 3
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Mule",
+   "cr": 0.125,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 4,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 11,
+    "ac": 10,
+    "dpr": 4,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Octopus",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 1,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 3,
+    "ac": 12,
+    "dpr": 1,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Owl",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 1,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 1,
+    "ac": 11,
+    "dpr": 1,
+    "toHit": 3
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Panther",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 6,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 13,
+    "ac": 13,
+    "dpr": 6,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Piranha",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 1,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 1,
+    "ac": 13,
+    "dpr": 1,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Plesiosaurus",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 11,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 68,
+    "ac": 13,
+    "dpr": 11,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Polar Bear",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [
+      "cold"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 18,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 42,
+    "ac": 12,
+    "dpr": 18,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Pony",
+   "cr": 0.125,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 4,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 11,
+    "ac": 10,
+    "dpr": 4,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Pteranodon",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 6,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 13,
+    "ac": 13,
+    "dpr": 6,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Rat",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 1,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 1,
+    "ac": 10,
+    "dpr": 1,
+    "toHit": 2
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Raven",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 1,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 2,
+    "ac": 12,
+    "dpr": 1,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Reef Shark",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 7,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 22,
+    "ac": 12,
+    "dpr": 7,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Rhinoceros",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 14,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 45,
+    "ac": 13,
+    "dpr": 14,
+    "toHit": 7
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Riding Horse",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 7,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 13,
+    "ac": 11,
+    "dpr": 7,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Saber-Toothed Tiger",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 22,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 52,
+    "ac": 13,
+    "dpr": 22,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Scorpion",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 4,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 1,
+    "ac": 11,
+    "dpr": 4,
+    "toHit": 2
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Seahorse",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 0,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [
+     "No action with readable damage was found, so there is no offensive estimate.",
+     "No readable attack or save action."
+    ],
+    "hp": 1,
+    "ac": 12
+   },
+   "actionTypes": []
+  },
+  {
+   "name": "Spider",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 3,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 1,
+    "ac": 12,
+    "dpr": 3,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Swarm of Bats",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 5,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 11,
+    "ac": 12,
+    "dpr": 5,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Swarm of Insects",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 6,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 19,
+    "ac": 11,
+    "dpr": 6,
+    "toHit": 3
+   },
+   "actionTypes": [
+    [
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Swarm of Piranhas",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 8,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 28,
+    "ac": 13,
+    "dpr": 8,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Swarm of Rats",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 5,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 14,
+    "ac": 10,
+    "dpr": 5,
+    "toHit": 2
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Swarm of Ravens",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 5,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 11,
+    "ac": 12,
+    "dpr": 5,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Swarm of Venomous Snakes",
+   "cr": 2,
+   "features": {
+    "defenses": {
+     "resist": [
+      "bludgeoning",
+      "piercing",
+      "slashing"
+     ],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 8,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 36,
+    "ac": 14,
+    "dpr": 8,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Tiger",
+   "cr": 1,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 10,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 30,
+    "ac": 13,
+    "dpr": 10,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "slashing"
+    ]
+   ]
+  },
+  {
+   "name": "Triceratops",
+   "cr": 5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 38,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 114,
+    "ac": 14,
+    "dpr": 38,
+    "toHit": 9
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Tyrannosaurus Rex",
+   "cr": 8,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 58,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 136,
+    "ac": 13,
+    "dpr": 58,
+    "toHit": 10
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ],
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Venomous Snake",
+   "cr": 0.125,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 7,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 5,
+    "ac": 12,
+    "dpr": 7,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing",
+     "poison"
+    ]
+   ]
+  },
+  {
+   "name": "Vulture",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 2,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 5,
+    "ac": 10,
+    "dpr": 2,
+    "toHit": 2
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Warhorse",
+   "cr": 0.5,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 9,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 19,
+    "ac": 11,
+    "dpr": 9,
+    "toHit": 6
+   },
+   "actionTypes": [
+    [
+     "bludgeoning"
+    ]
+   ]
+  },
+  {
+   "name": "Weasel",
+   "cr": 0,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 1,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 1,
+    "ac": 13,
+    "dpr": 1,
+    "toHit": 5
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  },
+  {
+   "name": "Wolf",
+   "cr": 0.25,
+   "features": {
+    "defenses": {
+     "resist": [],
+     "immune": [],
+     "vulnerable": [],
+     "nonmagicalOnly": []
+    },
+    "attackDpr": 5,
+    "saveDpr": 0,
+    "legendaryDpr": 0,
+    "legendaryLairDpr": 0,
+    "legendaryChosen": [],
+    "lairDpr": 0,
+    "notCounted": [],
+    "assumptions": [],
+    "hp": 11,
+    "ac": 12,
+    "dpr": 5,
+    "toHit": 4
+   },
+   "actionTypes": [
+    [
+     "piercing"
+    ]
+   ]
+  }
+ ]
+}

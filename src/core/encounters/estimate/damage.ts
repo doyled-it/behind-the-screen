@@ -209,6 +209,18 @@ function readMultiattack(desc: string, candidates: ParsedAction[]): Multi {
       );
     }
   }
+  const stated = new RegExp(
+    `\\bmakes?\\s+${COUNT}\\s+(?:(?:melee|ranged|weapon)\\s+)*attacks?\\b`,
+    "i",
+  ).exec(desc);
+  if (stated && parts.length > 0) {
+    const total = countOf(stated[1] ?? "0");
+    if (parts.length < total) {
+      assumptions.push(
+        `Multiattack says ${stated[1]} attacks but only ${parts.length} with damage could be found; the rest are not counted.`,
+      );
+    }
+  }
   return { parts, assumptions };
 }
 
