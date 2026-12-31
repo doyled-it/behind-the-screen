@@ -89,3 +89,14 @@ Challenges:
 4. Averaging defense and offense can hide a glass cannon. Answer: both halves are always shown, and a gap of three or more CR adds a warning item.
 
 Concessions: casters are under-valued, and CR above 17 rests on interpolation. Both are labelled. The recommendation stands.
+
+## Results (gate G record)
+
+Full record: [evidence](../../research/2026-12-31-homebrew-cr-evidence.md).
+
+- Route: original fit from the SRD 5.2.1's 330 stat blocks. The SRD has no creation table, so no DMG number is used.
+- Out of sample (leave one out): 58% exact, 89% within one CR step, 96% within two, 98% within three. Mean error 0.59 steps, bias +0.20.
+- Golden table: 32 SRD creatures from CR 0 to 30, each within its stated tolerance (0 to 2 steps). Tolerances were set after seeing the result.
+- Known misses (pinned in tests): Balor, Mummy Lord, Hydra, Kraken, all at least 3 steps low, because prose-only features are not valued.
+- Lair figure: weak, shown as a separate `lairCr` only, floored at `cr`.
+- Tests: 133 estimate tests in 8 files, 411 in the suite. Lint, typecheck, build and format check clean.
