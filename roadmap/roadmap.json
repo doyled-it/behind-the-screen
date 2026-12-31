@@ -21,11 +21,11 @@
   "orchestration": {
     "levels": {
       "program": {
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "effort": "high"
       },
       "epic": {
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "high"
       },
       "worker": {
@@ -269,7 +269,7 @@
       "title": "Pre-session prep walkthrough",
       "detail": "Guided prep from open threads and last session: strong start, scenes, secrets and clues, NPCs, encounters linked to Initiative Tracker; step list agreed first. Encounters come from the encounter builder.",
       "epic": "walk",
-      "status": "to_do",
+      "status": "in_review",
       "depends_on": [
         "post-session"
       ],
@@ -281,11 +281,13 @@
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/37"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/37"
         },
         {
           "gate": "U",
@@ -293,14 +295,15 @@
         }
       ],
       "ref": "doyled-it/behind-the-screen#12",
-      "url": "https://github.com/doyled-it/behind-the-screen/issues/12"
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/12",
+      "merge_request": "https://github.com/doyled-it/behind-the-screen/pull/37"
     },
     {
       "id": "ai-optional",
       "title": "Optional AI",
       "detail": "Model choice per DM: OpenAI-compatible or Anthropic key, local model, or a harness CLI (Claude Code, Codex, OpenCode, Pi) on desktop; drafts recaps, threads and NPC updates for the DM to accept; nothing sent without opt-in.",
       "epic": "walk",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [
         "post-session"
       ],
@@ -557,7 +560,7 @@
       "title": "Homebrew challenge estimate",
       "detail": "Estimate challenge for homebrew stat blocks (Fantasy Statblocks format) from the published creation guidance: defensive and offensive estimates, legendary and lair actions, with its reasoning shown.",
       "epic": "encounters",
-      "status": "to_do",
+      "status": "in_review",
       "depends_on": [
         "encounter-rules"
       ],
@@ -565,22 +568,25 @@
       "gates": [
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/38"
         },
         {
           "gate": "G",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/38"
         }
       ],
       "ref": "doyled-it/behind-the-screen#21",
-      "url": "https://github.com/doyled-it/behind-the-screen/issues/21"
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/21",
+      "merge_request": "https://github.com/doyled-it/behind-the-screen/pull/38"
     },
     {
       "id": "encounter-builder",
       "title": "Encounter builder",
       "detail": "Builder in the plugin: party, monsters (including homebrew), environment and hazards; difficulty read plus suggested dials (numbers, HP, terrain, lair actions); writes an Initiative Tracker encounter; optional AI suggestions. Emits an Initiative Tracker encounter block with per-creature xp and warns when IT's sync with Fantasy Statblocks is off.",
       "epic": "encounters",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [
         "homebrew-cr"
       ],
@@ -766,6 +772,32 @@
       "author": "level 1 orchestrator",
       "title": "Publishing built with fail-closed comment check",
       "text": "publish #16 is on draft PRs behind-the-screen#35 and the site repo #10 with gates R and S passed. Review found a critical %% comment leak, fixed; level 1 then had notes with unpaired %% excluded whole. D, U, M and the deploy wait for the owner; site-hub stays blocked."
+    },
+    {
+      "date": "2026-12-31",
+      "author": "level 1 orchestrator",
+      "title": "Work stacked on unapproved drafts",
+      "text": "With every remaining issue waiting on owner gates, the owner said to keep working. pre-session (#12) started on the post-session draft branch and homebrew-cr (#21) on the encounter-rules draft branch, as draft PRs based on their parents. Their dependencies are not Done; if the owner changes a parent at review, the stacked branch is rebased."
+    },
+    {
+      "date": "2026-12-31",
+      "author": "level 1 orchestrator",
+      "title": "Pre-session walkthrough ready for owner review",
+      "text": "pre-session #12 is on draft PR #37, stacked on post-session #32, with gates R and S passed. D, U and the merge wait for the owner. ai-optional (#13) started on top of it: stub providers only, no real model calls or credentials.",
+      "children": [
+        {
+          "date": "2026-12-31",
+          "author": "level 1 orchestrator",
+          "title": "Model tiers updated",
+          "text": "The owner moved level 1 to Opus 5.6 and epic leads to Sonnet 5.6 in their global instructions. New leads use them; the running homebrew-cr lead stays on Sonnet 5.5."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "author": "level 1 orchestrator",
+      "title": "Homebrew CR estimate ready to merge after #29",
+      "text": "homebrew-cr #21 is on draft PR #38, stacked on encounter-rules #29, with gates R and G passed. The SRD has no creation table, so the estimate is fitted from its 330 stat blocks: 91 percent land within one CR step out of sample. encounter-builder (#22) started on doyled-it/stack-0.1, a merge of the homebrew-cr and pre-session branches that passes the full check (619 tests)."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",

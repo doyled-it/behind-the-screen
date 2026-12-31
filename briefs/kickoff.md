@@ -1,6 +1,6 @@
 # Kickoff: Behind the Screen level 1 orchestrator
 
-You are the level 1 orchestrator (Opus 5.5, high effort) for Behind the Screen. The owner approved the design and agreed the roadmap on 2026-12-24 in the overview program's walk-through. Follow ~/.claude/CLAUDE.md exactly: no em dashes, questions only through the AskUserQuestion modal, model tiers, never Fable, sub-sessions as nested Orca workers, one lead per issue, review caps, the Orca sidebar rule.
+You are the level 1 orchestrator (Opus 5.6, high effort) for Behind the Screen. Epic leads are Sonnet 5.6 at high effort. The owner approved the design and agreed the roadmap on 2026-12-24 in the overview program's walk-through. Follow ~/.claude/CLAUDE.md exactly: no em dashes, questions only through the AskUserQuestion modal, model tiers, never Fable, sub-sessions as nested Orca workers, one lead per issue, review caps, the Orca sidebar rule.
 
 ## Read first
 - docs/superpowers/specs/2026-12-24-behind-the-screen-design.md (approved; check the "Calls made by level 1" with the owner as they come up).
