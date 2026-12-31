@@ -60,7 +60,7 @@ Obsidian's secret storage (`app.secretStorage`) arrived in 1.11.4 (`obsidian.d.t
 - Keys go in secret storage. The guide says the value is kept in local storage for that vault, not in plugin settings. It does not say whether it is encrypted or synced, so the plugin claims neither. Secret storage is shared between plugins, so other installed plugins can read it. The settings screen says this.
 - **Fallback: none (level 1 default, owner to confirm).** Below 1.11.4 AI drafting is unavailable and the settings screen says to update. Everything else in the plugin works as before. `data.json` is plain text inside the vault and may sync, so it is never used for keys. `manifest.json` is unchanged.
 - One secret per provider, `bts-ai-anthropic`, `bts-ai-openai` or `bts-ai-local`. Its value is JSON holding the key and the origin it was entered for. The key is returned only when the origin matches, so a key saved for one address is never sent to another. Change the address and the DM enters the key again.
-- The key is read only when a request is sent, goes only in the `Authorization` header, is shown nowhere (the input is never pre-filled), and is replaced by `[key]` in any server error text before it is shown.
+- The key is read to check that one is saved, and is sent only when Send is pressed. It goes only in the `Authorization` header, is shown nowhere (the input is never pre-filled), and is replaced by `[key]` in server error text and, as the exact key, in a successful reply before either is shown.
 
 ## Where AI settings live
 
@@ -74,8 +74,10 @@ The settings line reads:
 
 - Anthropic and OpenAI-compatible: the full endpoint URL.
 - Local model: the full endpoint URL, plus "this device" for a loopback address or "another machine" otherwise.
-- Claude Code: the program, "which sends it to the account Claude Code is signed in to".
-- Pi: the program, "which sends it to the model provider set up in Pi".
+- Claude Code: the program, "which sends them to the account Claude Code is signed in to".
+- Pi: the program, "which sends them to the model provider set up in Pi".
+
+Both program sentences end with "The program's own settings and environment variables can change where it sends." The fingerprint is unchanged (program text, and for Pi the model), so a different `claude` earlier on `PATH` does not lapse consent; the path shown on the send screen is the one that runs.
 
 ## Addresses
 
@@ -87,9 +89,9 @@ Defaults: `https://api.anthropic.com`, `https://api.openai.com/v1`, `http://loca
 
 The button in a walkthrough reads "Draft with <label>". Pressing it opens one modal with three states.
 
-1. **Before sending.** Where it goes, the model, and the whole payload: for HTTP the method, URL, header names (the key shown as "your saved key, not shown") and the JSON body; for a program the path, each argument, the environment variables the plugin adds and the text on standard input. Buttons: Send, Cancel. The preview is rendered from the same object that is sent.
-2. **Waiting.** A spinner line and Cancel. Cancelling a program kills its process tree. Cancelling an HTTP request stops waiting; the request has already left and may still be billed, and the screen says so.
-3. **Result.** The cleaned draft, a note of what was removed, and for the player recap a line saying this text is player-visible and should be checked for secrets. Buttons: Replace my text, Add below my text, Discard. With an empty field only "Use draft" and Discard show.
+1. **Before sending.** Where it goes, the model, and the whole payload: for HTTP the method, URL, header names (the key shown as "your saved key, not shown") and the JSON body; for a program the path, each argument, the environment variables the plugin adds and the text on standard input, plus lines saying the program is first run with `--version` (which gets no notes) and adds a few lines of its own that are not shown, such as the model name, the date and the temporary folder it runs in (on Windows that folder path holds the account name). The hint reads "This is everything that will be sent. Nothing leaves until you press Send." for HTTP and "This is everything the plugin hands to the program. Nothing leaves until you press Send." for a program. Buttons: Send, Cancel. The preview is rendered from the same object that is sent.
+2. **Waiting.** A spinner line and Cancel. Cancelling a program kills its process tree (on Windows with `taskkill /pid <pid> /T /F`, started by absolute path from `SystemRoot`). A run stopped by the tool guard or the output limit, and every run when Obsidian quits or the plugin unloads, gets SIGKILL at once, and its temporary folder is removed. Cancelling an HTTP request stops waiting; the request has already left and may still be billed, and the screen says so.
+3. **Result.** The cleaned draft, a note of what was removed, and, for the player recap, an NPC update and a thread update, a line saying this text is player-visible and should be checked for secrets ("Players can read a recap. Check it for secrets.", or "This line goes in the open part of the note, where players may read it. Check it for secrets."). The NPC and thread warning is level 1 default, owner to confirm. Buttons: Replace my text, Add below my text, Discard. With an empty field only "Use draft" and Discard show.
 
 The send screen appears before every send (level 1 default, owner to confirm). There is no "do not ask again".
 
@@ -108,7 +110,9 @@ A fixed system prompt per draft kind, and one user message holding the campaign 
 | `next-seeds` | the "What happened" notes |
 | `strong-start`, `scene-ideas`, `secret-ideas` | last session's recap, open thread names |
 
-The GM notes go to the model. The preview shows them, and the DM decides.
+The GM notes go to the model. The preview shows them, and the DM decides. The `recap`, `npc-update` and `thread-update` sentences each tell the model to leave out anything the notes mark or imply is secret (level 1 default, owner to confirm for the last two).
+
+Hidden characters are removed from every outbound value (campaign, session name, the DM's text, block labels and block text) so nothing unseen is sent and the preview is exact. "Hidden" means control (`Cc`), format (`Cf`) and default-ignorable code points, except newline, tab and a single U+FE0E or U+FE0F. The DM's text in the field is never changed.
 
 Note text is untrusted: a note can carry instructions aimed at the model. Each context block is wrapped in a delimiter and the system prompt says blocks are material, not instructions. That is a mitigation and not a guarantee, so the two real defences are that the model has no tools and that its output is cleaned.
 
@@ -117,14 +121,16 @@ Note text is untrusted: a note can carry instructions aimed at the model. Each c
 Model output is untrusted. Before it reaches a field:
 
 - backticks and code fence lines are removed (Dataview, Templater and button plugins run code from them);
-- `<` and `>` become `‹` and `›` (no HTML, no Templater tags, no quote or callout markers);
-- Markdown links keep their text and lose their target, any remaining `scheme://`, `data:`, `javascript:`, `file:`, `mailto:` or `obsidian:` address becomes "(link removed)";
+- `<` becomes `‹` (no HTML, no Templater tags), and leading `>` markers are removed (no quote or callout markers);
+- Unicode space characters become plain spaces and the same invisible characters as above are removed, so a leading no-break space cannot hide a marker that a later trim would expose;
+- Markdown links keep their text and lose their target, link definitions are removed even inside list items, any remaining `scheme://`, `http:` with any number of slashes, a `//host` address, `data:`, `javascript:`, `file:`, `mailto:` or `obsidian:` address becomes "(link removed)";
 - `!` before `[` is removed, so nothing embeds or loads on open;
-- `%%`, heading markers at the start of a line and rule lines are removed, so a draft cannot hide text or break the note's sections;
+- `%%`, `$$`, heading markers at the start of a line and rule lines are removed, so a draft cannot hide text or break the note's sections;
+- `::` becomes `:`, so a Dataview inline field cannot be written;
 - for one-line-per-item kinds, list markers are stripped;
 - the result is capped at 20,000 characters.
 
-The same cleaning applies to every provider. The DM's own text is never altered.
+The steps repeat until the text stops changing. If it is still changing after 8 passes the draft is dropped (empty text, with the label "text that kept changing"), and the DM sees "The model sent nothing usable." The same cleaning applies to every provider. The DM's own text is never altered.
 
 ## HTTP requests
 
@@ -140,7 +146,7 @@ Desktop only. Node modules are loaded only inside the function that spawns, behi
 
 Common rules: argument array, no shell, prompt on standard input (never an argument), a new empty temporary directory as the working directory (removed afterwards), timeout, cancel kills the process group, output size capped, stderr shown only as a short redacted tail. The program path is blank (found on `PATH` plus the usual install folders), a bare name or an absolute path. The program's own folder is added to `PATH`, so an npm-installed CLI finds `node` when Obsidian was started from the desktop. Windows `.cmd` and `.bat` shims are refused because they need a shell, so an npm-installed Pi does not work on Windows. The program inherits Obsidian's environment; the preview lists only what the plugin adds, and says so.
 
-Before each run the plugin runs `<program> --version` and refuses anything older than the version the flags were checked against: Claude Code 2.1.358, Pi 1.12.0 (level 1 default, owner to confirm). Pi accepts unknown `--` flags without an error, so an older build could silently ignore a safety flag.
+Before each run the plugin runs `<program> --version` and refuses anything older than the version the flags were checked against: Claude Code 2.1.358, Pi 1.12.0 (level 1 default, owner to confirm). It matches the whole version line (`2.1.358 (Claude Code)`, `1.12.0`), so a pre-release suffix or another program is refused. On Windows the program search skips the fixed `/opt/homebrew/bin` and `/usr/local/bin` folders, which would resolve to the drive root. Pi accepts unknown `--` flags without an error, so an older build could silently ignore a safety flag.
 
 ### Claude Code
 
@@ -164,12 +170,12 @@ Residual: hooks and settings from an organisation's managed policy still apply.
 ```
 pi -p --mode json --no-tools --no-extensions --no-mcp --no-skills
   --no-prompt-templates --no-context-files --no-themes --no-session
-  --no-approve --offline --system-prompt <fixed text> [--model <provider/id>]
+  --no-approve --offline --system-prompt <fixed text> --append-system-prompt "" [--model <provider/id>]
 ```
 
 Sources: `pi --help` at 1.12.0, `docs/cli.md` and `docs/json.md` in https://github.com/earendil-works/pi. `--no-tools` disables built-in, extension and MCP tools. Piped input is taken verbatim; `@file` expansion applies only to arguments (`dist/cli/initial-message.js`). The user message starts with fixed text, so note text cannot begin it with `/`.
 
-The plugin fails the draft if any tool call or tool execution event appears.
+The empty `--append-system-prompt` skips the `APPEND_SYSTEM.md` lookup and adds nothing (checked against Pi 1.12.0 source). The plugin fails the draft if any tool call or tool execution event appears, and also when an event is too large or deep to check.
 
 Residual: the DM's Pi settings and credentials still load, and there is no operating system sandbox.
 
