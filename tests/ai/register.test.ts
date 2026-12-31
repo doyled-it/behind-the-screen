@@ -72,3 +72,16 @@ describe("registerAi", () => {
     expect(() => plugin.onunload()).not.toThrow();
   });
 });
+
+describe("M4: quitting", () => {
+  it("disposes programs on the workspace quit event and on unload", () => {
+    const dispose = vi.spyOn(AiProvider.prototype, "dispose");
+    const plugin = new BehindTheScreenPlugin(app as never, {} as never);
+    registerAi(plugin);
+    app.emit("ws:quit");
+    expect(dispose).toHaveBeenCalledTimes(1);
+    plugin.onunload();
+    expect(dispose).toHaveBeenCalledTimes(2);
+    dispose.mockRestore();
+  });
+});

@@ -93,6 +93,12 @@ export class AiProvider implements DraftProvider {
     for (const h of [...this.open]) h.cancel();
   }
 
+  /** For quit and unload: cancels sends, then kills any live program at once. */
+  dispose(): void {
+    this.cancelAll();
+    this.runner?.dispose?.();
+  }
+
   private getRunner(): ProcessRunner | null {
     if (this.runner === undefined) this.runner = this.deps.runner();
     return this.runner;

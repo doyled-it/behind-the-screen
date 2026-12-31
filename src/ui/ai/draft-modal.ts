@@ -1,5 +1,5 @@
 import { Modal, setIcon, type App } from "obsidian";
-import { cleanDraft, isPlayerVisible } from "../../core/ai/clean";
+import { cleanDraft, playerWarning } from "../../core/ai/clean";
 import { DraftError, type Reply } from "../../core/ai/errors";
 import type { DraftKind } from "../../core/post-session/draft-provider";
 
@@ -78,7 +78,9 @@ class DraftModal extends Modal {
       el.createEl("p", { cls: "bts-ai-model", text: `Model: ${this.o.model}` });
     el.createEl("p", {
       cls: "bts-ai-hint",
-      text: "This is everything that will be sent. Nothing leaves until you press Send.",
+      text: this.o.http
+        ? "This is everything that will be sent. Nothing leaves until you press Send."
+        : "This is everything the plugin hands to the program. Nothing leaves until you press Send.",
     });
     const pre = el.createEl("pre", { cls: "bts-ai-preview" });
     pre.setText(this.o.preview);
@@ -149,12 +151,8 @@ class DraftModal extends Modal {
     if (reply.truncated) {
       el.createEl("p", { cls: "bts-ai-hint", text: "The reply was cut off at the length limit." });
     }
-    if (isPlayerVisible(this.o.kind)) {
-      el.createEl("p", {
-        cls: "bts-ai-warning",
-        text: "Players can read a recap. Check it for secrets.",
-      });
-    }
+    const warning = playerWarning(this.o.kind);
+    if (warning !== null) el.createEl("p", { cls: "bts-ai-warning", text: warning });
     const row = el.createDiv({ cls: "bts-ai-buttons" });
     const text = cleaned.text;
     if (this.o.hasText) {

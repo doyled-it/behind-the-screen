@@ -152,12 +152,14 @@ export class AiSettingsTab extends PluginSettingTab {
           }
           if (input) input.value = "";
           redraw();
+          this.apply();
         }),
       );
       keySetting.addButton((b) =>
         b.setButtonText("Remove key").onClick(() => {
           clearKey(store, id);
           redraw();
+          this.apply();
         }),
       );
     }

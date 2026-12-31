@@ -28,6 +28,14 @@ export function isPlayerVisible(kind: DraftKind): boolean {
   return kind === "recap";
 }
 
+/** A warning for kinds whose text is written where players may read it, or null. Level 1 default, owner to confirm. */
+export function playerWarning(kind: DraftKind): string | null {
+  if (kind === "recap") return "Players can read a recap. Check it for secrets.";
+  if (kind === "npc-update" || kind === "thread-update")
+    return "This line goes in the open part of the note, where players may read it. Check it for secrets.";
+  return null;
+}
+
 const LABELS = [
   "hidden characters",
   "code formatting",

@@ -122,6 +122,8 @@ export interface ProcessRunner {
     spec: CliSpec,
     opts: { signal: AbortSignal; guard: (line: string) => string | null },
   ): Promise<{ code: number | null; stdout: string; stderr: string }>;
+  /** Kills every live program at once and removes its temporary folder. */
+  dispose?(): void;
 }
 
 export interface Timers {

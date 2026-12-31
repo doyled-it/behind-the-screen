@@ -196,3 +196,155 @@ d("node runner", () => {
     expect(r.resolve("rel-tool")).toBeNull();
   });
 });
+
+d("round 1: kill behaviour", () => {
+  const guardBad = (line: string) => (line === "BAD" ? "A tool was listed." : null);
+
+  it("M3: kills at once when the guard stops a program that ignores SIGTERM", async () => {
+    const late = path.join(dir, "late.txt");
+    const prog = script(
+      "stubborn.js",
+      `process.on("SIGTERM",()=>{});process.stdout.write("BAD\\n");setTimeout(()=>require("fs").writeFileSync(${JSON.stringify(late)},"x"),700);setInterval(()=>{},1000)`,
+    );
+    const r = createNodeRunner(modules(), { killGraceMs: 5000, timers: nodeTimers });
+    await expect(
+      r.run(spec(prog), { signal: new AbortController().signal, guard: guardBad }),
+    ).rejects.toThrow("A tool was listed.");
+    await new Promise((x) => setTimeout(x, 1200));
+    expect(fs.existsSync(late)).toBe(false);
+  });
+
+  it("M3: kills at once on the output limit", async () => {
+    const late = path.join(dir, "late2.txt");
+    const prog = script(
+      "loud.js",
+      `process.on("SIGTERM",()=>{});process.stdout.write("x".repeat(5000));setTimeout(()=>require("fs").writeFileSync(${JSON.stringify(late)},"x"),700);setInterval(()=>{},1000)`,
+    );
+    const r = createNodeRunner(modules(), {
+      maxBytes: 1000,
+      killGraceMs: 5000,
+      timers: nodeTimers,
+    });
+    await expect(
+      r.run(spec(prog), { signal: new AbortController().signal, ...noGuard }),
+    ).rejects.toThrow("too much output");
+    await new Promise((x) => setTimeout(x, 1200));
+    expect(fs.existsSync(late)).toBe(false);
+  });
+
+  it("M4: dispose kills every live program and removes its folder", async () => {
+    const pidFile = path.join(dir, "d.pid");
+    const prog = script(
+      "live.js",
+      `process.on("SIGTERM",()=>{});require("fs").writeFileSync(${JSON.stringify(pidFile)},String(process.pid));setInterval(()=>{},1000)`,
+    );
+    const r = createNodeRunner(modules(), { killGraceMs: 5000, timers: nodeTimers });
+    const p = r.run(spec(prog), { signal: new AbortController().signal, ...noGuard });
+    const failed = expect(p).rejects.toBeInstanceOf(Error);
+    for (let i = 0; i < 100 && !fs.existsSync(pidFile); i++)
+      await new Promise((x) => setTimeout(x, 20));
+    await new Promise((x) => setTimeout(x, 100));
+    r.dispose?.();
+    await failed;
+    const pid = Number(fs.readFileSync(pidFile, "utf8"));
+    let alive = true;
+    for (let i = 0; i < 40 && alive; i++) {
+      try {
+        process.kill(pid, 0);
+        await new Promise((x) => setTimeout(x, 25));
+      } catch {
+        alive = false;
+      }
+    }
+    expect(alive).toBe(false);
+    expect(fs.readdirSync(tmp)).toEqual([]);
+  });
+});
+
+describe("round 1: Windows behaviour with fake modules", () => {
+  interface Call {
+    program: string;
+    args: string[];
+    opts: Record<string, unknown>;
+  }
+  function winModules(existing: string[], env: Record<string, string> = {}) {
+    const calls: Call[] = [];
+    const removed: string[] = [];
+    const mkChild = (pid: number) => {
+      const handlers: Record<string, ((...a: unknown[]) => void)[]> = {};
+      const stream = { on: () => undefined, destroy: () => undefined };
+      return {
+        pid,
+        stdout: stream,
+        stderr: stream,
+        stdin: { on: () => undefined, end: () => undefined },
+        on: (n: string, cb: (...a: unknown[]) => void) => {
+          (handlers[n] ??= []).push(cb);
+        },
+        unref: () => undefined,
+        kill: () => undefined,
+      };
+    };
+    const fake: NodeModules = {
+      childProcess: {
+        spawn: (program: string, args: string[], opts: Record<string, unknown>) => {
+          calls.push({ program, args, opts });
+          return mkChild(calls.length === 1 ? 4321 : 9);
+        },
+      } as never,
+      fs: {
+        statSync: (f: string) => {
+          if (!existing.includes(f)) throw new Error("ENOENT");
+          return { isFile: () => true };
+        },
+        accessSync: () => undefined,
+        constants: { X_OK: 1 },
+        mkdtempSync: (p: string) => `${p}1`,
+        rmSync: (f: string) => void removed.push(f),
+      } as never,
+      os: { tmpdir: () => "C:\\Temp", homedir: () => "C:\\Users\\dm" } as never,
+      path: path.win32,
+      env: { PATH: "C:\\bin", SystemRoot: "C:\\Windows", ...env },
+      platform: "win32",
+    };
+    return { fake, calls, removed };
+  }
+
+  it("I6: does not search folders at the drive root", () => {
+    const { fake } = winModules([
+      "\\usr\\local\\bin\\claude.exe",
+      "\\opt\\homebrew\\bin\\claude.exe",
+    ]);
+    expect(createNodeRunner(fake, { timers: nodeTimers }).resolve("claude")).toBeNull();
+  });
+
+  it("I6: still finds a program in PATH and in the user's own folder", () => {
+    const { fake } = winModules(["C:\\bin\\claude.exe", "C:\\Users\\dm\\.local\\bin\\pi.exe"]);
+    const r = createNodeRunner(fake, { timers: nodeTimers });
+    expect(r.resolve("claude")).toBe("C:\\bin\\claude.exe");
+    expect(r.resolve("pi")).toBe("C:\\Users\\dm\\.local\\bin\\pi.exe");
+  });
+
+  it("M5: a name already ending in .exe is not given a second one", () => {
+    const { fake } = winModules(["C:\\bin\\claude.exe"]);
+    expect(createNodeRunner(fake, { timers: nodeTimers }).resolve("claude.exe")).toBe(
+      "C:\\bin\\claude.exe",
+    );
+  });
+
+  it("M5: hides the window and kills the tree with taskkill by absolute path", async () => {
+    const { fake, calls } = winModules(["C:\\bin\\claude.exe"]);
+    const r = createNodeRunner(fake, { killGraceMs: 10, timers: nodeTimers });
+    const ac = new AbortController();
+    const p = r.run(spec("claude"), { signal: ac.signal, ...noGuard });
+    const failed = expect(p).rejects.toThrow("Cancelled.");
+    expect(calls[0]?.opts.windowsHide).toBe(true);
+    ac.abort();
+    await failed;
+    const kill = calls[1];
+    expect(kill?.program).toBe("C:\\Windows\\System32\\taskkill.exe");
+    expect(kill?.args).toEqual(["/pid", "4321", "/T", "/F"]);
+    expect(kill?.opts.windowsHide).toBe(true);
+    expect(kill?.opts.shell).toBe(false);
+  });
+});

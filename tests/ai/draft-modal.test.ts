@@ -172,3 +172,37 @@ describe("draft modal", () => {
     expect(el.findAll("bts-ai-icon").every((i) => i.icon !== null)).toBe(true);
   });
 });
+
+describe("round 1 security fixes in the modal", () => {
+  it.each(["npc-update", "thread-update"] as const)(
+    "I3: warns that a %s is player-visible",
+    async (kind) => {
+      const b = open({ kind });
+      b.el.find("bts-ai-send")?.click();
+      await tick();
+      expect(b.el.allText()).toContain(
+        "This line goes in the open part of the note, where players may read it. Check it for secrets.",
+      );
+    },
+  );
+  it("I3: keeps the recap warning and gives other kinds none", async () => {
+    const b = open({ kind: "recap" });
+    b.el.find("bts-ai-send")?.click();
+    await tick();
+    expect(b.el.allText()).toContain("Players can read a recap. Check it for secrets.");
+    const c = open({ kind: "scene-ideas" });
+    c.el.find("bts-ai-send")?.click();
+    await tick();
+    expect(c.el.allText()).not.toContain("players may read it");
+  });
+  it("I4: says what a program adds, and keeps the HTTP hint", () => {
+    const prog = open({ http: false });
+    expect(prog.el.allText()).toContain(
+      "This is everything the plugin hands to the program. Nothing leaves until you press Send.",
+    );
+    const http = open({ http: true });
+    expect(http.el.allText()).toContain(
+      "This is everything that will be sent. Nothing leaves until you press Send.",
+    );
+  });
+});

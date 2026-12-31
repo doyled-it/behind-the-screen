@@ -16,6 +16,7 @@ export function registerAi(plugin: BehindTheScreenPlugin, deps?: AiDeps): void {
     else if (!ready && plugin.draftProvider === provider) plugin.setDraftProvider(noModelProvider);
   };
   plugin.addSettingTab(new AiSettingsTab(plugin.app, plugin, apply));
-  plugin.register(() => provider.cancelAll());
+  plugin.register(() => provider.dispose());
+  plugin.registerEvent(plugin.app.workspace.on("quit", () => provider.dispose()));
   apply();
 }

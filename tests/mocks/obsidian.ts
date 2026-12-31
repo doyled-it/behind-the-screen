@@ -559,6 +559,7 @@ export class MockApp {
   };
 
   workspace = {
+    on: (name: string, cb: Handler) => this.on(`ws:${name}`, cb),
     onLayoutReady: (cb: () => void): void => {
       if (this.layoutReady) cb();
       else this.pendingLayout.push(cb);

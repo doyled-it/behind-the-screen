@@ -39,14 +39,16 @@ export function createNodeRunner(node: NodeModules, limits: Limits = {}): Proces
   };
   const win = node.platform === "win32";
   const sep = win ? ";" : ":";
+  const live = new Set<() => void>();
 
   // A relative PATH entry would depend on whatever folder Obsidian happens to run in.
   const pathDirs = (): string[] =>
     (node.env.PATH ?? "").split(sep).filter((d) => d !== "" && node.path.isAbsolute(d));
 
+  // The fixed folders resolve to the drive root on Windows, where other users can create them.
   const extraDirs = (): string[] => [
     node.path.join(node.os.homedir(), ".local", "bin"),
-    ...EXTRA_DIRS,
+    ...(win ? [] : EXTRA_DIRS),
   ];
 
   const isExecutable = (file: string): boolean => {
@@ -67,7 +69,7 @@ export function createNodeRunner(node: NodeModules, limits: Limits = {}): Proces
     if (isAbsolute(name)) return isExecutable(name) ? name : null;
     if (/[\\/]/.test(name)) return null;
     const dirs = [...pathDirs(), ...extraDirs()];
-    const file = win ? `${name}.exe` : name;
+    const file = win && !/\.exe$/i.test(name) ? `${name}.exe` : name;
     for (const dir of dirs) {
       const candidate = node.path.join(dir, file);
       if (isExecutable(candidate)) return candidate;
@@ -116,6 +118,7 @@ export function createNodeRunner(node: NodeModules, limits: Limits = {}): Proces
           cwd,
           env,
           detached: !win,
+          windowsHide: true,
           stdio: "pipe",
         });
       } catch {
@@ -124,20 +127,45 @@ export function createNodeRunner(node: NodeModules, limits: Limits = {}): Proces
         return;
       }
 
+      let exited = false;
+      const killTree = (): void => {
+        // The pid may be reused once the program has exited.
+        if (exited) return;
+        // taskkill is started by absolute path, so a planted program on PATH cannot stand in for it.
+        const root = node.env.SystemRoot ?? node.env.SYSTEMROOT ?? "C:\\Windows";
+        try {
+          const killer = node.childProcess.spawn(
+            node.path.join(root, "System32", "taskkill.exe"),
+            ["/pid", String(child.pid), "/T", "/F"],
+            { shell: false, windowsHide: true, stdio: "ignore" },
+          );
+          killer.on("error", () => undefined);
+          killer.unref();
+        } catch {
+          // already gone
+        }
+      };
       const killGroup = (signal: NodeJS.Signals): void => {
         try {
-          if (!win && child.pid !== undefined) process.kill(-child.pid, signal);
+          if (win && child.pid !== undefined) killTree();
+          else if (!win && child.pid !== undefined) process.kill(-child.pid, signal);
           else child.kill(signal);
         } catch {
           // already gone
         }
       };
-      const kill = (): void => {
+      // SIGTERM first and SIGKILL after a grace period, or SIGKILL at once when `immediate`.
+      const kill = (immediate = false): void => {
+        if (immediate) {
+          killGroup("SIGKILL");
+          return;
+        }
         killGroup("SIGTERM");
         timers.set(() => killGroup("SIGKILL"), killGraceMs);
       };
 
       const cleanup = (): void => {
+        live.delete(onDispose);
         opts.signal.removeEventListener("abort", onAbort);
         if (exitTimer) timers.clear(exitTimer);
         try {
@@ -146,10 +174,10 @@ export function createNodeRunner(node: NodeModules, limits: Limits = {}): Proces
           // best effort
         }
       };
-      const fail = (error: DraftError): void => {
+      const fail = (error: DraftError, immediate = false): void => {
         if (settled) return;
         settled = true;
-        kill();
+        kill(immediate);
         cleanup();
         rejectPromise(error);
       };
@@ -159,7 +187,7 @@ export function createNodeRunner(node: NodeModules, limits: Limits = {}): Proces
         if (pending !== "") {
           const reason = opts.guard(pending);
           if (reason !== null) {
-            kill();
+            kill(true);
             cleanup();
             rejectPromise(new DraftError(reason));
             return;
@@ -176,6 +204,10 @@ export function createNodeRunner(node: NodeModules, limits: Limits = {}): Proces
       function onAbort(): void {
         fail(new DraftError("Cancelled."));
       }
+      function onDispose(): void {
+        fail(new DraftError("Cancelled."), true);
+      }
+      live.add(onDispose);
       opts.signal.addEventListener("abort", onAbort, { once: true });
 
       child.on("error", () => fail(new DraftError(`Could not start ${spec.program}.`)));
@@ -184,7 +216,7 @@ export function createNodeRunner(node: NodeModules, limits: Limits = {}): Proces
         if (settled) return;
         bytes += chunk.length;
         if (bytes > maxBytes) {
-          fail(new DraftError("The program sent too much output."));
+          fail(new DraftError("The program sent too much output."), true);
           return;
         }
         const text = outDecoder.decode(chunk, { stream: true });
@@ -196,7 +228,7 @@ export function createNodeRunner(node: NodeModules, limits: Limits = {}): Proces
           pending = pending.slice(nl + 1);
           const reason = opts.guard(line);
           if (reason !== null) {
-            fail(new DraftError(reason));
+            fail(new DraftError(reason), true);
             return;
           }
           nl = pending.indexOf("\n");
@@ -207,6 +239,7 @@ export function createNodeRunner(node: NodeModules, limits: Limits = {}): Proces
       });
 
       child.on("exit", (code) => {
+        exited = true;
         exitTimer = timers.set(() => succeed(code), killGraceMs);
       });
       child.on("close", (code) => succeed(code));
@@ -216,5 +249,9 @@ export function createNodeRunner(node: NodeModules, limits: Limits = {}): Proces
     });
   }
 
-  return { resolve, run };
+  function dispose(): void {
+    for (const stop of [...live]) stop();
+  }
+
+  return { resolve, run, dispose };
 }

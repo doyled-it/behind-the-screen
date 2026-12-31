@@ -145,6 +145,20 @@ describe("AI settings tab", () => {
     expect(root(t).allText()).toContain("No key is saved for this address.");
   });
 
+  it("I5: applies the settings after a key is saved or removed", () => {
+    const t = tab();
+    choose(dropdown(t), "anthropic");
+    const keySetting = settingNamed(root(t), "API key");
+    type(keySetting.findTag("input")[0] as MockEl, "sk-test-secret-2");
+    apply.mockClear();
+    const buttons = keySetting.findTag("button");
+    (buttons.find((b) => b.textContent === "Save key") as MockEl).click();
+    expect(apply).toHaveBeenCalledTimes(1);
+    apply.mockClear();
+    (buttons.find((b) => b.textContent === "Remove key") as MockEl).click();
+    expect(apply).toHaveBeenCalledTimes(1);
+  });
+
   it("refuses a key with a space inside, with a plain notice", () => {
     const t = tab();
     choose(dropdown(t), "anthropic");
