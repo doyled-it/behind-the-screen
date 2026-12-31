@@ -158,11 +158,18 @@ Shared files touched: `src/main.ts` (two commands `build-encounter` and `encount
 1. "Aim for" defaults to High, never past the High budget.
 2. HP dials move halfway to the hit dice maximum or minimum. HP never changes XP or band.
 3. Hazards and environment add no XP unless the DM types a number; a typed number counts toward the band and not toward `bts-xp`.
-4. Lair counts only when the DM switches it on: one CR step higher, as SRD lair stat blocks do.
+4. Lair counts only when the DM switches it on: one CR step higher, as SRD lair stat blocks do. Only a lair XP the DM typed is stored; the default follows the CR in use and is never lower than the XP in use. The line keeps its CR and its origin (published, typed or estimate), which the badge, driver, note section and pre-session warning follow. The lair dial is offered only when it raises the XP, and passes the same XP direction filter as the numbers dials.
 5. With any creature's XP unknown, `bts-xp` and `bts-difficulty` are not written.
 6. In pre-session, hand-typed encounters are rated too, and a difficulty the DM picked wins.
 7. One screen, not a wizard.
 8. New command ids `build-encounter` and `encounter-builder-undo`; new settings keys `lastEncounterBuild` and `encounterDraft`.
+9. The party leaves out characters with `bts-status` dead or retired, by the rule `partyFromIndex` uses.
+10. F6: while a saved build waits, the screen shows only the header, notices and the banner with Resume and "Discard and start new". No form until the DM picks, so nothing overwrites the saved build, and closing leaves it untouched.
+11. F7: `createEncounterBuilder` keeps a closed or cancelled build in memory, keyed by campaign and session, and offers it in the same banner on the next open. Using the build clears it.
+12. F10: when the rating is incomplete the read says "At least N XP, cannot tell yet" in place of "On target", and no dial carries "Lands on target". "XP over" stays when already over.
+13. Resume takes PC levels from the current context, adds new PCs ticked, drops PCs that are gone, dead or retired, and keeps the DM's ticks and added guests.
+14. The cap of 99 applies only to the builder's own count field. Hand-typed pre-session counts are written as typed.
+15. Unticking the new encounter note in the review also leaves out the session link change.
 
 ## Testing
 
