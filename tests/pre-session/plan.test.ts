@@ -247,6 +247,49 @@ describe("buildPrepChangeSet encounters", () => {
     );
   });
 
+  it("numbers a second new encounter that has the same name in one draft", async () => {
+    const set = await plan(
+      await salt(),
+      draft({
+        added: [
+          { name: "Ambush", creatures: [{ name: "Dragon", count: 1 }] },
+          { name: "ambush", creatures: [{ name: "Rat", count: 4 }] },
+        ],
+      }),
+    );
+    const created = set.changes.filter((c) => c.kind === "create").map((c) => c.path);
+    expect(created).toHaveLength(2);
+    expect(new Set(created).size).toBe(2);
+    expect(after(set, created[1] ?? "")).toContain("Rat");
+  });
+
+  it("links an existing note and says what was left out", async () => {
+    const set = await plan(
+      await salt(),
+      draft({
+        added: [
+          {
+            name: "Ambush at the Ford",
+            notes: "New notes.",
+            creatures: [{ name: "Rat", count: 4 }],
+          },
+        ],
+      }),
+    );
+    expect(set.changes.filter((c) => c.kind === "create")).toEqual([]);
+    expect(set.notes).toContain(
+      '"Ambush at the Ford" already exists, so it is linked and what you entered for it here is not written.',
+    );
+  });
+
+  it("says nothing extra when the existing note had nothing entered", async () => {
+    const set = await plan(
+      await salt(),
+      draft({ added: [{ name: "Ambush at the Ford", creatures: [] }] }),
+    );
+    expect(set.notes.filter((n) => n.includes("already exists"))).toEqual([]);
+  });
+
   it("keeps a creature name with a comma and colon as one creature", async () => {
     const set = await plan(
       await salt(),

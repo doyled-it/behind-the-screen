@@ -147,9 +147,16 @@ async function planEncounters(env: Env): Promise<void> {
   const folder = encounterFolder(env.ctx);
   for (const a of e.added) {
     const same = uniquePath(folder, a.name, new Set());
-    const found = samePath(same, env.ctx.allPaths) ?? samePath(same, env.taken);
+    // Only a note already in the campaign is linked. A name used earlier in this draft, or by a
+    // note elsewhere in the vault, gets a numbered name below.
+    const found = samePath(same, env.ctx.allPaths);
     if (found !== undefined) {
       links.push(linkFor(found, env.paths));
+      if (a.creatures.length > 0 || (a.notes ?? "").trim() !== "") {
+        env.sheet.notes.push(
+          `"${a.name}" already exists, so it is linked and what you entered for it here is not written.`,
+        );
+      }
       continue;
     }
     const spec = { name: a.name, creatures: a.creatures, notes: a.notes, build: a.build };
