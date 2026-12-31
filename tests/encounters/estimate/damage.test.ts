@@ -193,7 +193,7 @@ describe("legendaryDamage", () => {
   };
   const wing = {
     name: "Wing Attack (Costs 2 Actions)",
-    desc: "Dexterity Saving Throw: DC 15, each creature in a 10-foot Emanation. Failure: 14 Bludgeoning damage.",
+    desc: "Dexterity Saving Throw: DC 15, each creature in a 10-foot Emanation. Failure: 25 Bludgeoning damage.",
   };
   const header = {
     name: "",
@@ -203,14 +203,16 @@ describe("legendaryDamage", () => {
   it("picks the best set within the uses", () => {
     const r = legendaryDamage([header, tail, wing], []);
     expect(r.uses).toBe(3);
-    expect(r.perRound).toBe(24);
+    // Wing (2 uses, 25) + Tail (1 use, 10) = 35 beats Tail three times (30).
+    expect(r.perRound).toBe(35);
     expect(r.chosen).toEqual(expect.arrayContaining(["Tail Attack", "Wing Attack"]));
     expect(r.assumptions).toEqual([]);
   });
 
   it("does not take a worse pair over a better single when costs clash", () => {
     const r = legendaryDamage([{ name: "", desc: "Legendary Action Uses: 2." }, tail, wing], []);
-    expect(r.perRound).toBe(14);
+    // Wing alone is 25; Tail twice is 20.
+    expect(r.perRound).toBe(25);
   });
 
   it("defaults to 3 uses with an assumption", () => {
@@ -236,9 +238,10 @@ describe("legendaryDamage", () => {
       [header, { name: "Rend Attack", desc: "The dragon makes one Rend attack." }],
       [rend],
     );
-    expect(r.perRound).toBe(18);
+    // Three uses, each a Rend attack of 18.
+    expect(r.perRound).toBe(54);
     const u = legendaryDamage([header, { name: "Claw", desc: "The dragon uses Rend." }], [rend]);
-    expect(u.perRound).toBe(18);
+    expect(u.perRound).toBe(54);
   });
 
   it("never throws", () => {
@@ -282,5 +285,51 @@ describe("planRounds on real extracted shapes", () => {
     ]);
     expect(plan.dpr).toBe(31);
     expect(plan.dc).toBe(14);
+  });
+});
+
+describe("legendary uses in the lair", () => {
+  const intro = {
+    name: "",
+    desc: "Legendary Action Uses: 3 (4 in Lair). Immediately after another creature's turn, the dragon can take one of the following actions.",
+  };
+  const legendary = [
+    intro,
+    {
+      name: "Tail",
+      desc: "Melee Attack Roll: +5, reach 10 ft. Hit: 10 (2d6 + 3) Bludgeoning damage.",
+    },
+    {
+      name: "Wing (Costs 2 Actions)",
+      desc: "Melee Attack Roll: +5, reach 10 ft. Hit: 14 (2d8 + 5) Bludgeoning damage.",
+    },
+  ];
+  it("reads the lair count and values an override", () => {
+    const base = legendaryDamage(legendary, []);
+    expect(base.uses).toBe(3);
+    expect(base.lairUses).toBe(4);
+    expect(base.perRound).toBe(30); // Tail three times; Wing (14 for 2 uses) is worse per use
+    // 4 uses: Tail four times.
+    expect(legendaryDamage(legendary, [], 4).perRound).toBe(40);
+    // 1 use: only Tail fits.
+    expect(legendaryDamage(legendary, [], 1).perRound).toBe(10);
+  });
+});
+
+describe("legendary actions that cannot be repeated", () => {
+  it("are taken once each", () => {
+    const l = [
+      { name: "", desc: "Legendary Action Uses: 3." },
+      {
+        name: "Rays",
+        desc: "Ranged Attack Roll: +5, range 60 ft. Hit: 10 (3d6) Fire damage. The dragon can't take this action again until the start of its next turn.",
+      },
+      {
+        name: "Bite",
+        desc: "Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d8 + 2) Piercing damage.",
+      },
+    ];
+    // Rays once (10), then Bite twice (12): 22. Rays three times would be 30.
+    expect(legendaryDamage(l, []).perRound).toBe(22);
   });
 });

@@ -293,9 +293,21 @@ export function planRounds(actions: ActionEntry[]): RoundPlan {
 
 export interface LegendaryDamage {
   uses: number;
+  /** Uses when fought in the lair, from text such as "3 (4 in Lair)". */
+  lairUses?: number;
   perRound: number;
   chosen: string[];
   assumptions: string[];
+}
+
+function lairUsesOf(entries: ActionEntry[]): number | undefined {
+  for (const e of entries) {
+    const m = new RegExp(`Legendary Action Uses:[^.]*?\\(${COUNT} in Lair\\)`, "i").exec(
+      text(e?.desc),
+    );
+    if (m) return countOf(m[1] ?? "0");
+  }
+  return undefined;
 }
 
 function usesOf(entries: ActionEntry[]): number | undefined {
@@ -325,7 +337,14 @@ function resolveLegendary(entry: ActionEntry, actions: ActionEntry[]): ParsedAct
   return { ...parseAction(target), name: own.name, cost: own.cost, usage: own.usage };
 }
 
-export function legendaryDamage(legendary: ActionEntry[], actions: ActionEntry[]): LegendaryDamage {
+const ONCE = /can(?:'|’)?t (?:take|use) this (?:action|option) again|can(?:no|')?t be used again/i;
+
+/** `usesOverride` replaces the uses read from the text, to value the lair's extra use. */
+export function legendaryDamage(
+  legendary: ActionEntry[],
+  actions: ActionEntry[],
+  usesOverride?: number,
+): LegendaryDamage {
   const entries = rejoinSplitEntries(legendary);
   actions = rejoinSplitEntries(actions);
   const assumptions: string[] = [];
@@ -336,9 +355,14 @@ export function legendaryDamage(legendary: ActionEntry[], actions: ActionEntry[]
   }
   const options = entries
     .filter((e) => text(e?.name))
-    .map((e) => resolveLegendary(e, actions))
-    .filter((a) => a.damage > 0)
-    .map((a) => ({ name: baseName(a.name), cost: a.cost ?? 1, damage: a.damage }));
+    .map((e) => ({ a: resolveLegendary(e, actions), once: ONCE.test(text(e?.desc)) }))
+    .filter((o) => o.a.damage > 0)
+    .map((o) => ({
+      name: baseName(o.a.name),
+      cost: o.a.cost ?? 1,
+      damage: o.a.damage,
+      once: o.once,
+    }));
 
   let bestDamage = 0;
   let chosen: string[] = [];
@@ -349,9 +373,20 @@ export function legendaryDamage(legendary: ActionEntry[], actions: ActionEntry[]
     }
     for (let j = i; j < options.length; j++) {
       const o = options[j];
-      if (o && o.cost <= left) walk(j + 1, left - o.cost, dmg + o.damage, [...picked, o.name]);
+      if (!o || o.cost > left) continue;
+      // An action that says it can't be taken again until the next turn is used once; any
+      // other option may be taken again while uses remain.
+      walk(o.once ? j + 1 : j, left - o.cost, dmg + o.damage, [...picked, o.name]);
     }
   };
+  if (usesOverride !== undefined) uses = usesOverride;
   walk(0, uses, 0, []);
-  return { uses, perRound: bestDamage, chosen, assumptions };
+  const lairUses = lairUsesOf(entries.filter((e) => !text(e?.name)));
+  return {
+    uses,
+    ...(lairUses !== undefined ? { lairUses } : {}),
+    perRound: bestDamage,
+    chosen,
+    assumptions,
+  };
 }
