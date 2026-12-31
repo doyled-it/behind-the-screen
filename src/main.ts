@@ -6,6 +6,11 @@ import { buildContext } from "./core/post-session/context";
 import type { Draft } from "./core/post-session/draft";
 import { noModelProvider, type DraftProvider } from "./core/post-session/draft-provider";
 import { applyImportPlan, planStrongStartImport } from "./core/import/strong-start";
+import type { PrepDraft } from "./core/pre-session/draft";
+import {
+  manualEncounterBuilder,
+  type EncounterBuilder,
+} from "./core/pre-session/encounter-builder";
 import { CampaignSuggestModal } from "./ui/campaign-modal";
 import {
   indexFromMetadataCache,
@@ -14,6 +19,7 @@ import {
 import { ObsidianWritableVault } from "./ui/post-session/obsidian-writable-vault";
 import { WalkthroughModal } from "./ui/post-session/walkthrough-modal";
 import { StrongStartImportModal } from "./ui/strong-start-import-modal";
+import { PrepModal } from "./ui/pre-session/prep-modal";
 import { renderStatus } from "./ui/status-bar";
 
 export interface BehindTheScreenSettings {
@@ -22,12 +28,18 @@ export interface BehindTheScreenSettings {
   lastPostSession: Journal | null;
   /** An unfinished walkthrough, kept so a dismissed modal can resume. */
   postSessionDraft: { campaignId: string; draft: Draft; savedAt: string } | null;
+  /** The last applied pre-session run, kept so it can be undone. */
+  lastPreSession: Journal | null;
+  /** An unfinished pre-session walkthrough, kept so a dismissed modal can resume. */
+  preSessionDraft: { campaignId: string; draft: PrepDraft; savedAt: string } | null;
 }
 
 export const DEFAULT_SETTINGS: BehindTheScreenSettings = {
   activeCampaignId: null,
   lastPostSession: null,
   postSessionDraft: null,
+  lastPreSession: null,
+  preSessionDraft: null,
 };
 
 export default class BehindTheScreenPlugin extends Plugin {
@@ -36,6 +48,8 @@ export default class BehindTheScreenPlugin extends Plugin {
   private statusEl: HTMLElement | null = null;
   /** Who drafts text in the post-session walkthrough. The AI issue replaces this. */
   draftProvider: DraftProvider = noModelProvider;
+  /** Who builds encounters in the pre-session walkthrough. The builder issue replaces this. */
+  encounterBuilder: EncounterBuilder = manualEncounterBuilder;
 
   override async onload(): Promise<void> {
     await this.loadSettings();
@@ -60,6 +74,17 @@ export default class BehindTheScreenPlugin extends Plugin {
       id: "post-session-undo",
       name: "Undo last post-session walkthrough",
       callback: () => void this.undoLastPostSession(),
+    });
+
+    this.addCommand({
+      id: "pre-session",
+      name: "Run pre-session walkthrough",
+      callback: () => void this.runPreSession(),
+    });
+    this.addCommand({
+      id: "pre-session-undo",
+      name: "Undo last pre-session walkthrough",
+      callback: () => void this.undoLastPreSession(),
     });
 
     const status = this.addStatusBarItem();
@@ -149,6 +174,49 @@ export default class BehindTheScreenPlugin extends Plugin {
     this.draftProvider = provider;
   }
 
+  setEncounterBuilder(builder: EncounterBuilder): void {
+    this.encounterBuilder = builder;
+  }
+
+  /** Open the pre-session walkthrough for the active campaign, or ask for one first. */
+  async runPreSession(): Promise<void> {
+    const campaign = this.activeCampaign;
+    if (!campaign) {
+      new Notice("Select a campaign first, then run the walkthrough again.");
+      this.openSelector();
+      return;
+    }
+    const ctx = buildContext(indexFromMetadataCache(this.app), campaign, this.campaigns);
+    new PrepModal({
+      app: this.app,
+      ctx,
+      vault: new ObsidianWritableVault(this.app),
+      index: () => indexFromMetadataCache(this.app),
+      provider: this.draftProvider,
+      builder: this.encounterBuilder,
+      savedDraft: this.settings.preSessionDraft,
+      onDraft: (draft) => this.savePrepDraft(draft),
+      onApplied: async (journal) => {
+        this.settings.lastPreSession = journal;
+        await this.saveSettings();
+      },
+    }).open();
+  }
+
+  /** Keep the unfinished prep draft for resuming, or clear it with null. */
+  async savePrepDraft(draft: PrepDraft | null): Promise<void> {
+    const campaign = this.activeCampaign;
+    this.settings.preSessionDraft =
+      draft && campaign
+        ? { campaignId: campaign.id, draft, savedAt: new Date().toISOString() }
+        : null;
+    await this.saveSettings();
+  }
+
+  async undoLastPreSession(): Promise<void> {
+    await this.undoLast("lastPreSession");
+  }
+
   /** Open the walkthrough for the active campaign, or ask for one first. */
   async runPostSession(): Promise<void> {
     const campaign = this.activeCampaign;
@@ -183,13 +251,17 @@ export default class BehindTheScreenPlugin extends Plugin {
   }
 
   async undoLastPostSession(): Promise<void> {
-    const journal = this.settings.lastPostSession;
+    await this.undoLast("lastPostSession");
+  }
+
+  private async undoLast(key: "lastPostSession" | "lastPreSession"): Promise<void> {
+    const journal = this.settings[key];
     if (!journal) {
       new Notice("Nothing to undo.");
       return;
     }
     const { skipped } = await undoJournal(new ObsidianWritableVault(this.app), journal);
-    this.settings.lastPostSession =
+    this.settings[key] =
       skipped.length === 0
         ? null
         : { ...journal, files: journal.files.filter((f) => skipped.includes(f.path)) };

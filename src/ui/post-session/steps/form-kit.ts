@@ -1,5 +1,5 @@
 import { Notice, Platform, Setting, setIcon } from "obsidian";
-import type { DraftKind } from "../../../core/post-session/draft-provider";
+import type { DraftKind, DraftRequest } from "../../../core/post-session/draft-provider";
 import type { StepEnv } from "./types";
 
 export function note(el: HTMLElement, text: string, cls = "bts-walk-note"): HTMLElement {
@@ -31,20 +31,22 @@ export function textInput(
 /** A multi-line field. Shows "Draft with <provider>" only when the provider is available. */
 export function textArea(
   el: HTMLElement,
-  env: StepEnv,
+  env: Pick<StepEnv, "ctx" | "provider" | "session">,
   o: {
     name: string;
     desc?: string;
     value: string;
     placeholder?: string;
     kind?: DraftKind;
+    /** Existing note text passed to the provider with the request. */
+    context?: DraftRequest["context"];
     /** Visible rows; defaults to a tall field for prose. */
     rows?: number;
     /** Applied to a provider draft before it is shown, so the box matches what is stored. */
     normalise?: (v: string) => string;
     onChange: (v: string) => void;
   },
-): void {
+): HTMLTextAreaElement {
   const s = new Setting(el).setName(o.name).setClass("bts-walk-area");
   if (o.desc) s.setDesc(o.desc);
   let area: HTMLTextAreaElement | null = null;
@@ -54,8 +56,9 @@ export function textArea(
     t.inputEl.rows = o.rows ?? (Platform.isMobile ? 5 : 7);
     area = t.inputEl;
   });
+  const field = area as unknown as HTMLTextAreaElement;
   const kind = o.kind;
-  if (!kind || !env.provider.isAvailable()) return;
+  if (!kind || !env.provider.isAvailable()) return field;
   const label = `Draft with ${env.provider.id}`;
   new Setting(el).setClass("bts-walk-ai").addButton((b) => {
     b.setButtonText(label).setIcon("sparkles");
@@ -70,7 +73,7 @@ export function textArea(
           campaign: env.ctx.campaign.name,
           session: { number: session?.number ?? 0, name: session?.name ?? "" },
           input: area.value,
-          context: [],
+          context: o.context ?? [],
         })
         .then((text) => {
           if (text === null) new Notice("The provider returned no draft.");
@@ -87,6 +90,7 @@ export function textArea(
         });
     });
   });
+  return field;
 }
 
 /** A native checkbox with a visible label. `inputCls` goes on the input. */

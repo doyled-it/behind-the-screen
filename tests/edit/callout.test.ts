@@ -6,6 +6,8 @@ import {
   appendToSection,
   listSecrets,
   newSecretId,
+  readOpenSection,
+  readSection,
   setOpenSection,
   tickSecrets,
 } from "../../src/core/edit/callout";
@@ -195,5 +197,66 @@ describe("no-op body edits", () => {
       expect(addSecrets(text, [])).toBe(text);
       expect(tickSecrets(text, [])).toBe(text);
     }
+  });
+});
+
+const TEMPLATE_SESSION = readFileSync("template-vault/_templates/session.md", "utf8");
+
+describe("readSection", () => {
+  it("returns the unquoted lines of a callout section", () => {
+    expect(readSection(session2, "Scenes")).toEqual([
+      "- Search the toll house and find who was here.",
+      "- A tense talk with the [[Ford Wardens]] about who pays for the damage.",
+      "- Decide whether to press on or wait for the water to drop.",
+    ]);
+  });
+
+  it("is empty for a missing section or callout", () => {
+    expect(readSection(session2, "Nope")).toEqual([]);
+    expect(readSection("# Note\n\n## Scenes\n- a\n", "Scenes")).toEqual([]);
+  });
+});
+
+describe("readOpenSection", () => {
+  it("reads Recap", () => {
+    const lines = readOpenSection(session1, "Recap");
+    expect(lines.length).toBeGreaterThan(0);
+    expect(lines.every((l) => l.trim() !== "")).toBe(true);
+  });
+
+  it("is empty when the heading is missing", () => {
+    expect(readOpenSection("# Note\n", "Recap")).toEqual([]);
+  });
+});
+
+describe("appendToSection before", () => {
+  it("inserts a missing heading before the named one", () => {
+    const text = "> [!bts-gm]- GM notes\n> ## Scenes\n>\n> - one\n>\n> ## Log\n>\n> x\n";
+    const out = appendToSection(text, "Strong start", ["Open on the door."], "Scenes");
+    expect(out).toBe(
+      "> [!bts-gm]- GM notes\n> ## Strong start\n>\n> Open on the door.\n>\n> ## Scenes\n>\n> - one\n>\n> ## Log\n>\n> x\n",
+    );
+  });
+
+  it("falls back to the end of the callout when the named heading is absent", () => {
+    const text = "> [!bts-gm]- GM notes\n> ## Log\n>\n> x\n";
+    const out = appendToSection(text, "Strong start", ["Go."], "Scenes");
+    expect(readSection(out, "Strong start")).toEqual(["Go."]);
+  });
+});
+
+describe("appendToSection placeholders", () => {
+  it("replaces a bullet placeholder", () => {
+    const out = appendToSection(TEMPLATE_SESSION, "Scenes", ["- A real scene."]);
+    expect(readSection(out, "Scenes")).toEqual(["- A real scene."]);
+    expect(out).not.toContain("<Scene or beat.>");
+  });
+});
+
+describe("addSecrets placeholders", () => {
+  it("replaces the template placeholder secret", () => {
+    const out = addSecrets(TEMPLATE_SESSION, [{ id: null, text: "The bridge is hollow." }]);
+    expect(out).not.toContain("<A secret");
+    expect(listSecrets(out).map((s) => s.text)).toEqual(["The bridge is hollow."]);
   });
 });

@@ -1,4 +1,12 @@
-export type DraftKind = "log" | "recap" | "npc-update" | "thread-update" | "next-seeds";
+export type DraftKind =
+  | "log"
+  | "recap"
+  | "npc-update"
+  | "thread-update"
+  | "next-seeds"
+  | "strong-start"
+  | "scene-ideas"
+  | "secret-ideas";
 
 /** The full outbound payload of a draft request, so a caller can show it before sending. */
 export interface DraftRequest {
