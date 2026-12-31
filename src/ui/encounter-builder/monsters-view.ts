@@ -62,7 +62,9 @@ function adjust(
 ): void {
   const m = env.state.monsters[i];
   if (!m) return;
-  const { details } = env.open.details(el, `adjust:${m.name}`, "HP and lair", "bts-enc-adjust");
+  const hasLair = c !== undefined && c.lairActions.length > 0;
+  const title = hasLair ? "HP and lair" : "HP";
+  const { details } = env.open.details(el, `adjust:${m.name}`, title, "bts-enc-adjust");
   const hp = field(details, {
     label: "HP each",
     type: "number",
@@ -129,7 +131,9 @@ export function renderMonsters(el: HTMLElement, env: MonstersEnv): (read: BuildR
     });
     const top = row.createDiv({ cls: "bts-enc-monster-top" });
     top.createSpan({ cls: "bts-enc-monster-name", text: m.name });
-    const step = top.createDiv({ cls: "bts-enc-stepper" });
+    // The stepper and Remove wrap together when the name needs the whole line.
+    const actions = top.createDiv({ cls: "bts-enc-monster-actions" });
+    const step = actions.createDiv({ cls: "bts-enc-stepper" });
     let count: HTMLInputElement | null = null;
     const bump = (by: number) => {
       m.count = clampCount(m.count + by);
@@ -162,7 +166,7 @@ export function renderMonsters(el: HTMLElement, env: MonstersEnv): (read: BuildR
       cls: "bts-enc-plus",
       onClick: () => bump(1),
     });
-    iconButton(top, {
+    iconButton(actions, {
       icon: "trash-2",
       label: `Remove ${m.name}`,
       cls: "bts-enc-remove",

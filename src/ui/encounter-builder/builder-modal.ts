@@ -144,13 +144,9 @@ export class EncounterBuilderModal extends Modal {
       this.opts.mode.kind === "write"
         ? this.opts.ctx.sessions.map((s) => ({
             path: s.path,
-            label: `Session ${s.number}: ${s.name}`,
+            label: s.name === `Session ${s.number}` ? s.name : `Session ${s.number}: ${s.name}`,
           }))
         : null;
-    const details = main.createDiv({ cls: "bts-enc-section" });
-    details.createEl("h3", { cls: "bts-enc-heading", text: "Details" });
-    renderDetails(details, ctxEnv, sessions);
-
     const monsters = main.createDiv({ cls: "bts-enc-section" });
     monsters.createEl("h3", { cls: "bts-enc-heading", text: "Creatures" });
     this.monstersEl = monsters.createDiv({ cls: "bts-enc-monsters" });
@@ -169,6 +165,10 @@ export class EncounterBuilderModal extends Modal {
     const parties = main.createDiv({ cls: "bts-enc-section" });
     renderParty(parties, ctxEnv);
     renderConditions(parties, ctxEnv);
+
+    const details = main.createDiv({ cls: "bts-enc-section" });
+    details.createEl("h3", { cls: "bts-enc-heading", text: "Details" });
+    renderDetails(details, ctxEnv, sessions);
 
     this.parts = { status, top, more, dials, notices };
     this.renderNotices();

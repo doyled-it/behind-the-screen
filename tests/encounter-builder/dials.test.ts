@@ -223,3 +223,20 @@ describe("suggestDials wording and HP direction", () => {
     expect(dials.find((d) => d.id === "hp:frailer:Odd")?.next.monsters[0]?.hp).toBe(26);
   });
 });
+
+describe("what a dial claims", () => {
+  // 3 x Captain = 1350 XP, on target, so HP and terrain dials are offered beside the numbers.
+  const dials = suggestDials(build({ monsters: [{ name: "Captain", count: 3 }] }), catalog, 50);
+
+  it("says it lands on target only when it changes the XP", () => {
+    expect(dials.find((d) => d.kind === "hp")?.onTarget).toBe(false);
+    expect(dials.find((d) => d.kind === "terrain")?.onTarget).toBe(false);
+    expect(dials.find((d) => d.id === "numbers:more:Bandit")).toBeUndefined();
+    expect(dials.find((d) => d.id === "numbers:add:Guard")?.onTarget).toBe(true);
+  });
+
+  it("does not repeat the XP total as a driver it adds or clears", () => {
+    const lines = dials.flatMap((d) => [...d.driversAdded, ...d.driversCleared]);
+    expect(lines.filter((l) => l.includes("against the party budget"))).toEqual([]);
+  });
+});

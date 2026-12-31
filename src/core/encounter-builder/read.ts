@@ -181,6 +181,12 @@ export function readBuild(state: BuilderState, catalog: readonly CatalogCreature
       ],
     },
   );
+  // The engine prefixes a DM's own entry with "Extra:". On this screen the entry's name is enough.
+  rating.drivers = rating.drivers.map((d) =>
+    d.id === "extra" && typeof d.numbers.label === "string"
+      ? { ...d, summary: d.numbers.label }
+      : d,
+  );
 
   const lines: LineRead[] = rating.creatures.map((rc, i) => {
     const m = state.monsters[i];

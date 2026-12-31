@@ -393,3 +393,44 @@ describe("createEncounterBuilder", () => {
     expect(await builder.rate({ name: "x", creatures: [] }, { campaign: "x" })).toBeNull();
   });
 });
+
+describe("how the screen reads", () => {
+  const headings = (h: Harness) => h.el.findAll("bts-enc-heading").map((e) => e.textContent ?? "");
+
+  it("puts the creatures first and the details last", async () => {
+    const h = await open();
+    expect(headings(h)).toEqual(["Creatures", "Dials", "Details"]);
+    const text = h.el.allText();
+    const at = ["Party: 4 of 4", "Environment and hazards", "Encounter name"].map((t) =>
+      text.indexOf(t),
+    );
+    expect(at).toEqual([...at].sort((a, b) => a - b));
+    expect(at[0]).toBeGreaterThan(-1);
+  });
+
+  it("with no creature, shows the budgets and the aim without a shortfall or drivers", async () => {
+    const h = await open();
+    const read = h.el.find("bts-enc-read")!.allText();
+    expect(read).toContain("Aim: High, 901 to 1,600 XP.");
+    expect(read).not.toContain("short");
+    expect(read).not.toContain("What drives this");
+    expect(read).not.toContain("0 enemies");
+    expect(read).not.toContain("Add a character");
+    expect(read).toContain("About these numbers");
+  });
+
+  it("does not repeat a session's number when its note is named after it", async () => {
+    const h = await open();
+    const labels = h.el.find("bts-enc-session")!.allText();
+    expect(labels).toContain("Session 1");
+    expect(labels).not.toContain("Session 1: Session 1");
+  });
+
+  it("offers a lair setting only to a creature with lair actions", async () => {
+    const h = await open();
+    await add(h, "Captain");
+    await add(h, "Wyrm");
+    expect(row(h, "Captain")!.find("bts-enc-adjust")!.allText()).not.toContain("lair");
+    expect(row(h, "Wyrm")!.find("bts-enc-adjust")!.allText()).toContain("HP and lair");
+  });
+});

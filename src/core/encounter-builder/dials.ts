@@ -50,7 +50,9 @@ function snapshot(read: BuildRead): Snapshot {
   return s;
 }
 
-const summaries = (read: BuildRead) => read.rating.drivers.map((d) => d.summary);
+// The XP total is already in the before and after lines, so its driver is left out.
+const summaries = (read: BuildRead) =>
+  read.rating.drivers.filter((d) => d.id !== "xp-vs-budget").map((d) => d.summary);
 
 const withMonsters = (s: BuilderState, monsters: MonsterLine[]): BuilderState => ({
   ...s,
@@ -309,11 +311,11 @@ export function suggestDials(
       after: snapshot(after),
       driversAdded: [...now].filter((s) => !was.has(s)),
       driversCleared: [...was].filter((s) => !now.has(s)),
-      onTarget: onWindow(xp),
+      onTarget: onWindow(xp) && xp !== before.rating.totalXp,
       next: candidate.next,
     };
     const distance = Math.abs(after.offTarget);
-    scored.push({ dial, candidate, rank: [dial.onTarget ? 0 : 1, distance, order] });
+    scored.push({ dial, candidate, rank: [onWindow(xp) ? 0 : 1, distance, order] });
   });
 
   const byRank = (a: Scored, b: Scored) =>

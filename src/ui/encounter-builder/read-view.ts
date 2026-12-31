@@ -29,6 +29,7 @@ function targetText(read: BuildRead, aim: Aim): string {
   if (!read.target) return "";
   const from = fmt(read.target.above + 1);
   const goal = `Aim: ${AIM[aim]}, ${from} to ${fmt(read.target.upTo)} XP.`;
+  if (read.lines.length === 0) return goal;
   if (read.offTarget === 0) return `${goal} On target.`;
   const away = fmt(Math.abs(read.offTarget));
   return `${goal} ${read.offTarget < 0 ? `${away} XP short.` : `${away} XP over.`}`;
@@ -78,11 +79,14 @@ export function renderRead(
   if (rating.party.size > 0) scale(parts.top, read);
   const goal = targetText(read, aim);
   if (goal !== "") parts.top.createDiv({ cls: "bts-enc-target", text: goal });
-  const hp = read.totalHp === undefined ? "HP unknown" : `${fmt(read.totalHp)} HP`;
-  parts.top.createDiv({
-    cls: "bts-enc-counts",
-    text: `${plural(read.enemyCount, "enemy", "enemies")}, ${hp}`,
-  });
+  const empty = read.lines.length === 0;
+  if (!empty) {
+    const hp = read.totalHp === undefined ? "HP unknown" : `${fmt(read.totalHp)} HP`;
+    parts.top.createDiv({
+      cls: "bts-enc-counts",
+      text: `${plural(read.enemyCount, "enemy", "enemies")}, ${hp}`,
+    });
+  }
   if (rating.extraXp > 0) {
     parts.top.createDiv({
       cls: "bts-enc-own",
@@ -90,7 +94,10 @@ export function renderRead(
     });
   }
 
-  parts.more.createDiv({ cls: "bts-enc-meaning", text: BAND_TEXT[rating.band].meaning });
+  // With no creature the status line has already said all there is to say.
+  if (!empty) {
+    parts.more.createDiv({ cls: "bts-enc-meaning", text: BAND_TEXT[rating.band].meaning });
+  }
   if (!rating.complete) {
     parts.more.createDiv({
       cls: "bts-enc-warn",
@@ -102,13 +109,14 @@ export function renderRead(
     setIcon(row.createSpan({ cls: "bts-walk-icon", attr: { "aria-hidden": "true" } }), "info");
     row.createSpan({ text: w.message });
   }
-  if (rating.drivers.length > 0) {
+  if (!empty && rating.drivers.length > 0) {
     parts.more.createEl("h4", { cls: "bts-enc-subhead", text: "What drives this" });
     for (const d of rating.drivers) {
       const sev = SEVERITY[d.severity];
       const { details, summary } = open.details(
         parts.more,
-        `driver:${d.id}`,
+        // Several of the DM's own entries share one driver id.
+        d.id === "extra" ? `driver:extra:${d.summary}` : `driver:${d.id}`,
         "",
         `bts-enc-driver is-${d.severity}`,
       );

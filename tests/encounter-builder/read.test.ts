@@ -203,3 +203,18 @@ describe("readBuild", () => {
     for (const t of Object.values(BAND_TEXT)) expect(t.meaning.length).toBeGreaterThan(0);
   });
 });
+
+describe("a terrain or hazard entry as a driver", () => {
+  it("is named by what the DM typed, without an engine prefix", () => {
+    const r = readBuild(
+      base({
+        monsters: [{ name: "Captain", count: 1 }],
+        conditions: [{ name: "Rising water", text: "", favours: "both" }],
+      }),
+      catalog,
+    );
+    const summaries = r.rating.drivers.map((d) => d.summary);
+    expect(summaries).toContain("Rising water");
+    expect(summaries.filter((s) => s.startsWith("Extra:"))).toEqual([]);
+  });
+});

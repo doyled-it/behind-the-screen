@@ -676,6 +676,13 @@ No custom fonts.
   overflow-wrap: anywhere;
 }
 
+.bts-enc-monster-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  margin-left: auto;
+}
+
 .bts-enc-stepper {
   display: flex;
   align-items: flex-end;
