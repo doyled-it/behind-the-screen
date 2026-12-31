@@ -240,3 +240,11 @@ describe("what a dial claims", () => {
     expect(lines.filter((l) => l.includes("against the party budget"))).toEqual([]);
   });
 });
+
+describe("suggestDials with no creature yet", () => {
+  it("offers only creatures to add: cover and terrain mean nothing without a fight", () => {
+    const dials = suggestDials(build(), catalog, 50);
+    expect(dials.length).toBeGreaterThan(0);
+    expect(dials.every((d) => d.id.startsWith("numbers:add:"))).toBe(true);
+  });
+});

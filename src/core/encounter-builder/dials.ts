@@ -277,7 +277,10 @@ export function suggestDials(
     rank: [number, number, number];
   }
   const scored: Scored[] = [];
+  const noFight = state.monsters.length === 0;
   candidates(state, catalog, before).forEach((candidate, order) => {
+    // With nobody to fight, only a creature to add is a change worth showing.
+    if (noFight && candidate.kind !== "numbers") return;
     const after = readBuild(candidate.next, catalog);
     const xp = after.rating.totalXp;
     const xp0 = before.rating.totalXp;
