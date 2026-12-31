@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseAction } from "../../../src/core/encounters/estimate/damage";
+import { parseAction, planRounds } from "../../../src/core/encounters/estimate/damage";
 
 describe("parseAction", () => {
   it("reads a 2014 melee attack", () => {
@@ -79,5 +79,105 @@ describe("parseAction", () => {
     expect(parseAction({ name: "Wing Attack (Costs 2 Actions)", desc: "" }).cost).toBe(2);
     expect(parseAction({ name: "Wing (Costs 2 Legendary Actions)", desc: "" }).cost).toBe(2);
     expect(() => parseAction({ name: undefined, desc: 5 } as never)).not.toThrow();
+  });
+});
+
+const claw = {
+  name: "Claw",
+  desc: "Melee Weapon Attack: +6 to hit, reach 5 ft. Hit: 7 (1d8 + 3) slashing damage.",
+};
+const bite = {
+  name: "Bite",
+  desc: "Melee Weapon Attack: +4 to hit, reach 5 ft. Hit: 9 (2d6 + 2) piercing damage.",
+};
+
+describe("planRounds", () => {
+  it("sums a named multiattack", () => {
+    const plan = planRounds([
+      { name: "Multiattack", desc: "The beast makes two Claw attacks and one Bite attack." },
+      claw,
+      bite,
+    ]);
+    expect(plan.rounds).toEqual([23, 23, 23]);
+    expect(plan.dpr).toBe(23);
+    expect(plan.attackDpr).toBe(23);
+    expect(plan.saveDpr).toBe(0);
+    expect(plan.assumptions).toEqual([]);
+    expect(plan.toHit).toBeCloseTo((6 * 14 + 4 * 9) / 23, 5);
+  });
+
+  it("reads word and digit counts and plural weapon names", () => {
+    const plan = planRounds([
+      {
+        name: "Multiattack",
+        desc: "The beast makes 3 attacks: one with its bite and two with its claws.",
+      },
+      claw,
+      bite,
+    ]);
+    expect(plan.dpr).toBe(23);
+  });
+
+  it("uses the strongest attack for an unnamed count and says so", () => {
+    const plan = planRounds([
+      { name: "Multiattack", desc: "The beast makes three attacks." },
+      claw,
+      bite,
+    ]);
+    expect(plan.dpr).toBe(27);
+    expect(plan.assumptions.length).toBeGreaterThan(0);
+  });
+
+  it("skips a named attack the list lacks and says so", () => {
+    const plan = planRounds([
+      { name: "Multiattack", desc: "The beast makes one Gore attack and one Bite attack." },
+      bite,
+    ]);
+    expect(plan.dpr).toBe(9);
+    expect(plan.assumptions.some((a) => a.includes("Gore"))).toBe(true);
+  });
+
+  it("falls back to the best single attack with no multiattack", () => {
+    const plan = planRounds([claw, bite]);
+    expect(plan.dpr).toBe(9);
+    expect(plan.toHit).toBe(4);
+  });
+
+  it("models a recharge action", () => {
+    const rend = {
+      name: "Rend",
+      desc: "Melee Attack Roll: +14, reach 10 ft. Hit: 18 Slashing damage.",
+    };
+    const breath = {
+      name: "Fire Breath (Recharge 5\u20136)",
+      desc: "Dexterity Saving Throw: DC 21, each creature in a 60-foot Cone. Failure: 59 (17d6) Fire damage. Success: Half damage.",
+    };
+    const plan = planRounds([
+      { name: "Multiattack", desc: "The dragon makes three Rend attacks." },
+      rend,
+      breath,
+    ]);
+    expect(plan.rounds[0]).toBe(59);
+    expect(plan.rounds[1]).toBeCloseTo(55.67, 2);
+    expect(plan.rounds[2]).toBeCloseTo(55.67, 2);
+    expect(plan.dpr).toBeCloseTo(56.78, 2);
+    expect(plan.dc).toBeGreaterThan(20);
+    expect(plan.saveDpr).toBeGreaterThan(0);
+  });
+
+  it("uses a limited action in round 1 only when it beats the multiattack", () => {
+    const nova = {
+      name: "Nova (1/Day)",
+      desc: "Dexterity Saving Throw: DC 15, each creature in a 20-foot Sphere. Failure: 40 Fire damage.",
+    };
+    const plan = planRounds([claw, nova]);
+    expect(plan.rounds).toEqual([40, 7, 7]);
+  });
+
+  it("returns zero and an assumption with nothing readable, never throwing", () => {
+    const plan = planRounds([{ name: "Multiattack", desc: "..." }]);
+    expect(plan.dpr).toBe(0);
+    expect(plan.assumptions.length).toBeGreaterThan(0);
+    expect(() => planRounds(undefined as never)).not.toThrow();
   });
 });
