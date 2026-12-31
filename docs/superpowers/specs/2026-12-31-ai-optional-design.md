@@ -59,7 +59,7 @@ Obsidian's secret storage (`app.secretStorage`) arrived in 1.11.4 (`obsidian.d.t
 
 - Keys go in secret storage. The guide says the value is kept in local storage for that vault, not in plugin settings. It does not say whether it is encrypted or synced, so the plugin claims neither. Secret storage is shared between plugins, so other installed plugins can read it. The settings screen says this.
 - **Fallback: none (level 1 default, owner to confirm).** Below 1.11.4 AI drafting is unavailable and the settings screen says to update. Everything else in the plugin works as before. `data.json` is plain text inside the vault and may sync, so it is never used for keys. `manifest.json` is unchanged.
-- The secret's id contains the hex of the destination origin: `bts-ai-<provider>-<hex(origin)>`. A key saved for one address is never sent to another. Change the address and the DM enters the key again.
+- One secret per provider, `bts-ai-anthropic`, `bts-ai-openai` or `bts-ai-local`. Its value is JSON holding the key and the origin it was entered for. The key is returned only when the origin matches, so a key saved for one address is never sent to another. Change the address and the DM enters the key again.
 - The key is read only when a request is sent, goes only in the `Authorization` header, is shown nowhere (the input is never pre-filled), and is replaced by `[key]` in any server error text before it is shown.
 
 ## Where AI settings live
@@ -138,7 +138,7 @@ Obsidian's `requestUrl`, no new dependency. Responses are not streamed. Default 
 
 Desktop only. Node modules are loaded only inside the function that spawns, behind `Platform.isDesktopApp`, and a test loads the built bundle with Node modules forbidden.
 
-Common rules: argument array, no shell, prompt on standard input (never an argument), a new empty temporary directory as the working directory (removed afterwards), timeout, cancel kills the process group, output size capped, stderr shown only as a short redacted tail. The program path is blank (found on `PATH` plus the usual install folders), a bare name or an absolute path. Windows `.cmd` and `.bat` shims are refused because they need a shell.
+Common rules: argument array, no shell, prompt on standard input (never an argument), a new empty temporary directory as the working directory (removed afterwards), timeout, cancel kills the process group, output size capped, stderr shown only as a short redacted tail. The program path is blank (found on `PATH` plus the usual install folders), a bare name or an absolute path. The program's own folder is added to `PATH`, so an npm-installed CLI finds `node` when Obsidian was started from the desktop. Windows `.cmd` and `.bat` shims are refused because they need a shell, so an npm-installed Pi does not work on Windows. The program inherits Obsidian's environment; the preview lists only what the plugin adds, and says so.
 
 Before each run the plugin runs `<program> --version` and refuses anything older than the version the flags were checked against: Claude Code 2.1.358, Pi 1.12.0 (level 1 default, owner to confirm). Pi accepts unknown `--` flags without an error, so an older build could silently ignore a safety flag.
 
@@ -172,6 +172,16 @@ Sources: `pi --help` at 1.12.0, `docs/cli.md` and `docs/json.md` in https://gith
 The plugin fails the draft if any tool call or tool execution event appears.
 
 Residual: the DM's Pi settings and credentials still load, and there is no operating system sandbox.
+
+## Design challenge
+
+Review: Self-review by the proposer. No person was present, the brief limits sub-sessions to Orca workers on a memory-constrained machine, and the Opus review at gate R gives the independent challenge.
+
+1. A secret id built from the whole address can exceed whatever length Obsidian allows, and leaves orphan secrets behind. Changed: one secret per provider, origin inside the value.
+2. Obsidian started from the Dock has a short `PATH`, so a CLI that runs on `node` fails. Changed: the program's folder is added.
+3. A recap drafted from GM notes can put a secret in front of players. Kept: that is the use the issue asks for. The send screen shows the notes and the result screen warns.
+4. `requestUrl` follows redirects, and what it forwards is not documented. Kept: the DM chose the server, which already holds the key. Listed under risks.
+5. A preview before every send may wear thin. Kept: the issue requires the payload to be visible before sending; the owner can loosen it.
 
 ## What no one has verified
 
