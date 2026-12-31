@@ -5,7 +5,7 @@ import { linkFor, linkName } from "../edit/links";
 import { defined, Sheet } from "../edit/sheet";
 import { parseNote } from "../frontmatter";
 import type { CampaignContext, SessionRef } from "../post-session/context";
-import { newNote, uniquePath, type NoteKind } from "../post-session/skeletons";
+import { newNote, samePath, uniquePath, type NoteKind } from "../post-session/skeletons";
 import type { VaultAdapter } from "../vault-adapter";
 import { completedPrepSteps, type PrepDraft } from "./draft";
 import { encounterNote } from "./encounter-block";
@@ -46,7 +46,8 @@ function addNote(
   fields: Record<string, string>,
 ): string {
   const same = uniquePath(folder, name, new Set());
-  if (env.ctx.allPaths.includes(same) || env.taken.has(same)) return linkFor(same, env.paths);
+  const found = samePath(same, env.ctx.allPaths) ?? samePath(same, env.taken);
+  if (found !== undefined) return linkFor(found, env.paths);
   const path = uniquePath(folder, name, env.taken);
   env.taken.add(path);
   env.paths.push(path);
@@ -111,7 +112,7 @@ async function planPeople(env: Env): Promise<void> {
 }
 
 /** The folder encounter notes live in: the most common `encounters` folder, else the default. */
-function encounterFolder(ctx: CampaignContext): string {
+export function encounterFolder(ctx: CampaignContext): string {
   const counts = new Map<string, number>();
   for (const p of ctx.allPaths) {
     const dir = p.slice(0, Math.max(0, p.lastIndexOf("/")));
@@ -146,11 +147,19 @@ async function planEncounters(env: Env): Promise<void> {
   const folder = encounterFolder(env.ctx);
   for (const a of e.added) {
     const same = uniquePath(folder, a.name, new Set());
-    if (env.ctx.allPaths.includes(same) || env.taken.has(same)) {
-      links.push(linkFor(same, env.paths));
+    // Only a note already in the campaign is linked. A name used earlier in this draft, or by a
+    // note elsewhere in the vault, gets a numbered name below.
+    const found = samePath(same, env.ctx.allPaths);
+    if (found !== undefined) {
+      links.push(linkFor(found, env.paths));
+      if (a.creatures.length > 0 || (a.notes ?? "").trim() !== "") {
+        env.sheet.notes.push(
+          `"${a.name}" already exists, so it is linked and what you entered for it here is not written.`,
+        );
+      }
       continue;
     }
-    const spec = { name: a.name, creatures: a.creatures, notes: a.notes };
+    const spec = { name: a.name, creatures: a.creatures, notes: a.notes, build: a.build };
     const rating = await env.builder.rate(spec, { campaign: env.ctx.campaign.name });
     if (rating) env.sheet.notes.push(...rating.warnings);
     const path = uniquePath(folder, a.name, env.taken);
@@ -162,9 +171,9 @@ async function planEncounters(env: Env): Promise<void> {
         campaignLink: env.campaignLink,
         sessionLink: env.sessionLink,
         name: fileName(path),
-        notes: a.notes,
-        creatures: a.creatures,
-        difficulty: rating?.difficulty ?? a.difficulty,
+        notes: rating?.body ?? a.notes,
+        creatures: rating?.creatures ?? a.creatures,
+        difficulty: a.difficulty ?? rating?.difficulty,
         xp: rating?.xp,
         partyLevel: rating?.partyLevel,
       }),

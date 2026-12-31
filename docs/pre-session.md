@@ -30,6 +30,8 @@ When any step is applied, a `planned` session becomes `prepped`. Each completed 
 
 ## Encounters
 
+A new encounter whose name matches a note already in the campaign links that note instead, and the review says what you entered for it is not written. Two new encounters with one name in the same walkthrough become two notes, the second under a numbered name.
+
 Pick creatures from the creature notes in your vault and give each a count. The walkthrough writes an `encounter` code block that Initiative Tracker reads, in the same shape as the template vault's example. It does not rate difficulty. You can choose a difficulty yourself, and the `bts-xp` and `bts-party-level` keys stay empty until an encounter builder provides a rating.
 
 ## Undo

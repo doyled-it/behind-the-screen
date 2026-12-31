@@ -14,6 +14,17 @@ export interface ElOptions {
   title?: string;
 }
 
+/** The part of `CSSStyleDeclaration` the plugin uses: custom properties. */
+export class MockStyle {
+  props = new Map<string, string>();
+  setProperty(name: string, value: string): void {
+    this.props.set(name, value);
+  }
+  getPropertyValue(name: string): string {
+    return this.props.get(name) ?? "";
+  }
+}
+
 /** A tiny element that supports the Obsidian helpers the plugin uses. */
 export class MockEl {
   children: MockEl[] = [];
@@ -29,6 +40,8 @@ export class MockEl {
   placeholder = "";
   title = "";
   parent: MockEl | null = null;
+  open = false;
+  style = new MockStyle();
 
   constructor(public tag = "div") {}
 
@@ -423,8 +436,26 @@ export class MockApp {
   constructor(public files: Record<string, { text?: string; frontmatter?: Frontmatter }>) {}
 
   folders = new Set<string>();
+  /** Every adapter write, so a test can prove nothing was written. */
+  adapterWrites: string[] = [];
 
   vault = {
+    configDir: ".obsidian",
+    /** The raw file adapter. Reads only: the plugin never writes through it. */
+    adapter: {
+      exists: (path: string): Promise<boolean> =>
+        Promise.resolve(path in this.files || this.hasFolder(path)),
+      read: (path: string): Promise<string> => {
+        const entry = this.files[path];
+        return entry
+          ? Promise.resolve(entry.text ?? "")
+          : Promise.reject(new Error(`ENOENT: ${path}`));
+      },
+      write: (path: string, _text: string): Promise<void> => {
+        this.adapterWrites.push(path);
+        return Promise.resolve();
+      },
+    },
     create: (path: string, text: string): Promise<TFile> => {
       if (path in this.files) return Promise.reject(new Error(`File already exists: ${path}`));
       const dir = path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "";

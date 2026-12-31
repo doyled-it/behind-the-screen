@@ -6,6 +6,8 @@ export interface PrepEncounterAnswer {
   creatures: { name: string; count: number }[];
   /** One of the schema's difficulty values, only when the DM chose it. */
   difficulty?: string;
+  /** The builder's own state, passed back to `rate`. */
+  build?: unknown;
 }
 
 /** Everything the DM entered, serialisable. A key is present only when that step has content. */

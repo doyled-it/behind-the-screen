@@ -61,6 +61,8 @@ describe("plugin load", () => {
       "post-session-undo",
       "pre-session",
       "pre-session-undo",
+      "build-encounter",
+      "encounter-builder-undo",
     ]);
     expect(mock.commands[1]).toMatchObject({ name: "Import from Strong Start" });
     expect(mock.commands[1]).not.toHaveProperty("hotkeys");

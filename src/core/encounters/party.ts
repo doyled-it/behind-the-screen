@@ -19,6 +19,12 @@ export function noteName(entry: NoteEntry): string {
   return base.toLowerCase().endsWith(".md") ? base.slice(0, -3) : base;
 }
 
+/** A character still in the campaign: not `dead` or `retired`. The one rule every party uses. */
+export function isActivePc(frontmatter: Record<string, unknown>): boolean {
+  const status = frontmatter["bts-status"];
+  return status !== "retired" && status !== "dead";
+}
+
 /** The party from PC notes. `level` is passed through raw; the engine reads it and warns. */
 export function partyFromIndex(
   index: readonly NoteEntry[],
@@ -29,8 +35,7 @@ export function partyFromIndex(
   const members: PartyMemberInput[] = [];
   for (const entry of index) {
     if (entry.frontmatter["bts-type"] !== "pc") continue;
-    const status = entry.frontmatter["bts-status"];
-    if (status === "retired" || status === "dead") continue;
+    if (!isActivePc(entry.frontmatter)) continue;
     if (campaign) {
       const resolved = resolveCampaign(entry, options.campaigns ?? [campaign]);
       if (resolved?.campaign.id !== campaign.id) continue;

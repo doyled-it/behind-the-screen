@@ -336,4 +336,17 @@ describe("skeletons", () => {
     expect(uniquePath("a", "Bob", taken)).toBe("a/Bob 3.md");
     expect(uniquePath("a", "Amy", taken)).toBe("a/Amy.md");
   });
+
+  it("uniquePath treats a name that differs only in case as taken, as macOS and iOS do", () => {
+    const taken = new Set(["a/Ambush at the Ford.md"]);
+    expect(uniquePath("a", "ambush at the ford", taken)).toBe("a/ambush at the ford 2.md");
+  });
+
+  it("links the note that has the name in another case instead of creating it", async () => {
+    const set = await plan(await salt(), {
+      sessionPath: S2,
+      npcs: { updates: [], added: [{ name: "maro pell" }] },
+    });
+    expect(set.changes.filter((c) => c.kind === "create")).toEqual([]);
+  });
 });
