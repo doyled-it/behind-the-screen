@@ -1,8 +1,10 @@
 import type { Draft } from "../../../core/post-session/draft";
 import {
   dropdown,
+  happened,
   heading,
   listEditor,
+  named,
   note,
   oneLine,
   textArea,
@@ -68,6 +70,7 @@ export const renderNpcs: StepRender = (el, env) => {
         desc: "One line, added to the note with the session number.",
         value: item.note ?? "",
         kind: "npc-update",
+        context: () => [...named("NPC", env.ctx.npcs, item.path), ...happened(env.draft.log?.gm)],
         rows: 2,
         normalise: oneLine,
         onChange: (v) => ((item.note = oneLine(v)), changed()),

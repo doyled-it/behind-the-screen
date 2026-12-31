@@ -1,5 +1,5 @@
 import { nextSession } from "../../../core/post-session/pick-session";
-import { checkRow, note, textArea } from "./form-kit";
+import { checkRow, happened, note, textArea } from "./form-kit";
 import type { StepRender } from "./types";
 
 export const renderNext: StepRender = (el, env) => {
@@ -23,6 +23,7 @@ export const renderNext: StepRender = (el, env) => {
     desc: "One idea per line. They become scene bullets in the next session's GM notes.",
     value: state.seeds,
     kind: "next-seeds",
+    context: () => happened(env.draft.log?.gm),
     onChange: (v) => {
       state.seeds = v;
       commit();

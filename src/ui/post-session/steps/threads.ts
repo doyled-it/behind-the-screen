@@ -1,8 +1,10 @@
 import type { Draft } from "../../../core/post-session/draft";
 import {
   dropdown,
+  happened,
   heading,
   listEditor,
+  named,
   note,
   oneLine,
   textArea,
@@ -51,6 +53,10 @@ export const renderThreads: StepRender = (el, env) => {
         desc: "One line, added to the note with the session number.",
         value: item.note ?? "",
         kind: "thread-update",
+        context: () => [
+          ...named("Thread", env.ctx.threads, item.path),
+          ...happened(env.draft.log?.gm),
+        ],
         rows: 2,
         normalise: oneLine,
         onChange: (v) => ((item.note = oneLine(v)), changed()),

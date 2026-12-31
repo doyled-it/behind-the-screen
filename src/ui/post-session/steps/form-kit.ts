@@ -2,6 +2,24 @@ import { Notice, Platform, Setting, setIcon } from "obsidian";
 import type { DraftKind, DraftRequest } from "../../../core/post-session/draft-provider";
 import type { StepEnv } from "./types";
 
+export type DraftContext = DraftRequest["context"];
+
+/** The DM's own account of the session, as a context block. Empty when there is none. */
+export function happened(gm: string | undefined): DraftContext {
+  const text = (gm ?? "").trim();
+  return text === "" ? [] : [{ label: "What happened", path: "", text }];
+}
+
+/** The name of the note a row is about, as a context block. Empty when the note is unknown. */
+export function named(
+  label: string,
+  refs: readonly { path: string; name: string }[],
+  path: string,
+): DraftContext {
+  const ref = refs.find((r) => r.path === path);
+  return ref ? [{ label, path, text: ref.name }] : [];
+}
+
 export function note(el: HTMLElement, text: string, cls = "bts-walk-note"): HTMLElement {
   return el.createDiv({ cls, text });
 }
@@ -38,8 +56,8 @@ export function textArea(
     value: string;
     placeholder?: string;
     kind?: DraftKind;
-    /** Existing note text passed to the provider with the request. */
-    context?: DraftRequest["context"];
+    /** Existing note text passed to the provider with the request. A function is read when Draft is pressed. */
+    context?: DraftContext | (() => DraftContext);
     /** Visible rows; defaults to a tall field for prose. */
     rows?: number;
     /** Applied to a provider draft before it is shown, so the box matches what is stored. */
@@ -73,11 +91,12 @@ export function textArea(
           campaign: env.ctx.campaign.name,
           session: { number: session?.number ?? 0, name: session?.name ?? "" },
           input: area.value,
-          context: o.context ?? [],
+          context: typeof o.context === "function" ? o.context() : (o.context ?? []),
         })
         .then((text) => {
-          if (text === null) new Notice("The provider returned no draft.");
-          else if (area) {
+          if (text === null) {
+            if (!env.provider.reportsOwnOutcome) new Notice("The provider returned no draft.");
+          } else if (area) {
             const shown = o.normalise ? o.normalise(text) : text;
             area.value = shown;
             o.onChange(shown);
