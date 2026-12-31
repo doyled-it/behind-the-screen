@@ -197,3 +197,28 @@ describe("suggestDials safety", () => {
     expect(() => suggestDials(state, catalog)).not.toThrow();
   });
 });
+
+describe("suggestDials wording and HP direction", () => {
+  it("names the creature once and gives the new count", () => {
+    const dials = suggestDials(build({ monsters: [{ name: "Bandit", count: 4 }] }), catalog, 20);
+    const more = dials.find((d) => d.id === "numbers:more:Bandit");
+    expect(more?.change).toBe("Bandit: 4 becomes 5, 25 XP more.");
+  });
+
+  it("never calls lower HP tougher when the stat block is outside its hit dice", () => {
+    // 50 HP written on a 2d8 creature (maximum 16): halfway to the maximum would be 33.
+    const odd = [
+      {
+        name: "Odd",
+        path: "o.md",
+        cr: 2,
+        statHp: 50,
+        hpRange: { min: 2, max: 16 },
+        lairActions: [],
+      },
+    ];
+    const dials = suggestDials(build({ monsters: [{ name: "Odd", count: 1 }] }), odd, 20);
+    expect(dials.find((d) => d.id === "hp:tougher:Odd")).toBeUndefined();
+    expect(dials.find((d) => d.id === "hp:frailer:Odd")?.next.monsters[0]?.hp).toBe(26);
+  });
+});

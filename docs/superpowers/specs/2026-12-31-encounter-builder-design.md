@@ -126,11 +126,11 @@ Core function over `checkInitiativeTrackerSettings`. The plugin reads `plugins/i
 
 The plugin's `encounterBuilder` becomes this builder. `build` opens the screen and resolves to an `EncounterSpec`; `rate` rates any spec, including ones typed by hand in the step. Additive changes to the parent's seam:
 
-- `EncounterCreature` gains optional `xp` and `hp`; `EncounterSpec` gains optional `build` (party levels and hazard XP, so the rating matches what the DM saw).
-- `EncounterRating` gains optional `creatures`, so hand-typed encounters also get per-creature `xp`.
+- `EncounterSpec` gains optional `build` (party, per-creature settings and hazards, so the rating matches what the DM saw).
+- `EncounterRating` gains optional `creatures` (with per-creature `xp` and `hp`) and `body`, so hand-typed encounters get per-creature `xp` too.
 - `EncounterBuilder` gains optional `label` for the button.
 - A difficulty the DM picked in the step wins over the rating.
-- The step keeps `xp`, `hp` and `build` through edits, and drops `xp` and `hp` when the creature name changes.
+- The step keeps `build` through edits. Per-creature settings follow the creature's name, so a renamed creature does not inherit them.
 
 ## AI seam
 

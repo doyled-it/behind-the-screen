@@ -91,7 +91,7 @@ function candidates(
         id: `numbers:more:${m.name}`,
         kind: "numbers",
         title: `Add one ${line.name}`,
-        change: `${line.count} ${line.name} becomes ${line.count + 1}, ${line.xpEach ?? 0} XP more.`,
+        change: `${line.name}: ${line.count} becomes ${line.count + 1}, ${line.xpEach ?? 0} XP more.`,
         next: replaceLine(state, i, { ...m, count: line.count + 1 }),
         push: "harder",
       });
@@ -101,7 +101,7 @@ function candidates(
         id: `numbers:fewer:${m.name}`,
         kind: "numbers",
         title: `Take away one ${line.name}`,
-        change: `${line.count} ${line.name} becomes ${line.count - 1}, ${line.xpEach ?? 0} XP less.`,
+        change: `${line.name}: ${line.count} becomes ${line.count - 1}, ${line.xpEach ?? 0} XP less.`,
         next: replaceLine(state, i, { ...m, count: line.count - 1 }),
         push: "easier",
       });
@@ -140,12 +140,14 @@ function candidates(
     if (!c || c.statHp === undefined) return;
     const current = m.hp ?? c.statHp;
     if (c.hpRange) {
-      const targets: [string, "tougher" | "frailer", number, number][] = [
-        ["tougher", "tougher", Math.round((c.statHp + c.hpRange.max) / 2), c.hpRange.max],
-        ["frailer", "frailer", Math.round((c.statHp + c.hpRange.min) / 2), c.hpRange.min],
-      ];
-      for (const [, dir, hp, limit] of targets) {
-        if (hp === current) continue;
+      const targets = [
+        ["tougher", c.hpRange.max],
+        ["frailer", c.hpRange.min],
+      ] as const;
+      for (const [dir, limit] of targets) {
+        const hp = Math.round((c.statHp + limit) / 2);
+        // A homebrew stat block can sit outside its own hit dice: keep the word honest.
+        if (dir === "tougher" ? hp <= current : hp >= current) continue;
         out.push({
           id: `hp:${dir}:${m.name}`,
           kind: "hp",
