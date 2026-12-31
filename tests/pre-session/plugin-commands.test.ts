@@ -69,7 +69,7 @@ describe("pre-session commands", () => {
     const { plugin } = await load(saltRoadApp());
     expect(plugin.settings.lastPreSession).toBeNull();
     expect(plugin.settings.preSessionDraft).toBeNull();
-    expect(plugin.encounterBuilder).toBe(manualEncounterBuilder);
+    expect(plugin.encounterBuilder.id).toBe("behind-the-screen");
     const fake = { ...manualEncounterBuilder, id: "fake" };
     plugin.setEncounterBuilder(fake);
     expect(plugin.encounterBuilder).toBe(fake);

@@ -14,6 +14,17 @@ export interface ElOptions {
   title?: string;
 }
 
+/** The part of `CSSStyleDeclaration` the plugin uses: custom properties. */
+export class MockStyle {
+  props = new Map<string, string>();
+  setProperty(name: string, value: string): void {
+    this.props.set(name, value);
+  }
+  getPropertyValue(name: string): string {
+    return this.props.get(name) ?? "";
+  }
+}
+
 /** A tiny element that supports the Obsidian helpers the plugin uses. */
 export class MockEl {
   children: MockEl[] = [];
@@ -29,6 +40,8 @@ export class MockEl {
   placeholder = "";
   title = "";
   parent: MockEl | null = null;
+  open = false;
+  style = new MockStyle();
 
   constructor(public tag = "div") {}
 
@@ -97,6 +110,10 @@ export class MockEl {
   setText(text: string): void {
     this.textContent = text;
   }
+  remove(): void {
+    if (this.parent) this.parent.children = this.parent.children.filter((c) => c !== this);
+    this.parent = null;
+  }
   empty(): void {
     this.children.forEach((c) => (c.parent = null));
     this.children = [];
@@ -106,6 +123,7 @@ export class MockEl {
     this.listeners.set(type, [...(this.listeners.get(type) ?? []), handler]);
   }
   dispatch(type: string, event: unknown = {}): void {
+    if (type === "click" && this.disabled) return;
     (this.listeners.get(type) ?? []).forEach((h) => h(event));
   }
   createEl(tag: string, options: ElOptions = {}): MockEl {
@@ -433,13 +451,15 @@ export class Modal {
   open(): void {
     this.opened = true;
     openedModals.push(this);
-    (this as unknown as { onOpen?(): void }).onOpen?.();
+    this.onOpen();
   }
   close(): void {
     if (!this.opened) return;
     this.opened = false;
-    (this as unknown as { onClose?(): void }).onClose?.();
+    this.onClose();
   }
+  onOpen(): void {}
+  onClose(): void {}
 }
 
 export const openedModals: Modal[] = [];
@@ -501,8 +521,26 @@ export class MockApp {
   };
 
   folders = new Set<string>();
+  /** Every adapter write, so a test can prove nothing was written. */
+  adapterWrites: string[] = [];
 
   vault = {
+    configDir: ".obsidian",
+    /** The raw file adapter. Reads only: the plugin never writes through it. */
+    adapter: {
+      exists: (path: string): Promise<boolean> =>
+        Promise.resolve(path in this.files || this.hasFolder(path)),
+      read: (path: string): Promise<string> => {
+        const entry = this.files[path];
+        return entry
+          ? Promise.resolve(entry.text ?? "")
+          : Promise.reject(new Error(`ENOENT: ${path}`));
+      },
+      write: (path: string, _text: string): Promise<void> => {
+        this.adapterWrites.push(path);
+        return Promise.resolve();
+      },
+    },
     create: (path: string, text: string): Promise<TFile> => {
       if (path in this.files) return Promise.reject(new Error(`File already exists: ${path}`));
       const dir = path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "";
@@ -516,21 +554,9 @@ export class MockApp {
       this.folders.add(path);
       return Promise.resolve();
     },
-    modify: (file: TFile, text: string): Promise<void> => {
-      const entry = this.files[file.path];
-      if (entry) entry.text = text;
-      return Promise.resolve();
-    },
     trash: (file: TFile, _system: boolean): Promise<void> => {
       delete this.files[file.path];
       return Promise.resolve();
-    },
-    read: (file: TFile): Promise<string> => Promise.resolve(this.files[file.path]?.text ?? ""),
-    process: (file: TFile, fn: (data: string) => string): Promise<string> => {
-      const entry = this.files[file.path];
-      if (!entry) return Promise.reject(new Error(`No such file: ${file.path}`));
-      entry.text = fn(entry.text ?? "");
-      return Promise.resolve(entry.text);
     },
     getMarkdownFiles: (): TFile[] =>
       Object.keys(this.files)
@@ -542,6 +568,19 @@ export class MockApp {
     },
     cachedRead: (file: TFile): Promise<string> =>
       Promise.resolve(this.files[file.path]?.text ?? ""),
+    read: (file: TFile): Promise<string> => Promise.resolve(this.files[file.path]?.text ?? ""),
+    modify: (file: TFile, data: string): Promise<void> => {
+      const entry = this.files[file.path];
+      if (!entry) return Promise.reject(new Error(`No such file: ${file.path}`));
+      entry.text = data;
+      return Promise.resolve();
+    },
+    process: (file: TFile, fn: (data: string) => string): Promise<string> => {
+      const entry = this.files[file.path];
+      if (!entry) return Promise.reject(new Error(`No such file: ${file.path}`));
+      entry.text = fn(entry.text ?? "");
+      return Promise.resolve(entry.text);
+    },
     on: (name: string, cb: Handler) => this.on(`vault:${name}`, cb),
   };
 

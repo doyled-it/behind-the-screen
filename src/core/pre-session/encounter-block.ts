@@ -1,6 +1,10 @@
 export interface BlockCreature {
   name: string;
   count: number;
+  /** XP for each creature, written so Initiative Tracker agrees with the rating. */
+  xp?: number;
+  /** HP override for each creature. */
+  hp?: number;
 }
 
 /** A creature name Initiative Tracker reads as one name: commas and line breaks become spaces. */
@@ -26,7 +30,15 @@ export function encounterBlock(name: string, creatures: readonly BlockCreature[]
   for (const c of creatures) {
     const n = cleanCreatureName(c.name);
     if (n === "") continue;
-    lines.push(`  - ${Math.max(1, Math.floor(c.count))}: ${scalar(n)}`);
+    const count = Math.max(1, Math.floor(c.count));
+    const extra: string[] = [];
+    if (c.xp !== undefined && Number.isFinite(c.xp)) extra.push(`xp: ${c.xp}`);
+    if (c.hp !== undefined && Number.isFinite(c.hp)) extra.push(`hp: ${c.hp}`);
+    lines.push(
+      extra.length > 0
+        ? `  - ${count}: {${["creature: " + scalar(n), ...extra].join(", ")}}`
+        : `  - ${count}: ${scalar(n)}`,
+    );
   }
   lines.push("```");
   return lines.join("\n");
@@ -34,7 +46,8 @@ export function encounterBlock(name: string, creatures: readonly BlockCreature[]
 
 export interface EncounterNoteOptions {
   campaignLink: string;
-  sessionLink: string;
+  /** Without it the note has no `bts-session` line. */
+  sessionLink?: string;
   name: string;
   notes?: string;
   creatures: readonly BlockCreature[];
@@ -45,12 +58,8 @@ export interface EncounterNoteOptions {
 
 /** A new encounter note matching `template-vault/_templates/encounter.md`. */
 export function encounterNote(o: EncounterNoteOptions): string {
-  const lines = [
-    "---",
-    "bts-type: encounter",
-    `bts-campaign: ${JSON.stringify(o.campaignLink)}`,
-    `bts-session: ${JSON.stringify(o.sessionLink)}`,
-  ];
+  const lines = ["---", "bts-type: encounter", `bts-campaign: ${JSON.stringify(o.campaignLink)}`];
+  if (o.sessionLink) lines.push(`bts-session: ${JSON.stringify(o.sessionLink)}`);
   if (o.difficulty) lines.push(`bts-difficulty: ${o.difficulty}`);
   if (o.xp !== undefined) lines.push(`bts-xp: ${o.xp}`);
   if (o.partyLevel !== undefined) lines.push(`bts-party-level: ${o.partyLevel}`);
