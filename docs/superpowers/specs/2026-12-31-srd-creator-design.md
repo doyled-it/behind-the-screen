@@ -87,6 +87,17 @@ One step per screen with a progress count, Back and Next: class and level, backg
 - **Intake submission.** The same fields, checks and limits as the intake form, with the computed level, HP, AC, initiative, class, species and background filled in. `species` carries the people and the species traits, within the existing length limit. The token is not an intake field; it is in the note and on the sheet.
 - **Print.** The sheet prints cleanly from the browser.
 
+## Extension seam
+
+This issue ships one set of rules options (the SRD 5.2.1) plus the campaign peoples. The builder must be able to take another set later without rewriting the engine, so option sets are data, not code paths.
+
+- The engine and screens receive a catalog at run time. A catalog is one or more option sets merged together. A set is plain JSON data and does not have to be compiled into the page.
+- Every set states its id, version, sources with their licences, and whether it is public. Every option has a stable namespaced id. SRD ids are the base namespace; ids from any other set carry that set's prefix, and a merge with a duplicate or unprefixed id fails.
+- A set can add species, backgrounds, classes, subclasses, feats, spells and equipment. A class with more than one subclass offers a choice at level 3.
+- A feature the engine does not model is a name, a source reference, optional rules text and optional numeric effects (hit points, armour class, speed, initiative, darkvision, passive Perception). A set can work with no rules text.
+- A saved character records the sets and options it uses. If it refers to a set that is not loaded, the page says which one is missing, keeps the saved data exactly as it was, and changes it only when the player chooses to start over.
+- The public build fails if it contains an option from a set that is not marked public.
+
 ## Testing
 
 - Engine: unit tests against the SRD's own numbers for each class and level.

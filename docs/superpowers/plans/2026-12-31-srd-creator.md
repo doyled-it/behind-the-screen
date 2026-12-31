@@ -190,6 +190,18 @@ export interface Sheet {
 - [ ] Write tests: the page holds the attribution text verbatim and no `alignment`; the build script lists the client; the overview and Build pages link `/the-dungeon-games/creator/`; no file under `src/creator/` contains `innerHTML`.
 - [ ] Run, expect failure. Implement. `npm test && npm run typecheck && npm run build`, all green. Commit.
 
+### Task 5b: Extension seam
+
+Runs after Task 5 and before Task 6. Implements the spec's "Extension seam".
+
+**Files:** `src/creator/catalog.ts`, `src/creator/engine/*`, `src/creator/storage.ts`, `src/creator/output/*`, `src/creator/ui/*`, `scripts/build-site.ts`, `test/creator-catalog.test.ts`.
+
+**Interfaces:** `OptionSet` (id, name, version, public, sources, option lists), `Catalog` (the merge), `mergeSets(sets: OptionSet[]): Catalog` (throws on duplicate or unprefixed ids), `SRD_SET`, `refOf(catalog, id): string` giving `set:local`, `assertPublic(catalog): void`. Engine functions that read options take the catalog as an argument.
+
+- [ ] Tests first: merge rejects a duplicate id and an unprefixed id from a second set; a JSON round trip of `SRD_SET` gives the same derived sheet; an invented second set (species, subclass, feat with `effects`, no rules text) can be chosen, derived and written to a note; a draft using it loads without it as `missingSets` with storage unchanged; `assertPublic` throws for a set with `public: false`.
+- [ ] Implement; the build calls `assertPublic` on the catalog the page ships and fails the build if it throws.
+- [ ] Full suite and typecheck; commit.
+
 ### Task 6: Verification (lead)
 
 - [ ] Evaluate a model feature: not applicable, no model is involved.
