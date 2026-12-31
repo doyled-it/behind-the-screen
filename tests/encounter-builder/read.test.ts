@@ -106,14 +106,23 @@ describe("readBuild", () => {
       catalog,
     );
     expect(on.rating.totalXp).toBe(2300);
-    expect(on.lines[0]?.from).toBe("lair");
+    expect(on.lines[0]).toMatchObject({ from: "published", lair: true });
     const ids = on.rating.drivers.map((d) => d.id);
     expect(ids).not.toContain("lair");
   });
 
-  it("flags a lair with no lair xp as a caution and counts normal xp", () => {
+  it("derives the lair xp from the CR when the DM typed none", () => {
     const r = readBuild(base({ monsters: [{ name: "Wyrm", count: 1, inLair: true }] }), catalog);
-    expect(r.rating.totalXp).toBe(1800);
+    expect(r.rating.totalXp).toBe(2300);
+    expect(r.rating.drivers.some((d) => d.id === "lair")).toBe(false);
+  });
+
+  it("flags a lair that cannot raise the xp as a caution and counts normal xp", () => {
+    const noCr: CatalogCreature[] = [{ name: "Wyrm", path: "w.md", lairActions: ["Tremor"] }];
+    const r = readBuild(
+      base({ monsters: [{ name: "Wyrm", count: 1, cr: "zzz", inLair: true }] }),
+      noCr,
+    );
     expect(r.rating.drivers.find((d) => d.id === "lair")?.severity).toBe("caution");
   });
 
@@ -177,10 +186,12 @@ describe("readBuild", () => {
     expect(r.rating.band).toBe("beyond-high");
   });
 
-  it("clamps a wild count", () => {
-    const r = readBuild(base({ monsters: [{ name: "Bandit", count: 1e9 }] }), catalog);
-    expect(r.enemyCount).toBe(99);
-    expect(r.rating.totalXp).toBe(2475); // 99 * 25
+  it("counts a hand-typed count as typed, and reads nonsense as 1", () => {
+    const r = readBuild(base({ monsters: [{ name: "Bandit", count: 120 }] }), catalog);
+    expect(r.enemyCount).toBe(120);
+    expect(r.rating.totalXp).toBe(3000); // 120 * 25
+    const bad = readBuild(base({ monsters: [{ name: "Bandit", count: Infinity }] }), catalog);
+    expect(bad.enemyCount).toBe(1);
   });
 
   it("sums HP and flags an override", () => {

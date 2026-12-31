@@ -1,4 +1,5 @@
 import type { PartyMemberInput } from "../encounters";
+import { isActivePc } from "../encounters/party";
 import type { CampaignContext } from "../post-session/context";
 
 export type Aim = "low" | "moderate" | "high";
@@ -11,7 +12,7 @@ export interface MonsterLine {
   /** HP for each creature, when the DM changed it from the stat block. */
   hp?: number;
   inLair?: boolean;
-  /** XP for each creature when it fights in its lair. */
+  /** XP for each creature in its lair, only when the DM typed it. Otherwise it follows the CR. */
   lairXp?: number;
 }
 
@@ -61,11 +62,22 @@ export function partyPicks(members: PartyMemberInput[]): PartyPick[] {
   return members.map((m) => ({ name: m.name ?? "Character", level: m.level, in: true }));
 }
 
-/** A whole number from 1 to 99. Blank, zero, negative or unreadable gives 1; huge gives 99. */
-export function clampCount(n: unknown): number {
+/** A whole number of at least 1. Blank, zero, negative or unreadable gives 1. */
+export function wholeCount(n: unknown): number {
   const v = typeof n === "string" && n.trim() !== "" ? Number(n) : n;
-  if (typeof v !== "number" || Number.isNaN(v)) return 1;
-  return Math.min(99, Math.max(1, Math.floor(v)));
+  if (typeof v !== "number" || !Number.isFinite(v)) return 1;
+  return Math.max(1, Math.floor(v));
+}
+
+/** The builder's own count field: a whole number from 1 to 99. */
+export function clampCount(n: unknown): number {
+  if (n === Infinity) return 99;
+  return Math.min(99, wholeCount(n));
+}
+
+/** A hazard row with no name, no text and no XP. It adds nothing. */
+export function isBlankCondition(c: Condition): boolean {
+  return c.name.trim() === "" && (c.text ?? "").trim() === "" && c.xp === undefined;
 }
 
 /** Add a monster. The same name (any case) adds to the existing line's count. */
@@ -84,5 +96,9 @@ export function addMonster(s: BuilderState, name: string, count = 1): BuilderSta
 
 /** The campaign's characters, read from their notes' `level`. */
 export function partyFromContext(ctx: CampaignContext): PartyPick[] {
-  return partyPicks(ctx.pcs.map((pc) => ({ name: pc.name, level: pc.fm["level"] })));
+  return partyPicks(
+    ctx.pcs
+      .filter((pc) => isActivePc(pc.fm))
+      .map((pc) => ({ name: pc.name, level: pc.fm["level"] })),
+  );
 }

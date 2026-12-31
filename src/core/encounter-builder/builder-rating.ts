@@ -4,7 +4,7 @@ import type { CatalogCreature } from "./catalog";
 import { blockCreatures, noteBody, noteKeys } from "./output";
 import { readBuild } from "./read";
 import {
-  clampCount,
+  wholeCount,
   emptyState,
   type BuilderState,
   type Condition,
@@ -30,7 +30,7 @@ export function metaOf(state: BuilderState): BuildMeta {
 export function specOf(state: BuilderState): EncounterSpec {
   const spec: EncounterSpec = {
     name: state.name,
-    creatures: state.monsters.map((m) => ({ name: m.name, count: clampCount(m.count) })),
+    creatures: state.monsters.map((m) => ({ name: m.name, count: wholeCount(m.count) })),
     build: metaOf(state),
   };
   if (state.notes.trim() !== "") spec.notes = state.notes;
@@ -70,7 +70,7 @@ export function stateFromSpec(spec: EncounterSpec, party: PartyPick[]): BuilderS
   state.name = spec.name;
   state.notes = spec.notes ?? "";
   state.monsters = spec.creatures.map((c) => {
-    const line: MonsterLine = { name: c.name, count: clampCount(c.count) };
+    const line: MonsterLine = { name: c.name, count: wholeCount(c.count) };
     const same = meta?.monsters.find(
       (m) => m.name.trim().toLowerCase() === c.name.trim().toLowerCase(),
     );

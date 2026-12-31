@@ -90,8 +90,8 @@ describe("stateFromSpec", () => {
     expect(r.warnings.join(" ")).toMatch(/no party/i);
   });
 
-  it("clamps a wild count from a hand-typed spec", () => {
-    const back = stateFromSpec({ name: "N", creatures: [{ name: "Bandit", count: 1e9 }] }, party);
-    expect(back.monsters[0]?.count).toBe(99);
+  it("keeps a large count from a hand-typed spec as typed", () => {
+    const back = stateFromSpec({ name: "N", creatures: [{ name: "Bandit", count: 120 }] }, party);
+    expect(back.monsters[0]?.count).toBe(120);
   });
 });

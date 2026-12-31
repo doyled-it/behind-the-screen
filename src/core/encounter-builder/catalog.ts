@@ -11,7 +11,7 @@ export interface CatalogCreature {
   cr?: number;
   /** The published XP, when the note has a readable one. */
   xp?: number;
-  /** Present only when the note has neither `cr` nor `xp`. */
+  /** Present only when the note has neither `cr` nor `xp`. It may hold no CR, only the reason. */
   estimate?: HomebrewEstimate;
   statHp?: number;
   hpRange?: { min: number; max: number };
@@ -31,7 +31,8 @@ function readXp(value: unknown): number | undefined {
 function readHp(value: unknown): number | undefined {
   if (typeof value === "number") return Number.isFinite(value) && value > 0 ? value : undefined;
   if (typeof value === "string") {
-    const m = /^\s*(\d+)/.exec(value);
+    // "2d8 + 2" is dice, not a number of hit points.
+    const m = /^\s*(\d+)(?!\d|\s*d\s*\d)/i.exec(value);
     return m ? Number(m[1]) : undefined;
   }
   return undefined;
@@ -39,11 +40,11 @@ function readHp(value: unknown): number | undefined {
 
 /** The least and most HP from `NdM + K` text, such as `2d8 + 2` or `13 (2d8 + 4)`. */
 export function hpRange(text: string): { min: number; max: number } | undefined {
-  const m = /(\d+)\s*d\s*(\d+)(?:\s*([+-])\s*(\d+))?/i.exec(text);
+  const m = /(\d+)\s*d\s*(\d+)(?:\s*([+\-\u2212\u2013])\s*(\d+))?/i.exec(text);
   if (!m) return undefined;
   const n = Number(m[1]);
   const sides = Number(m[2]);
-  const k = m[4] === undefined ? 0 : (m[3] === "-" ? -1 : 1) * Number(m[4]);
+  const k = m[4] === undefined ? 0 : (m[3] === "+" ? 1 : -1) * Number(m[4]);
   if (n < 1 || sides < 1) return undefined;
   return { min: Math.max(1, n + k), max: Math.max(1, n * sides + k) };
 }
@@ -85,8 +86,7 @@ export function creatureCatalog(
     const xp = readXp(fm["xp"]);
     if (xp !== undefined) c.xp = xp;
     if (!hasValue(fm["cr"]) && !hasValue(fm["xp"])) {
-      const e = estimateHomebrewCr(fm);
-      if (e.estimate) c.estimate = e;
+      c.estimate = estimateHomebrewCr(fm);
     }
     const statHp = readHp(fm["hp"]);
     if (statHp !== undefined) c.statHp = statHp;
@@ -108,4 +108,27 @@ export function findInCatalog(
   const want = name.trim().toLowerCase();
   if (want === "") return undefined;
   return catalog.find((c) => c.name.toLowerCase() === want);
+}
+
+export interface DuplicateCreature {
+  name: string;
+  /** The path the builder uses: the first by path. */
+  used: string;
+  others: string[];
+}
+
+/** Names that two or more creature notes share, ignoring case. */
+export function duplicateCreatures(catalog: readonly CatalogCreature[]): DuplicateCreature[] {
+  const groups = new Map<string, CatalogCreature[]>();
+  for (const c of catalog) {
+    const key = c.name.trim().toLowerCase();
+    groups.set(key, [...(groups.get(key) ?? []), c]);
+  }
+  const out: DuplicateCreature[] = [];
+  for (const group of groups.values()) {
+    if (group.length < 2) continue;
+    const used = group[0]!;
+    out.push({ name: used.name, used: used.path, others: group.slice(1).map((c) => c.path) });
+  }
+  return out;
 }

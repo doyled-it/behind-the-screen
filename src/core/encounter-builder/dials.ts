@@ -1,7 +1,6 @@
-import { XP_BY_CR } from "../encounters/srd";
 import type { Band } from "../encounters/types";
 import type { CatalogCreature } from "./catalog";
-import { readBuild, type BuildRead } from "./read";
+import { nextCrXp, readBuild, type BuildRead } from "./read";
 import type { BuilderState, Condition, MonsterLine } from "./state";
 
 export type DialKind = "numbers" | "hp" | "terrain" | "lair";
@@ -67,10 +66,7 @@ const replaceLine = (s: BuilderState, i: number, line: MonsterLine): BuilderStat
 
 const copyLines = (s: BuilderState): MonsterLine[] => s.monsters.map((m) => ({ ...m }));
 
-export function nextCrXp(cr: number): number | undefined {
-  const next = XP_BY_CR.filter(([c]) => c > cr).sort((a, b) => a[0] - b[0])[0];
-  return next?.[1];
-}
+export { nextCrXp };
 
 function hasCondition(s: BuilderState, name: string): boolean {
   return s.conditions.some((c) => c.name.trim().toLowerCase() === name.toLowerCase());
@@ -125,7 +121,9 @@ function candidates(
   // Numbers: a vault creature that is not in the fight yet.
   const present = new Set(state.monsters.map((m) => m.name.trim().toLowerCase()));
   for (const c of catalog) {
+    // Two notes can share a name: the builder uses the first, so offer it once.
     if (present.has(c.name.toLowerCase())) continue;
+    present.add(c.name.toLowerCase());
     out.push({
       id: `numbers:add:${c.name}`,
       kind: "numbers",
@@ -241,13 +239,14 @@ function candidates(
       });
     } else if (line.cr !== undefined && known(i)) {
       const xp = nextCrXp(line.cr);
-      if (xp === undefined) return;
+      // A lair never lowers the XP: with no higher figure there is nothing to offer.
+      if (xp === undefined || line.xpEach === undefined || xp <= line.xpEach) return;
       out.push({
         id: `lair:${m.name}`,
         kind: "lair",
         title: `Fight ${c.name} in its lair`,
         change: `${c.name} fights in its lair and counts one CR step higher, as SRD lair stat blocks do: ${line.xpEach ?? 0} XP each becomes ${xp}.`,
-        next: replaceLine(state, i, { ...m, inLair: true, lairXp: xp }),
+        next: replaceLine(state, i, { ...m, inLair: true }),
         push: "either",
       });
     }
@@ -289,19 +288,17 @@ export function suggestDials(
       if (!added || added.from === "unknown") return;
     }
     const changesXp = candidate.kind === "numbers" || candidate.kind === "lair";
-    if (candidate.kind !== "lair") {
-      if (changesXp) {
-        if (mode === "under" && !(xp > xp0 && xp <= target.upTo)) return;
-        if (mode === "over" && !(xp < xp0)) return;
-        if (mode === "on" && !onWindow(xp)) return;
-      } else if (candidate.kind === "hp") {
-        if (candidate.push === "harder" && mode === "over") return;
-        if (candidate.push === "easier" && mode === "under") return;
-      } else if (candidate.kind === "terrain") {
-        if (candidate.push === "harder" && mode === "over") return;
-        if (candidate.push === "easier" && mode === "under") return;
-        if (candidate.id === "terrain:difficult" && mode !== "on") return;
-      }
+    if (changesXp) {
+      if (mode === "under" && !(xp > xp0 && xp <= target.upTo)) return;
+      if (mode === "over" && !(xp < xp0)) return;
+      if (mode === "on" && !onWindow(xp)) return;
+    } else if (candidate.kind === "hp") {
+      if (candidate.push === "harder" && mode === "over") return;
+      if (candidate.push === "easier" && mode === "under") return;
+    } else if (candidate.kind === "terrain") {
+      if (candidate.push === "harder" && mode === "over") return;
+      if (candidate.push === "easier" && mode === "under") return;
+      if (candidate.id === "terrain:difficult" && mode !== "on") return;
     }
     const was = new Set(summaries(before));
     const now = new Set(summaries(after));
@@ -314,7 +311,8 @@ export function suggestDials(
       after: snapshot(after),
       driversAdded: [...now].filter((s) => !was.has(s)),
       driversCleared: [...was].filter((s) => !now.has(s)),
-      onTarget: onWindow(xp) && xp !== before.rating.totalXp,
+      // With an unknown XP the total is a minimum, so no change can promise the target.
+      onTarget: onWindow(xp) && xp !== before.rating.totalXp && after.rating.complete,
       next: candidate.next,
     };
     const distance = Math.abs(after.offTarget);

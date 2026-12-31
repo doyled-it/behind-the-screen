@@ -11,7 +11,7 @@ import { encounterFolder } from "../pre-session/plan";
 import type { VaultAdapter } from "../vault-adapter";
 import type { CatalogCreature } from "./catalog";
 import { readBuild, type BuildRead } from "./read";
-import type { BuilderState, Favours } from "./state";
+import { isBlankCondition, type BuilderState, type Favours } from "./state";
 
 const WHO: Record<Favours, string> = {
   monsters: "the monsters",
@@ -32,27 +32,27 @@ export function noteBody(state: BuilderState, read: BuildRead): string {
     .map((l) => `- ${l.name}: estimated CR ${formatCr(l.cr ?? 0)}, not published.`);
   if (estimated.length > 0) parts.push(["## Estimated challenge", ...estimated].join("\n"));
 
-  const conditions = state.conditions.map((c) => {
-    const label = oneLine(c.name) || "Terrain or hazard";
-    const text = oneLine(c.text ?? "");
-    const xp = c.xp !== undefined && Number.isFinite(c.xp) && c.xp >= 0 ? c.xp : undefined;
-    const tail = [
-      text === "" ? "" : sentence(text),
-      xp === undefined ? "" : `Your number: ${xp} XP.`,
-    ]
-      .filter((s) => s !== "")
-      .join(" ");
-    return `- ${label} (favours ${WHO[c.favours]})${tail === "" ? "" : `: ${tail}`}`;
-  });
+  const conditions = state.conditions
+    .filter((c) => !isBlankCondition(c))
+    .map((c) => {
+      const label = oneLine(c.name) || "Terrain or hazard";
+      const text = oneLine(c.text ?? "");
+      const xp = c.xp !== undefined && Number.isFinite(c.xp) && c.xp >= 0 ? c.xp : undefined;
+      const tail = [
+        text === "" ? "" : sentence(text),
+        xp === undefined ? "" : `Your number: ${xp} XP.`,
+      ]
+        .filter((s) => s !== "")
+        .join(" ");
+      return `- ${label} (favours ${WHO[c.favours]})${tail === "" ? "" : `: ${tail}`}`;
+    });
   if (conditions.length > 0) parts.push(["## Terrain and hazards", ...conditions].join("\n"));
 
   const lair = state.monsters.flatMap((m, i) => {
     const line = read.lines[i];
     if (!m.inLair || !line) return [];
     const counted =
-      line.from === "lair" && line.xpEach !== undefined
-        ? `${line.xpEach} XP each`
-        : "its normal XP";
+      line.lair === true && line.xpEach !== undefined ? `${line.xpEach} XP each` : "its normal XP";
     return [`- ${line.name} fights in its lair, counted at ${counted}.`];
   });
   if (lair.length > 0) parts.push(["## Lair", ...lair].join("\n"));

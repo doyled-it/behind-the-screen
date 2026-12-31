@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { CatalogCreature } from "../../src/core/encounter-builder/catalog";
 import { suggestDials } from "../../src/core/encounter-builder/dials";
 import { emptyState } from "../../src/core/encounter-builder/state";
 import { build, catalog } from "./helpers";
@@ -139,12 +140,20 @@ describe("suggestDials on target", () => {
 
 describe("suggestDials lair and overrides", () => {
   it("offers the lair at the next CR up: Wyrm CR 5 is 1800, CR 6 is 2300", () => {
-    const d = suggestDials(build({ monsters: [{ name: "Wyrm", count: 1 }] }), catalog, 50).find(
+    // Wyrm alone is past High for this party, so a lair that raises it is not offered.
+    const past = suggestDials(build({ monsters: [{ name: "Wyrm", count: 1 }] }), catalog, 50);
+    expect(past.find((x) => x.kind === "lair")).toBeUndefined();
+    // A CR 3 creature (700) with a lair lands at CR 4 (1,100), inside the window.
+    const lair: CatalogCreature[] = [
+      { name: "Hag", path: "h.md", cr: 3, statHp: 80, lairActions: ["Mist"] },
+    ];
+    const d = suggestDials(build({ monsters: [{ name: "Hag", count: 1 }] }), lair, 50).find(
       (x) => x.kind === "lair",
     );
-    expect(d?.before.totalXp).toBe(1800);
-    expect(d?.after.totalXp).toBe(2300);
-    expect(d?.next.monsters[0]).toMatchObject({ inLair: true, lairXp: 2300 });
+    expect(d?.before.totalXp).toBe(700);
+    expect(d?.after.totalXp).toBe(1100);
+    expect(d?.next.monsters[0]).toMatchObject({ inLair: true });
+    expect(d?.next.monsters[0]?.lairXp).toBeUndefined();
   });
 
   it("offers the reverse when already in the lair", () => {

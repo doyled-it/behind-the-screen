@@ -9,9 +9,19 @@ import type {
   EncounterRating,
 } from "../encounters/types";
 import { findInCatalog, type CatalogCreature } from "./catalog";
-import { clampCount, type Aim, type BuilderState, type Favours, type MonsterLine } from "./state";
+import { XP_BY_CR } from "../encounters/srd";
+import {
+  isBlankCondition,
+  wholeCount,
+  type Aim,
+  type BuilderState,
+  type Condition,
+  type Favours,
+  type MonsterLine,
+} from "./state";
 
-export type XpFrom = "published" | "estimate" | "typed" | "lair" | "unknown";
+/** Where a line's CR came from. A lair changes the XP, not where the CR came from. */
+export type XpFrom = "published" | "estimate" | "typed" | "unknown";
 
 export interface LineRead {
   name: string;
@@ -20,6 +30,8 @@ export interface LineRead {
   xpEach?: number;
   xpTotal: number;
   from: XpFrom;
+  /** True when the XP is the lair figure rather than the normal one. */
+  lair?: boolean;
   statHp?: number;
   hpEach?: number;
   creature?: CatalogCreature;
@@ -71,34 +83,63 @@ function validXp(v: unknown): number | undefined {
   return typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : undefined;
 }
 
+/** The XP of the next CR step above `cr`, as SRD lair stat blocks count a creature in its lair. */
+export function nextCrXp(cr: number): number | undefined {
+  const next = XP_BY_CR.filter(([c]) => c > cr).sort((a, b) => a[0] - b[0])[0];
+  return next?.[1];
+}
+
 interface Resolved {
   input: CreatureInput;
   from: XpFrom;
+  lair: boolean;
 }
 
 function resolveLine(m: MonsterLine, c: CatalogCreature | undefined, count: number): Resolved {
   const base: CreatureInput = { name: c?.name ?? m.name.trim(), count };
   if (c) base.path = c.path;
-  const lairXp = validXp(m.lairXp);
-  if (m.inLair && lairXp !== undefined) return { input: { ...base, xp: lairXp }, from: "lair" };
+  let input = base;
+  let from: XpFrom = "unknown";
+  let cr: number | undefined;
+  let xpNow: number | undefined;
   if (c && (c.xp !== undefined || c.cr !== undefined)) {
-    const input = { ...base };
+    input = { ...base };
     if (c.xp !== undefined) input.xp = c.xp;
     if (c.cr !== undefined) input.cr = c.cr;
-    return { input, from: "published" };
+    from = "published";
+    cr = c.cr;
+    xpNow = c.xp ?? (cr === undefined ? undefined : xpForCr(cr));
+  } else if (m.cr !== undefined && m.cr.trim() !== "") {
+    input = { ...base, cr: m.cr };
+    from = "typed";
+    cr = parseCr(m.cr);
+    xpNow = cr === undefined ? undefined : xpForCr(cr);
+  } else if (c?.estimate?.estimate) {
+    input = { ...base, estimate: c.estimate.estimate };
+    from = "estimate";
+    cr = c.estimate.estimate.cr;
+    xpNow = xpForCr(cr);
   }
-  if (m.cr !== undefined && m.cr.trim() !== "") {
-    return { input: { ...base, cr: m.cr }, from: "typed" };
-  }
-  if (c?.estimate?.estimate)
-    return { input: { ...base, estimate: c.estimate.estimate }, from: "estimate" };
-  return { input: base, from: "unknown" };
+  if (!m.inLair) return { input, from, lair: false };
+
+  // The lair XP is the DM's own number, else one CR step above the CR in use, never below the XP
+  // in use. With no higher figure the line keeps its normal XP and the lair driver says so.
+  const typed = validXp(m.lairXp);
+  const step = cr === undefined ? undefined : nextCrXp(cr);
+  const derived = step !== undefined && xpNow !== undefined && step > xpNow ? step : undefined;
+  const lairXp = typed ?? derived;
+  if (lairXp === undefined) return { input, from, lair: false };
+  // Keep the CR beside the XP, so the high CR warning and the crowd drivers still see it.
+  const withCr: CreatureInput = { ...input, xp: lairXp };
+  if (cr !== undefined) withCr.cr = cr;
+  delete withCr.estimate;
+  return { input: withCr, from: from === "unknown" ? "typed" : from, lair: true };
 }
 
-function tiltDriver(state: BuilderState): Driver[] {
-  const n = state.conditions.length;
+function tiltDriver(conditions: readonly Condition[]): Driver[] {
+  const n = conditions.length;
   if (n === 0) return [];
-  const count = (f: Favours) => state.conditions.filter((c) => c.favours === f).length;
+  const count = (f: Favours) => conditions.filter((c) => c.favours === f).length;
   const [monsters, party, both] = [count("monsters"), count("party"), count("both")];
   return [
     {
@@ -116,8 +157,10 @@ function tiltDriver(state: BuilderState): Driver[] {
 export function readBuild(state: BuilderState, catalog: readonly CatalogCreature[]): BuildRead {
   const party = state.party.filter((p) => p.in).map((p) => ({ name: p.name, level: p.level }));
   const found = state.monsters.map((m) => findInCatalog(catalog, m.name));
-  const resolved = state.monsters.map((m, i) => resolveLine(m, found[i], clampCount(m.count)));
-  const extras: EncounterExtra[] = state.conditions.map((c, i) => {
+  const resolved = state.monsters.map((m, i) => resolveLine(m, found[i], wholeCount(m.count)));
+  // A row with no name, text or XP adds nothing.
+  const conditions = state.conditions.filter((c) => !isBlankCondition(c));
+  const extras: EncounterExtra[] = conditions.map((c, i) => {
     const xp = validXp(c.xp);
     const who =
       c.favours === "monsters"
@@ -140,13 +183,31 @@ export function readBuild(state: BuilderState, catalog: readonly CatalogCreature
   });
 
   const lairNoXp = state.monsters.filter(
-    (m, i) => m.inLair && resolved[i]?.from !== "lair" && found[i] !== undefined,
+    (m, i) => m.inLair && !resolved[i]?.lair && found[i] !== undefined,
+  );
+  // With the lair XP counted the engine no longer sees an estimate, so say it here.
+  const estimatedLair = state.monsters.filter(
+    (_, i) => resolved[i]?.lair === true && resolved[i]?.from === "estimate",
   );
   const rating = rateEncounter(
     { party, creatures: resolved.map((r) => r.input), extras },
     {
       driverRules: [
-        () => tiltDriver(state),
+        () => tiltDriver(conditions),
+        () =>
+          estimatedLair.length === 0
+            ? []
+            : [
+                {
+                  id: "estimated-lair-cr",
+                  severity: "info",
+                  summary: "Lair XP rests on an estimated CR",
+                  reason: `${estimatedLair.map((m) => m.name).join(", ")} ${estimatedLair.length === 1 ? "has" : "have"} no published challenge rating. The lair XP is counted from the estimated CR, which is not published.`,
+                  numbers: { creatures: estimatedLair.length },
+                  source: "engine",
+                  creatures: estimatedLair.map((m) => m.name),
+                },
+              ],
         () =>
           lairNoXp.length === 0
             ? []
@@ -198,6 +259,7 @@ export function readBuild(state: BuilderState, catalog: readonly CatalogCreature
       xpTotal: rc.xpTotal,
       from: rc.xpSource === "unknown" ? "unknown" : (r?.from ?? "unknown"),
     };
+    if (r?.lair) line.lair = true;
     if (rc.cr !== undefined) line.cr = rc.cr;
     else if (m?.cr !== undefined) {
       const typed = parseCr(m.cr);

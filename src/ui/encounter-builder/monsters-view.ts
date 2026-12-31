@@ -1,5 +1,4 @@
 import { formatCr } from "../../core/encounters/cr";
-import { nextCrXp } from "../../core/encounter-builder/dials";
 import { findInCatalog, type CatalogCreature } from "../../core/encounter-builder/catalog";
 import type { BuildRead, LineRead } from "../../core/encounter-builder/read";
 import { addMonster, clampCount, type BuilderState } from "../../core/encounter-builder/state";
@@ -20,7 +19,6 @@ const ORIGIN: Record<LineRead["from"], string> = {
   published: "",
   estimate: "Estimate",
   typed: "Your CR",
-  lair: "Lair",
   unknown: "",
 };
 
@@ -84,7 +82,8 @@ function adjust(
     label: "Lair XP each",
     type: "number",
     value: m.lairXp === undefined ? "" : String(m.lairXp),
-    hint: "Counted one CR step higher, as SRD lair stat blocks are. Empty keeps the normal XP.",
+    placeholder: "One CR step up",
+    hint: "Empty counts one CR step higher, as SRD lair stat blocks do, and follows the CR. Type a number to use your own.",
     cls: "bts-enc-lair-xp",
     attr: { min: 0, inputmode: "numeric" },
     onInput: (v) => {
@@ -101,13 +100,8 @@ function adjust(
   row.createSpan({ text: "Fights in its lair" });
   box.addEventListener("change", () => {
     m.inLair = box.checked;
-    if (box.checked) {
-      const line = env.read().lines[i];
-      const next = line?.cr === undefined ? undefined : nextCrXp(line.cr);
-      if (next !== undefined) m.lairXp = next;
-    } else {
-      delete m.lairXp;
-    }
+    // Only a number the DM typed is stored. The default follows the CR when the line is read.
+    if (!box.checked) delete m.lairXp;
     lairXp.value = m.lairXp === undefined ? "" : String(m.lairXp);
     lairXp.disabled = !box.checked;
     env.edited();
@@ -180,7 +174,8 @@ export function renderMonsters(el: HTMLElement, env: MonstersEnv): (read: BuildR
     const text = info.createSpan({ cls: "bts-enc-xpline" });
     const paint = (read: BuildRead) => {
       const line = read.lines[i];
-      const label = line ? ORIGIN[line.from] : "";
+      const origin = line ? ORIGIN[line.from] : "";
+      const label = line?.lair ? (origin === "" ? "Lair" : `${origin}, lair`) : origin;
       badge.setText(label);
       badge.toggleClass("is-hidden", label === "");
       text.setText(xpLine(line, c));
