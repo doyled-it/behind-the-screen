@@ -58,6 +58,8 @@ describe("plugin load", () => {
       "select-campaign",
       "post-session",
       "post-session-undo",
+      "pre-session",
+      "pre-session-undo",
     ]);
     expect(mock.commands[0]).toMatchObject({
       id: "select-campaign",
