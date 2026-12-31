@@ -48,10 +48,10 @@ export function hit(bonus: number, ac: number): number {
   return Math.min(0.95, Math.max(0.05, (21 + bonus - ac) / 20));
 }
 
-/** The nearest CR on the ladder. A value that is not a number gives 0. */
+/** The nearest CR on the ladder; a tie goes up, since a missed threat costs more than a spare one. A value that is not a number gives 0. */
 export function snapToLadder(cr: number): number {
   if (!Number.isFinite(cr)) return 0;
   let best = CR_LADDER[0] ?? 0;
-  for (const step of CR_LADDER) if (Math.abs(step - cr) < Math.abs(best - cr)) best = step;
+  for (const step of CR_LADDER) if (Math.abs(step - cr) <= Math.abs(best - cr)) best = step;
   return best;
 }

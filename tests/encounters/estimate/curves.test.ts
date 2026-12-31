@@ -64,6 +64,8 @@ describe("snapToLadder", () => {
     expect(snapToLadder(0.4)).toBe(0.5);
     expect(snapToLadder(2.4)).toBe(2);
     expect(snapToLadder(2.6)).toBe(3);
+    expect(snapToLadder(2.5)).toBe(3); // a tie goes up
+    expect(snapToLadder(0.1875)).toBe(0.25);
     expect(snapToLadder(40)).toBe(30);
     expect(snapToLadder(-1)).toBe(0);
     expect(snapToLadder(Number.NaN)).toBe(0);
