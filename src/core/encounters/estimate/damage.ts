@@ -55,13 +55,13 @@ function readDamage(sentence: string): { damage: number; types: string[] } {
     const end = start + m[0].length;
     const lead = sentence.slice(prevEnd, start);
     const nextStart =
-      i + 1 < matches.length ? (matches[i + 1].index ?? sentence.length) : sentence.length;
+      i + 1 < matches.length ? (matches[i + 1]?.index ?? sentence.length) : sentence.length;
     const tail = sentence.slice(end, nextStart);
     prevEnd = end;
     if (/\b(?:if|while|when|unless)\b/i.test(lead) || /\b(?:if|while|when|unless)\b/i.test(tail))
       return;
     damage += Number(m[1]);
-    types.push(m[2].toLowerCase());
+    types.push((m[2] ?? "").toLowerCase());
   });
   return { damage, types };
 }
@@ -178,7 +178,7 @@ function readMultiattack(desc: string, candidates: ParsedAction[]): Multi {
     );
     for (const m of desc.matchAll(re)) {
       known.add(n.toLowerCase());
-      const times = countOf(m[1]);
+      const times = countOf(m[1] ?? "0");
       for (let i = 0; i < times; i++) parts.push({ action: a, damage: a.damage });
     }
   }
@@ -191,7 +191,7 @@ function readMultiattack(desc: string, candidates: ParsedAction[]): Multi {
   }
   const generic = new Set(["melee", "ranged", "weapon", "spell", "additional", "other", "of"]);
   for (const m of desc.matchAll(new RegExp(`\\b${COUNT}\\s+([A-Za-z]+)\\s+attacks?\\b`, "gi"))) {
-    const word = m[2].toLowerCase();
+    const word = (m[2] ?? "").toLowerCase();
     if (generic.has(word) || known.has(word)) continue;
     if (candidates.some((a) => baseName(a.name).toLowerCase() === word)) continue;
     assumptions.push(`Multiattack names ${m[2]}, which has no damaging attack entry; skipped.`);
@@ -202,7 +202,7 @@ function readMultiattack(desc: string, candidates: ParsedAction[]): Multi {
       "i",
     ).exec(desc);
     if (g && (parts.length === 0 || g[2])) {
-      const times = countOf(g[1]);
+      const times = countOf(g[1] ?? "0");
       for (let i = 0; i < times; i++) parts.push({ action: strongest, damage: strongest.damage });
       assumptions.push(
         `Multiattack gives a count only; used the strongest attack (${strongest.name}) each time.`,
@@ -252,7 +252,7 @@ export function planRounds(actions: ActionEntry[]): RoundPlan {
 
   // Round 1: the single best opener.
   const openers = [...recharge, ...limited].sort((a, b) => b.damage - a.damage);
-  const round1 = openers.length > 0 ? single(openers[0]) : base;
+  const round1 = openers[0] ? single(openers[0]) : base;
 
   // Later rounds: recharge actions come back with probability (7 - min) / 6.
   const later: Contribution[] = [];
@@ -304,7 +304,7 @@ function usesOf(entries: ActionEntry[]): number | undefined {
     const m =
       new RegExp(`Legendary Action Uses:\\s*${COUNT}`, "i").exec(d) ??
       new RegExp(`can take ${COUNT} legendary actions`, "i").exec(d);
-    if (m) return countOf(m[1]);
+    if (m) return countOf(m[1] ?? "0");
   }
   return undefined;
 }
@@ -317,7 +317,7 @@ function resolveLegendary(entry: ActionEntry, actions: ActionEntry[]): ParsedAct
     /\bmakes? (?:one|a|an) ([A-Za-z' -]+?) attack\b/i.exec(d) ??
     /\buses ([A-Za-z' -]+?)(?:[.,]|$)/i.exec(d);
   if (!ref) return own;
-  const want = ref[1].trim().toLowerCase();
+  const want = (ref[1] ?? "").trim().toLowerCase();
   const target = (Array.isArray(actions) ? actions : []).find(
     (a) => baseName(text(a?.name)).toLowerCase() === want,
   );
