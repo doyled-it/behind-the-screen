@@ -41,7 +41,12 @@ function quote(line: string): string {
 
 function isPlaceholder(lines: string[]): boolean {
   if (lines.length !== 1) return false;
-  const t = lines[0]?.trim() ?? "";
+  const t = (lines[0] ?? "")
+    .trim()
+    .replace(/^(?:[-*]|\d+\.)\s+/, "")
+    .replace(/^\[[ xX]\]\s+/, "")
+    .replace(/\s+\^[A-Za-z0-9-]+$/, "")
+    .trim();
   return t === "Not yet played." || /^<.*>$/.test(t);
 }
 
@@ -71,12 +76,46 @@ function isListItem(line: string): boolean {
   return /^\s*([-*]|\d+\.)\s/.test(line);
 }
 
+/** The unquoted, non-blank lines under `## <heading>` in the first `bts-gm` callout. */
+export function readSection(text: string, heading: string): string[] {
+  const { lines } = split(text);
+  const range = findCallout(lines);
+  const section = range ? findSection(lines, range, heading) : null;
+  if (!section) return [];
+  return lines
+    .slice(section.from, section.to)
+    .filter((l) => !isBlankQuote(l))
+    .map(unquote);
+}
+
+/** The non-blank lines of a top-level `## <heading>` section outside any callout. */
+export function readOpenSection(text: string, heading: string): string[] {
+  const { lines } = split(text);
+  const want = heading.trim().toLowerCase();
+  const at = lines.findIndex((l) => {
+    const m = /^##\s+(.+?)\s*$/.exec(l);
+    return m?.[1]?.trim().toLowerCase() === want;
+  });
+  if (at === -1) return [];
+  const out: string[] = [];
+  for (let i = at + 1; i < lines.length && !/^#{1,2}\s/.test(lines[i] ?? ""); i++) {
+    if ((lines[i] ?? "").trim() !== "") out.push(lines[i] ?? "");
+  }
+  return out;
+}
+
 /**
  * Append `lines` under `## <heading>` in the first `bts-gm` callout. Creates the heading, and the
- * callout, when missing. A placeholder section is replaced. Lines already in the section are
+ * callout, when missing. A missing heading goes ahead of the `before` heading when that exists,
+ * otherwise at the end of the callout. A placeholder section is replaced. Lines already in the section are
  * skipped, so repeating a call changes nothing.
  */
-export function appendToSection(text: string, heading: string, lines: string[]): string {
+export function appendToSection(
+  text: string,
+  heading: string,
+  lines: string[],
+  before?: string,
+): string {
   const doc = split(text);
   const range = findCallout(doc.lines);
   if (!range) {
@@ -90,6 +129,11 @@ export function appendToSection(text: string, heading: string, lines: string[]):
   if (!section) {
     const fresh = lines.filter((l) => l.trim() !== "");
     if (fresh.length === 0) return text;
+    const ahead = before ? findSection(doc.lines, range, before) : null;
+    if (ahead) {
+      doc.lines.splice(ahead.heading, 0, `> ## ${heading}`, ">", ...lines.map(quote), ">");
+      return join(doc);
+    }
     let at = range[1];
     while (at > range[0] + 1 && isBlankQuote(doc.lines[at - 1] ?? "")) at--;
     doc.lines.splice(at, 0, ">", `> ## ${heading}`, ">", ...lines.map(quote));
