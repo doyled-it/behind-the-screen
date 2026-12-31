@@ -215,6 +215,16 @@ describe("encounter builder screen", () => {
     expect(why.allText()).toContain("Estimated, not published");
   });
 
+  it("states each assumption behind an estimate once", async () => {
+    const h = await open();
+    await add(h, "Mossback Beetle");
+    const text = row(h, "Mossback Beetle")!.find("bts-enc-why")!.allText();
+    const assumed = text.split("Assumed: ").length - 1;
+    const distinct = new Set(text.match(/Assumed: [^.]+\./g)).size;
+    expect(assumed).toBeGreaterThan(0);
+    expect(assumed).toBe(distinct);
+  });
+
   it("labels a hazard number as the DM's own", async () => {
     const h = await open();
     await add(h, "Captain");

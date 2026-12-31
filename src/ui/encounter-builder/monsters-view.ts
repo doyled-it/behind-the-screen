@@ -45,7 +45,6 @@ function why(el: HTMLElement, env: MonstersEnv, c: CatalogCreature, key: string)
   }
   const list = body.createEl("ul");
   for (const r of est.reasoning) list.createEl("li", { text: `${r.label}: ${r.reason}` });
-  for (const a of est.assumptions) list.createEl("li", { text: `Assumed: ${a}` });
   if (est.lairCr !== undefined) {
     body.createDiv({
       cls: "bts-enc-weak",
