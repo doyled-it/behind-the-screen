@@ -156,7 +156,7 @@
       "title": "Vault standard and template",
       "detail": "Folder layout and frontmatter for campaigns, sessions, PCs, NPCs, locations, factions, threads, loot and calendar, compatible with the named plugins; template vault in the repo; doc page. Interop fixtures pinned to Fantasy Statblocks 4.10.x, Initiative Tracker 13.2.x and Calendarium 2.1.x; bts- key prefix; documented warnings for the two traps found in the prior-art test (FS layout names with parentheses; IT note creatures need sync with Fantasy Statblocks on).",
       "epic": "vault",
-      "status": "to_do",
+      "status": "done",
       "depends_on": [
         "prior-art"
       ],
@@ -164,26 +164,31 @@
       "gates": [
         {
           "gate": "D",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-24"
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner",
+          "approved_on": "2026-12-24"
         }
       ],
       "ref": "doyled-it/behind-the-screen#8",
-      "url": "https://github.com/doyled-it/behind-the-screen/issues/8"
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/8",
+      "merge_request": "https://github.com/doyled-it/behind-the-screen/pull/26"
     },
     {
       "id": "migrate-dungeon",
       "title": "Move the-dungeon-games onto the standard",
       "detail": "Migrate the owner's private vault to the standard structure without losing content; a checklist the owner approves. Includes updating the vault's Initiative Tracker and Fantasy Statblocks to the pinned versions, as part of the checklist the owner approves.",
       "epic": "vault",
-      "status": "to_do",
+      "status": "in_review",
       "depends_on": [
         "vault-standard"
       ],
@@ -191,7 +196,7 @@
       "gates": [
         {
           "gate": "G",
-          "passed": false
+          "passed": true
         },
         {
           "gate": "U",
@@ -206,7 +211,7 @@
       "title": "Plugin scaffold and CI",
       "detail": "TypeScript Obsidian plugin, Vitest against a fixture vault, lint, CI, build artifacts, campaign selection.",
       "epic": "walk",
-      "status": "to_do",
+      "status": "done",
       "depends_on": [
         "vault-standard"
       ],
@@ -214,22 +219,23 @@
       "gates": [
         {
           "gate": "R",
-          "passed": false
+          "passed": true
         },
         {
           "gate": "M",
-          "passed": false
+          "passed": true
         }
       ],
       "ref": "doyled-it/behind-the-screen#10",
-      "url": "https://github.com/doyled-it/behind-the-screen/issues/10"
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/10",
+      "merge_request": "https://github.com/doyled-it/behind-the-screen/pull/28"
     },
     {
       "id": "post-session",
       "title": "Post-session walkthrough",
       "detail": "Guided steps that capture what happened and update sessions, NPCs, threads, loot and calendar; each step skippable; step list agreed with the owner first.",
       "epic": "walk",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [
         "plugin-scaffold"
       ],
@@ -512,7 +518,7 @@
       "title": "Encounter difficulty engine",
       "detail": "Difficulty from the 2024 encounter-building guidance (XP budget per character level, Low, Moderate, High), with what drives the rating; tested against published examples; compared with Initiative Tracker's current rating.",
       "epic": "encounters",
-      "status": "to_do",
+      "status": "in_review",
       "depends_on": [
         "plugin-scaffold"
       ],
@@ -524,15 +530,18 @@
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/29"
         },
         {
           "gate": "G",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/29"
         }
       ],
       "ref": "doyled-it/behind-the-screen#20",
-      "url": "https://github.com/doyled-it/behind-the-screen/issues/20"
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/20",
+      "merge_request": "https://github.com/doyled-it/behind-the-screen/pull/29"
     },
     {
       "id": "homebrew-cr",
@@ -593,7 +602,7 @@
       "title": "Import from Strong Start",
       "detail": "One-time importer that reads Strong Start lazyCampaign notes (campaign, session, pc, npc, location, quest, monster) into the vault standard's bts- keys, leaving the originals untouched; dry run first.",
       "epic": "vault",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [
         "vault-standard",
         "plugin-scaffold"
@@ -608,7 +617,9 @@
           "gate": "G",
           "passed": false
         }
-      ]
+      ],
+      "ref": "doyled-it/behind-the-screen#30",
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/30"
     }
   ],
   "timeline": [
@@ -669,6 +680,48 @@
           "text": "The first isolated Obsidian launches raised a macOS keychain dialog on the owner's screen because the scratch HOME has no keychain. Level 1 stopped that instance; relaunches use --use-mock-keychain --password-store=basic. Real vault unchanged; no real-home files attributable to the sandbox."
         }
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "author": "behind-the-screen level 1 (claude-opus-5-5)",
+      "title": "Vault standard design agreed",
+      "text": "The owner approved the vault-standard design and its four open calls: bts-visibility: players, a bts-gm callout for hidden blocks, always campaigns/<slug>/, and plugin settings shipped in the template vault. Gate D passed; the build starts. R and U remain."
+    },
+    {
+      "date": "2026-12-24",
+      "author": "behind-the-screen level 1 (claude-opus-5-5)",
+      "title": "Vault standard reviewed and approved",
+      "text": "Opus 4.8 review found no blockers and 8 findings, all fixed and confirmed by a Sonnet re-review (R passed). The owner approved PR #26 (U passed). Merge pending; a live Obsidian check of the template is left to migrate-dungeon and table-test."
+    },
+    {
+      "date": "2026-12-24",
+      "author": "behind-the-screen level 1 (claude-opus-5-5)",
+      "title": "Vault standard merged",
+      "text": "PR #26 merged (e3df84d): the standard doc, 13 schemas, a template vault and interop fixtures pinned to FS 4.10.3, IT 13.2.1 and CAL 2.1.0. vault-standard is done; migrate-dungeon (#9) and plugin-scaffold (#10) start as two parallel leads."
+    },
+    {
+      "date": "2026-12-25",
+      "author": "behind-the-screen level 1 (claude-opus-5-5)",
+      "title": "Private vault migrated on a branch; owner approval pending",
+      "text": "While the owner was away, the lead migrated the-dungeon-games on a private, unpushed branch using 13 recommended defaults marked for owner confirmation. 794 of 794 files accounted for, no unresolved links, 338 notes pass the schemas, plugins at the pinned versions, and a sandboxed Obsidian check passed for the vault and the public template. One Opus 4.8 review found no blockers. G passed; U and landing on the live vault wait for the owner."
+    },
+    {
+      "date": "2026-12-25",
+      "author": "behind-the-screen level 1 (claude-opus-5-5)",
+      "title": "Plugin scaffold merged; walkthrough and encounter engine start",
+      "text": "PR #28 merged (eec4977) with CI green and build artifacts on main: pure core, vault validator with the two trap warnings, campaign selection; Opus 4.8 review found 3 minor issues, all fixed. M here means merged with CI artifacts, not a GitHub release. post-session (#11) and encounter-rules (#20) start. With the owner away, both leads draft their designs, take their recommended options and build on branches; D and every merge wait for the owner. No merge steward while merges are parked: each lead keeps to its own module folder and rebases onto main before its merge."
+    },
+    {
+      "date": "2026-12-25",
+      "author": "level 1 orchestrator",
+      "title": "Encounter engine ready for owner review",
+      "text": "encounter-rules #20 is on draft PR #29 with gates R and G passed. Gate D and the merge wait for the owner, so homebrew-cr and encounter-builder stay blocked. The post-session lead was closed in Orca mid-task and was restarted on the same task to finish its re-review, screen gate and draft PR."
+    },
+    {
+      "date": "2026-12-25",
+      "author": "level 1 orchestrator",
+      "title": "Strong Start import started",
+      "text": "strong-start-import was published as #30 and a lead started. It has only gates R and G, so it can merge under the standing authority once both pass."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",

@@ -5,8 +5,13 @@
 type Handler = (...args: unknown[]) => unknown;
 
 export interface ElOptions {
-  cls?: string;
+  cls?: string | string[];
   text?: string;
+  attr?: Record<string, string | number | boolean | null>;
+  type?: string;
+  value?: string;
+  placeholder?: string;
+  title?: string;
 }
 
 /** A tiny element that supports the Obsidian helpers the plugin uses. */
@@ -17,8 +22,56 @@ export class MockEl {
   listeners = new Map<string, Handler[]>();
   textContent = "";
   icon: string | null = null;
+  value = "";
+  checked = false;
+  disabled = false;
+  type = "";
+  placeholder = "";
+  title = "";
+  parent: MockEl | null = null;
 
   constructor(public tag = "div") {}
+
+  toggleClass(name: string, on: boolean): void {
+    if (on) this.addClass(name);
+    else this.removeClass(name);
+  }
+  detach(): void {
+    if (this.parent) this.parent.children = this.parent.children.filter((c) => c !== this);
+    this.parent = null;
+  }
+  focus(): void {}
+  click(): void {
+    if (this.disabled) return;
+    if (this.type === "checkbox") {
+      this.checked = !this.checked;
+      this.dispatch("change");
+    }
+    this.dispatch("click");
+  }
+  /** Set the value as a user typing would. */
+  enter(value: string): void {
+    this.value = value;
+    this.dispatch("input");
+    this.dispatch("change");
+  }
+  findAll(cls: string): MockEl[] {
+    const own = this.classes.has(cls) ? [this] : [];
+    return [...own, ...this.children.flatMap((c) => c.findAll(cls))];
+  }
+  /** The first descendant (or self) whose own text contains `text`. */
+  findByText(text: string): MockEl | undefined {
+    if (this.textContent.includes(text)) return this;
+    for (const child of this.children) {
+      const hit = child.findByText(text);
+      if (hit) return hit;
+    }
+    return undefined;
+  }
+  findTag(tag: string): MockEl[] {
+    const own = this.tag === tag ? [this] : [];
+    return [...own, ...this.children.flatMap((c) => c.findTag(tag))];
+  }
 
   addClass(...names: string[]): void {
     names.forEach((n) => this.classes.add(n));
@@ -42,6 +95,7 @@ export class MockEl {
     this.textContent = text;
   }
   empty(): void {
+    this.children.forEach((c) => (c.parent = null));
     this.children = [];
     this.textContent = "";
   }
@@ -53,8 +107,19 @@ export class MockEl {
   }
   createEl(tag: string, options: ElOptions = {}): MockEl {
     const el = new MockEl(tag);
-    if (options.cls) el.addClass(...options.cls.split(" "));
+    if (options.cls) {
+      const names = Array.isArray(options.cls) ? options.cls : options.cls.split(" ");
+      el.addClass(...names);
+    }
     if (options.text) el.textContent = options.text;
+    if (options.type) el.type = options.type;
+    if (options.value !== undefined) el.value = options.value;
+    if (options.placeholder) el.placeholder = options.placeholder;
+    if (options.title) el.title = options.title;
+    for (const [k, v] of Object.entries(options.attr ?? {})) {
+      if (v !== null) el.attrs.set(k, String(v));
+    }
+    el.parent = this;
     this.children.push(el);
     return el;
   }
@@ -80,6 +145,164 @@ export class MockEl {
 
 export class TFile {
   constructor(public path: string) {}
+}
+
+export class TFolder {
+  constructor(public path: string) {}
+}
+
+export const Platform = { isMobile: false };
+
+/** Set `supported` to false to exercise the fallbacks for older Obsidian versions. */
+export const apiVersion = { supported: true };
+export function requireApiVersion(_version: string): boolean {
+  return apiVersion.supported;
+}
+
+export class Setting {
+  settingEl: MockEl;
+  infoEl: MockEl;
+  nameEl: MockEl;
+  descEl: MockEl;
+  controlEl: MockEl;
+
+  constructor(containerEl: MockEl) {
+    this.settingEl = containerEl.createDiv({ cls: "setting-item" });
+    this.infoEl = this.settingEl.createDiv({ cls: "setting-item-info" });
+    this.nameEl = this.infoEl.createDiv({ cls: "setting-item-name" });
+    this.descEl = this.infoEl.createDiv({ cls: "setting-item-description" });
+    this.controlEl = this.settingEl.createDiv({ cls: "setting-item-control" });
+  }
+  setName(name: string): this {
+    this.nameEl.textContent = name;
+    return this;
+  }
+  setDesc(desc: string): this {
+    this.descEl.textContent = desc;
+    return this;
+  }
+  setHeading(): this {
+    this.settingEl.addClass("setting-item-heading");
+    return this;
+  }
+  setClass(cls: string): this {
+    this.settingEl.addClass(cls);
+    return this;
+  }
+  addText(cb: (c: TextComponent) => void): this {
+    cb(new TextComponent(this.controlEl, "input"));
+    return this;
+  }
+  addTextArea(cb: (c: TextComponent) => void): this {
+    cb(new TextComponent(this.controlEl, "textarea"));
+    return this;
+  }
+  addDropdown(cb: (c: DropdownComponent) => void): this {
+    cb(new DropdownComponent(this.controlEl));
+    return this;
+  }
+  addButton(cb: (c: ButtonComponent) => void): this {
+    cb(new ButtonComponent(this.controlEl));
+    return this;
+  }
+  addExtraButton(cb: (c: ButtonComponent) => void): this {
+    cb(new ButtonComponent(this.controlEl));
+    return this;
+  }
+}
+
+export class TextComponent {
+  inputEl: MockEl;
+  constructor(parent: MockEl, tag: string) {
+    this.inputEl = parent.createEl(tag);
+  }
+  setValue(value: string): this {
+    this.inputEl.value = value;
+    return this;
+  }
+  getValue(): string {
+    return this.inputEl.value;
+  }
+  setPlaceholder(text: string): this {
+    this.inputEl.placeholder = text;
+    return this;
+  }
+  setDisabled(disabled: boolean): this {
+    this.inputEl.disabled = disabled;
+    return this;
+  }
+  onChange(cb: (value: string) => void): this {
+    this.inputEl.addEventListener("input", () => cb(this.inputEl.value));
+    return this;
+  }
+}
+
+export class DropdownComponent {
+  selectEl: MockEl;
+  options: { value: string; label: string }[] = [];
+  constructor(parent: MockEl) {
+    this.selectEl = parent.createEl("select");
+  }
+  addOption(value: string, label: string): this {
+    this.options.push({ value, label });
+    return this;
+  }
+  addOptions(options: Record<string, string>): this {
+    for (const [value, label] of Object.entries(options)) this.addOption(value, label);
+    return this;
+  }
+  setValue(value: string): this {
+    this.selectEl.value = value;
+    return this;
+  }
+  getValue(): string {
+    return this.selectEl.value;
+  }
+  setDisabled(disabled: boolean): this {
+    this.selectEl.disabled = disabled;
+    return this;
+  }
+  onChange(cb: (value: string) => void): this {
+    this.selectEl.addEventListener("change", () => cb(this.selectEl.value));
+    return this;
+  }
+}
+
+export class ButtonComponent {
+  buttonEl: MockEl;
+  extraSettingsEl: MockEl;
+  constructor(parent: MockEl) {
+    this.buttonEl = parent.createEl("button");
+    this.extraSettingsEl = this.buttonEl;
+  }
+  setButtonText(text: string): this {
+    this.buttonEl.textContent = text;
+    return this;
+  }
+  setIcon(icon: string): this {
+    this.buttonEl.icon = icon;
+    return this;
+  }
+  setTooltip(text: string): this {
+    this.buttonEl.setAttribute("aria-label", text);
+    return this;
+  }
+  setCta(): this {
+    this.buttonEl.addClass("mod-cta");
+    return this;
+  }
+  setWarning(): this {
+    this.buttonEl.addClass("mod-warning");
+    return this;
+  }
+  setDisabled(disabled: boolean): this {
+    this.buttonEl.disabled = disabled;
+    return this;
+  }
+  onClick(cb: () => void): this {
+    this.buttonEl.addEventListener("click", () => cb());
+    return this;
+  }
 }
 
 export class Plugin {
@@ -135,13 +358,19 @@ export class Notice {
 
 export class Modal {
   opened = false;
+  contentEl = new MockEl();
+  titleEl = new MockEl();
+  modalEl = new MockEl();
   constructor(public app: unknown) {}
   open(): void {
     this.opened = true;
     openedModals.push(this);
+    (this as unknown as { onOpen?(): void }).onOpen?.();
   }
   close(): void {
+    if (!this.opened) return;
     this.opened = false;
+    (this as unknown as { onClose?(): void }).onClose?.();
   }
 }
 
@@ -186,17 +415,61 @@ export class MockApp {
 
   constructor(public files: Record<string, { text?: string; frontmatter?: Frontmatter }>) {}
 
+  folders = new Set<string>();
+
   vault = {
+    create: (path: string, text: string): Promise<TFile> => {
+      if (path in this.files) return Promise.reject(new Error(`File already exists: ${path}`));
+      const dir = path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "";
+      if (dir !== "" && !this.folders.has(dir) && !this.hasFolder(dir)) {
+        return Promise.reject(new Error(`Folder does not exist: ${dir}`));
+      }
+      this.files[path] = { text };
+      return Promise.resolve(new TFile(path));
+    },
+    createFolder: (path: string): Promise<void> => {
+      this.folders.add(path);
+      return Promise.resolve();
+    },
+    modify: (file: TFile, text: string): Promise<void> => {
+      const entry = this.files[file.path];
+      if (entry) entry.text = text;
+      return Promise.resolve();
+    },
+    trash: (file: TFile, _system: boolean): Promise<void> => {
+      delete this.files[file.path];
+      return Promise.resolve();
+    },
+    read: (file: TFile): Promise<string> => Promise.resolve(this.files[file.path]?.text ?? ""),
+    process: (file: TFile, fn: (data: string) => string): Promise<string> => {
+      const entry = this.files[file.path];
+      if (!entry) return Promise.reject(new Error(`No such file: ${file.path}`));
+      entry.text = fn(entry.text ?? "");
+      return Promise.resolve(entry.text);
+    },
     getMarkdownFiles: (): TFile[] =>
       Object.keys(this.files)
         .filter((p) => p.endsWith(".md"))
         .map((p) => new TFile(p)),
-    getAbstractFileByPath: (path: string): TFile | null =>
-      path in this.files ? new TFile(path) : null,
+    getAbstractFileByPath: (path: string): TFile | TFolder | null => {
+      if (path in this.files) return new TFile(path);
+      return this.hasFolder(path) ? new TFolder(path) : null;
+    },
     cachedRead: (file: TFile): Promise<string> =>
       Promise.resolve(this.files[file.path]?.text ?? ""),
     on: (name: string, cb: Handler) => this.on(`vault:${name}`, cb),
   };
+
+  fileManager = {
+    trashFile: (file: TFile): Promise<void> => {
+      delete this.files[file.path];
+      return Promise.resolve();
+    },
+  };
+
+  private hasFolder(path: string): boolean {
+    return this.folders.has(path) || Object.keys(this.files).some((p) => p.startsWith(`${path}/`));
+  }
 
   metadataCache = {
     getFileCache: (file: TFile): { frontmatter?: Record<string, unknown> } | null => {
