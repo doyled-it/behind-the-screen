@@ -365,6 +365,49 @@ describe("prep step forms", () => {
     ]);
   });
 
+  it("uses the builder's label and keeps its state through a count edit", async () => {
+    const fake: EncounterBuilder = {
+      id: "fake",
+      label: "Open encounter builder",
+      isAvailable: () => true,
+      build: () =>
+        Promise.resolve({
+          name: "Built",
+          notes: "From the builder",
+          build: { party: [3, 3, 3, 3] },
+          creatures: [{ name: "Road Bandit", count: 2 }],
+        }),
+      rate: () => Promise.resolve(null),
+    };
+    const h = await open({ builder: fake });
+    for (let i = 0; i < 7; i++) await next(h);
+    const button = h.el.find("bts-prep-build");
+    expect(button?.allText()).toContain("Open encounter builder");
+    await click(button);
+    h.el.find("bts-prep-creature-count")!.enter("4");
+    await toReview(h);
+    expect(lastDraft().encounters?.added).toEqual([
+      {
+        name: "Built",
+        notes: "From the builder",
+        build: { party: [3, 3, 3, 3] },
+        creatures: [{ name: "Road Bandit", count: 4 }],
+      },
+    ]);
+  });
+
+  it("falls back to Build with <id> when the builder has no label", async () => {
+    const fake: EncounterBuilder = {
+      id: "fake",
+      isAvailable: () => true,
+      build: () => Promise.resolve(null),
+      rate: () => Promise.resolve(null),
+    };
+    const h = await open({ builder: fake });
+    for (let i = 0; i < 7; i++) await next(h);
+    expect(h.el.find("bts-prep-build")?.allText()).toContain("Build with fake");
+  });
+
   it("shows empty states when the campaign has no threads, NPCs or encounters", async () => {
     const h = await open();
     vi.mocked(loadPrepContext).mockImplementation((_v, _i, base, path) =>

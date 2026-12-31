@@ -429,8 +429,26 @@ export class MockApp {
   constructor(public files: Record<string, { text?: string; frontmatter?: Frontmatter }>) {}
 
   folders = new Set<string>();
+  /** Every adapter write, so a test can prove nothing was written. */
+  adapterWrites: string[] = [];
 
   vault = {
+    configDir: ".obsidian",
+    /** The raw file adapter. Reads only: the plugin never writes through it. */
+    adapter: {
+      exists: (path: string): Promise<boolean> =>
+        Promise.resolve(path in this.files || this.hasFolder(path)),
+      read: (path: string): Promise<string> => {
+        const entry = this.files[path];
+        return entry
+          ? Promise.resolve(entry.text ?? "")
+          : Promise.reject(new Error(`ENOENT: ${path}`));
+      },
+      write: (path: string, _text: string): Promise<void> => {
+        this.adapterWrites.push(path);
+        return Promise.resolve();
+      },
+    },
     create: (path: string, text: string): Promise<TFile> => {
       if (path in this.files) return Promise.reject(new Error(`File already exists: ${path}`));
       const dir = path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "";

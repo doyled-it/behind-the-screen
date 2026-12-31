@@ -105,6 +105,7 @@ export const renderEncounters: PrepStepRender = (el, env) => {
         };
         if (opt(a.notes)) out.notes = a.notes?.trim();
         if (opt(a.difficulty)) out.difficulty = a.difficulty;
+        if (a.build !== undefined) out.build = a.build;
         return out;
       });
     const value: Encounters = { link: [...picked], added: list };
@@ -138,7 +139,7 @@ export const renderEncounters: PrepStepRender = (el, env) => {
     if (env.builder.isAvailable()) {
       button(
         holder,
-        `Build with ${env.builder.id}`,
+        env.builder.label ?? `Build with ${env.builder.id}`,
         "hammer",
         () => {
           void env.builder
@@ -152,6 +153,7 @@ export const renderEncounters: PrepStepRender = (el, env) => {
               added.push({
                 name: spec.name,
                 notes: spec.notes,
+                ...(spec.build !== undefined && { build: spec.build }),
                 creatures: spec.creatures.map((c) => ({ ...c })),
               });
               commit();

@@ -24,7 +24,7 @@ export function createEncounterBuilder(deps: EncounterBuilderDeps): EncounterBui
     id: "behind-the-screen",
     label: "Open encounter builder",
     isAvailable: () => true,
-    async build(request, signal): Promise<EncounterSpec | null> {
+    async build(_request, signal): Promise<EncounterSpec | null> {
       const campaign = deps.activeCampaign();
       if (!campaign || signal?.aborted) return null;
       const index = deps.index();
@@ -43,7 +43,6 @@ export function createEncounterBuilder(deps: EncounterBuilderDeps): EncounterBui
         });
         signal?.addEventListener("abort", () => modal.close());
         modal.open();
-        void request;
       });
     },
     rate(spec, { campaign: name }) {

@@ -26,6 +26,10 @@ To try the built plugin, copy `main.js`, `manifest.json` and `styles.css` into `
 
 CI runs on every pull request and on pushes to `main`. It runs lint, typecheck, tests and the build, then uploads `main.js`, `manifest.json` and `styles.css` as the `plugin-build` artifact.
 
+## Encounter builder
+
+The [encounter builder](docs/encounter-builder.md) shows how hard a fight reads while you edit it, suggests changes with a before and after, and writes an Initiative Tracker encounter note.
+
 ## Encounter rules
 
 The encounter engine rates an encounter against the 2024 XP budget. See [encounter rules](docs/encounter-rules.md).
