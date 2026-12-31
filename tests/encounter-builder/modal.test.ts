@@ -394,6 +394,35 @@ describe("createEncounterBuilder", () => {
   });
 });
 
+describe("a name the campaign already uses", () => {
+  const taken = () => ({
+    ...files(),
+    "camp/encounters/Old Ford.md": fm({ "bts-type": "encounter" }),
+  });
+  const next = (h: Harness) => h.el.find("bts-walk-next")!;
+
+  it("is refused inside pre-session, where the old note would replace the build", async () => {
+    const h = await open({ kind: "return", files: taken() });
+    await add(h, "Captain");
+    name(h, "old ford");
+    expect(next(h).disabled).toBe(true);
+    expect(h.el.find("bts-enc-footer-hint")?.textContent).toBe(
+      "The campaign already has an encounter with this name.",
+    );
+    name(h, "New Ford");
+    expect(next(h).disabled).toBe(false);
+  });
+
+  it("is numbered by the builder's own review, which can go ahead", async () => {
+    const h = await open({ files: taken() });
+    await add(h, "Captain");
+    name(h, "old ford");
+    expect(next(h).disabled).toBe(false);
+    await click(next(h));
+    expect(h.el.allText()).toContain("camp/encounters/old ford 2.md");
+  });
+});
+
 describe("how the screen reads", () => {
   const headings = (h: Harness) => h.el.findAll("bts-enc-heading").map((e) => e.textContent ?? "");
 

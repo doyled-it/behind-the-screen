@@ -25,7 +25,7 @@ export async function applyReview(
     const result = await applyChangeSet(mode.vault, chosen);
     if (!result.ok && result.failed) {
       new Notice(
-        `Could not write ${fileName(result.failed.path)}: ${result.failed.message}. Nothing was changed.`,
+        `Could not write ${fileName(result.failed.path)}: ${result.failed.message.replace(/\.+$/, "")}. Nothing was changed.`,
       );
       return "failed";
     }

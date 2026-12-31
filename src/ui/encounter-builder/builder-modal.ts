@@ -15,6 +15,8 @@ import {
   partyFromContext,
   type BuilderState,
 } from "../../core/encounter-builder/state";
+import { samePath, uniquePath } from "../../core/post-session/skeletons";
+import { encounterFolder } from "../../core/pre-session/plan";
 import { renderReview } from "../post-session/review-view";
 import { defaultPrepSession } from "../pre-session/session-picker";
 import { renderDetails, renderConditions, renderParty } from "./context-view";
@@ -87,7 +89,18 @@ export class EncounterBuilderModal extends Modal {
   }
 
   private get canProceed(): boolean {
-    return this.state.name.trim() !== "" && this.state.monsters.length > 0;
+    return this.state.name.trim() !== "" && this.state.monsters.length > 0 && !this.nameTaken;
+  }
+
+  /**
+   * Pre-session links an encounter that already has the name and ignores the build, so that name
+   * is refused there. The builder's own review numbers it instead.
+   */
+  private get nameTaken(): boolean {
+    const name = this.state.name.trim();
+    if (this.opts.mode.kind !== "return" || name === "") return false;
+    const path = uniquePath(encounterFolder(this.opts.ctx), name, new Set());
+    return samePath(path, this.opts.ctx.allPaths) !== undefined;
   }
 
   private async persist(mode: Extract<BuilderMode, { kind: "write" }>): Promise<void> {
@@ -356,7 +369,10 @@ export class EncounterBuilderModal extends Modal {
     if (!this.footer) return;
     const ok = this.canProceed;
     this.footer.next.disabled = !ok;
-    this.footer.hint.setText(ok ? "" : "Add a name and a creature to continue.");
+    const why = this.nameTaken
+      ? "The campaign already has an encounter with this name."
+      : "Add a name and a creature to continue.";
+    this.footer.hint.setText(ok ? "" : why);
   }
 
   private async proceed(): Promise<void> {
