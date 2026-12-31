@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { parseAction, planRounds } from "../../../src/core/encounters/estimate/damage";
+import {
+  legendaryDamage,
+  parseAction,
+  planRounds,
+} from "../../../src/core/encounters/estimate/damage";
 
 describe("parseAction", () => {
   it("reads a 2014 melee attack", () => {
@@ -179,5 +183,65 @@ describe("planRounds", () => {
     expect(plan.dpr).toBe(0);
     expect(plan.assumptions.length).toBeGreaterThan(0);
     expect(() => planRounds(undefined as never)).not.toThrow();
+  });
+});
+
+describe("legendaryDamage", () => {
+  const tail = {
+    name: "Tail Attack",
+    desc: "Melee Attack Roll: +8, reach 10 ft. Hit: 10 Bludgeoning damage.",
+  };
+  const wing = {
+    name: "Wing Attack (Costs 2 Actions)",
+    desc: "Dexterity Saving Throw: DC 15, each creature in a 10-foot Emanation. Failure: 14 Bludgeoning damage.",
+  };
+  const header = {
+    name: "",
+    desc: "Legendary Action Uses: 3. Immediately after another creature's turn, the dragon can expend a use.",
+  };
+
+  it("picks the best set within the uses", () => {
+    const r = legendaryDamage([header, tail, wing], []);
+    expect(r.uses).toBe(3);
+    expect(r.perRound).toBe(24);
+    expect(r.chosen).toEqual(expect.arrayContaining(["Tail Attack", "Wing Attack"]));
+    expect(r.assumptions).toEqual([]);
+  });
+
+  it("does not take a worse pair over a better single when costs clash", () => {
+    const r = legendaryDamage([{ name: "", desc: "Legendary Action Uses: 2." }, tail, wing], []);
+    expect(r.perRound).toBe(14);
+  });
+
+  it("defaults to 3 uses with an assumption", () => {
+    const r = legendaryDamage([tail], []);
+    expect(r.uses).toBe(3);
+    expect(r.assumptions.length).toBeGreaterThan(0);
+  });
+
+  it("reads the can-take wording", () => {
+    const r = legendaryDamage(
+      [{ name: "", desc: "The lich can take 2 legendary actions." }, tail],
+      [],
+    );
+    expect(r.uses).toBe(2);
+  });
+
+  it("resolves 'makes one X attack' to the named action", () => {
+    const rend = {
+      name: "Rend",
+      desc: "Melee Attack Roll: +14, reach 10 ft. Hit: 18 Slashing damage.",
+    };
+    const r = legendaryDamage(
+      [header, { name: "Rend Attack", desc: "The dragon makes one Rend attack." }],
+      [rend],
+    );
+    expect(r.perRound).toBe(18);
+    const u = legendaryDamage([header, { name: "Claw", desc: "The dragon uses Rend." }], [rend]);
+    expect(u.perRound).toBe(18);
+  });
+
+  it("never throws", () => {
+    expect(legendaryDamage(undefined as never, undefined as never).perRound).toBe(0);
   });
 });

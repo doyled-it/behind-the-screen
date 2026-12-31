@@ -258,3 +258,67 @@ export function planRounds(actions: ActionEntry[]): RoundPlan {
     assumptions,
   };
 }
+
+export interface LegendaryDamage {
+  uses: number;
+  perRound: number;
+  chosen: string[];
+  assumptions: string[];
+}
+
+function usesOf(entries: ActionEntry[]): number | undefined {
+  for (const e of entries) {
+    const d = text(e?.desc);
+    const m =
+      new RegExp(`Legendary Action Uses:\\s*${COUNT}`, "i").exec(d) ??
+      new RegExp(`can take ${COUNT} legendary actions`, "i").exec(d);
+    if (m) return countOf(m[1]);
+  }
+  return undefined;
+}
+
+function resolveLegendary(entry: ActionEntry, actions: ActionEntry[]): ParsedAction {
+  const own = parseAction(entry);
+  if (own.damage > 0) return own;
+  const d = text(entry.desc);
+  const ref =
+    /\bmakes? (?:one|a|an) ([A-Za-z' -]+?) attack\b/i.exec(d) ??
+    /\buses ([A-Za-z' -]+?)(?:[.,]|$)/i.exec(d);
+  if (!ref) return own;
+  const want = ref[1].trim().toLowerCase();
+  const target = (Array.isArray(actions) ? actions : []).find(
+    (a) => baseName(text(a?.name)).toLowerCase() === want,
+  );
+  if (!target) return own;
+  return { ...parseAction(target), name: own.name, cost: own.cost, usage: own.usage };
+}
+
+export function legendaryDamage(legendary: ActionEntry[], actions: ActionEntry[]): LegendaryDamage {
+  const entries = Array.isArray(legendary) ? legendary : [];
+  const assumptions: string[] = [];
+  let uses = usesOf(entries.filter((e) => !text(e?.name)));
+  if (uses === undefined) {
+    uses = 3;
+    if (entries.length > 0) assumptions.push("Legendary action uses not stated; assumed 3.");
+  }
+  const options = entries
+    .filter((e) => text(e?.name))
+    .map((e) => resolveLegendary(e, actions))
+    .filter((a) => a.damage > 0)
+    .map((a) => ({ name: baseName(a.name), cost: a.cost ?? 1, damage: a.damage }));
+
+  let bestDamage = 0;
+  let chosen: string[] = [];
+  const walk = (i: number, left: number, dmg: number, picked: string[]): void => {
+    if (dmg > bestDamage) {
+      bestDamage = dmg;
+      chosen = picked;
+    }
+    for (let j = i; j < options.length; j++) {
+      const o = options[j];
+      if (o.cost <= left) walk(j + 1, left - o.cost, dmg + o.damage, [...picked, o.name]);
+    }
+  };
+  walk(0, uses, 0, []);
+  return { uses, perRound: bestDamage, chosen, assumptions };
+}
