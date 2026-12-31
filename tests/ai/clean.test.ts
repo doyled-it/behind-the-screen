@@ -233,3 +233,17 @@ describe("cleanDraft", () => {
     expect(Date.now() - start).toBeLessThan(2000);
   });
 });
+
+describe("cleanDraft on a huge reply", () => {
+  it.each([
+    ["letters", "a"],
+    ["opening brackets", "["],
+    ["dotted words", "a."],
+  ])("stays quick on a long run of %s", (_name, unit) => {
+    const started = performance.now();
+    const out = cleanDraft(unit.repeat(2_000_000 / unit.length), "log");
+    expect(performance.now() - started).toBeLessThan(3000);
+    expect(out.text.length).toBeLessThanOrEqual(MAX_DRAFT);
+    expect(out.removed).toContain("text over the limit");
+  });
+});

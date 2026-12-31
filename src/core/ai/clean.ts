@@ -151,6 +151,11 @@ export function cleanDraft(raw: string, kind: DraftKind): Cleaned {
 
   let text = raw.replace(/\r\n/g, "\n").replace(/[\u2028\u2029]/g, "\n");
   text = stripHidden(text, hit);
+  // Cap before the passes: some of their patterns are quadratic, and a program can print megabytes.
+  if (text.length > MAX_DRAFT) {
+    text = cutAt(text, MAX_DRAFT);
+    found.add("text over the limit");
+  }
   for (let i = 0; i < 8; i++) {
     const next = pass(text, kind, hit);
     if (next === text) break;
