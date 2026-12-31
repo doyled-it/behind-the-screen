@@ -1,6 +1,6 @@
 {
   "title": "Behind the Screen roadmap",
-  "version": "4",
+  "version": "5",
   "date": "2026-12-24",
   "agreed": true,
   "goal": "Guided pre-session and post-session walkthroughs for DMs in Obsidian, on a standard vault structure that works with the D&D plugins, with optional AI, plus dnd.doyled-it.com as showcase, guides and spoiler-controlled campaign pages.",
@@ -513,6 +513,39 @@
       "url": "https://github.com/doyled-it/behind-the-screen/issues/18"
     },
     {
+      "id": "private-catalog",
+      "title": "Private option sets by invite link",
+      "detail": "A link with a revocable token unlocks extra option sets in the character creator for players the owner invites. The owner supplies the data. It is stored outside both repos and the public build, and served only to a valid token.",
+      "epic": "creator",
+      "status": "to_do",
+      "depends_on": [
+        "srd-creator"
+      ],
+      "release": "0.3",
+      "gates": [
+        {
+          "gate": "D",
+          "passed": false
+        },
+        {
+          "gate": "R",
+          "passed": false
+        },
+        {
+          "gate": "S",
+          "passed": false
+        },
+        {
+          "gate": "M",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ]
+    },
+    {
       "id": "community",
       "title": "Release 0.3 to the community",
       "detail": "README, guide for other DMs, Obsidian community plugin submission, 0.3 release.",
@@ -890,6 +923,12 @@
           "text": "The owner chose a public creator with SRD content plus homebrew peoples, which replaces the 2026-11-18 decision to keep it private. srd-creator (#18) started on the intake-sync draft. The owner also asked about options beyond the SRD for their own players. That is not in scope until agreed."
         }
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "author": "level 1 orchestrator",
+      "title": "Private option sets added to the plan",
+      "text": "The owner asked for an invite link with a token that opens a larger catalog in the character creator. It is a new item after srd-creator (#18), which keeps its public scope and gains a seam for loading more than one option set. The program does not copy or scrape book text; the owner supplies the data."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
