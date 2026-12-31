@@ -39,9 +39,11 @@ export function renderPrepPicker(el: HTMLElement, env: PrepPickerEnv): void {
       .setName("Session")
       .setDesc("Everything below is written to this session.")
       .addDropdown((d) => {
+        // With no session chosen (every one played), show a blank so the dropdown matches the draft.
+        if (!env.draft.sessionPath) d.addOption("", "Choose a session");
         for (const s of sessions)
           d.addOption(s.path, `${s.name}${s.status ? ` (${s.status})` : ""}`);
-        d.setValue(env.draft.sessionPath ?? sessions[0]?.path ?? "").onChange((v) => env.choose(v));
+        d.setValue(env.draft.sessionPath ?? "").onChange((v) => env.choose(v));
       });
   }
   if (!sessions.some((s) => s.status !== "played")) {

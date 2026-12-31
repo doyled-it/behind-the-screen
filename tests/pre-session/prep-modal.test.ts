@@ -242,6 +242,23 @@ describe("prep modal shell", () => {
     await toReview(h);
     expect(lastDraft().createSessionNumber).toBe(1);
   });
+
+  it("asks for an explicit pick when every session is played, and holds Next until then", async () => {
+    const played = "c/Session 1.md";
+    const h = await open({
+      files: {
+        "c/Camp.md": "---\nbts-type: campaign\nbts-id: camp\n---\n",
+        [played]:
+          '---\nbts-type: session\nbts-campaign: "[[Camp]]"\nbts-session: 1\nbts-status: played\n---\n',
+      },
+    });
+    const select = h.el.findTag("select")[0]!;
+    expect(select.value).toBe("");
+    expect(h.el.find("bts-walk-next")?.disabled).toBe(true);
+    select.enter(played);
+    await settle();
+    expect(h.el.find("bts-walk-next")?.disabled).toBe(false);
+  });
 });
 
 describe("prep step forms", () => {

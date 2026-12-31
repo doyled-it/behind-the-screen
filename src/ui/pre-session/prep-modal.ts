@@ -257,6 +257,10 @@ export class PrepModal extends Modal {
       next.disabled = (this.review?.included.size ?? 0) === 0;
       next.addEventListener("click", () => void this.apply());
     } else {
+      next.disabled =
+        this.index === 0 &&
+        this.draft.sessionPath === null &&
+        this.draft.createSessionNumber === undefined;
       next.addEventListener("click", () => void this.go(this.index + 1));
     }
   }
