@@ -436,7 +436,7 @@
       "title": "dnd.doyled-it.com hub and guides",
       "detail": "The intake site becomes the Behind the Screen showcase: tools, guides, the vault standard, and the owner's campaigns.",
       "epic": "site",
-      "status": "in_progress",
+      "status": "in_review",
       "depends_on": [
         "publish"
       ],
@@ -448,11 +448,13 @@
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/dungeon-games-intake/pull/11"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/dungeon-games-intake/pull/11"
         },
         {
           "gate": "M",
@@ -464,7 +466,8 @@
         }
       ],
       "ref": "doyled-it/behind-the-screen#17",
-      "url": "https://github.com/doyled-it/behind-the-screen/issues/17"
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/17",
+      "merge_request": "https://github.com/doyled-it/dungeon-games-intake/pull/11"
     },
     {
       "id": "srd-creator",
@@ -590,7 +593,7 @@
       "title": "Encounter builder",
       "detail": "Builder in the plugin: party, monsters (including homebrew), environment and hazards; difficulty read plus suggested dials (numbers, HP, terrain, lair actions); writes an Initiative Tracker encounter; optional AI suggestions. Emits an Initiative Tracker encounter block with per-creature xp and warns when IT's sync with Fantasy Statblocks is off.",
       "epic": "encounters",
-      "status": "in_progress",
+      "status": "in_review",
       "depends_on": [
         "homebrew-cr"
       ],
@@ -602,11 +605,13 @@
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/42"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/42"
         },
         {
           "gate": "U",
@@ -614,7 +619,8 @@
         }
       ],
       "ref": "doyled-it/behind-the-screen#22",
-      "url": "https://github.com/doyled-it/behind-the-screen/issues/22"
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/22",
+      "merge_request": "https://github.com/doyled-it/behind-the-screen/pull/42"
     },
     {
       "id": "strong-start-import",
@@ -820,6 +826,34 @@
           "author": "level 1 orchestrator",
           "title": "Fixes to parent work",
           "text": "PR #40 also carries two fixes to the walkthroughs below it: the Draft button label (#11) and the missing recap and thread context in prep drafts (#12). Both only show when AI drafting is on."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "author": "level 1 orchestrator",
+      "title": "Encounter builder ready for owner review",
+      "text": "encounter-builder #22 is on draft PR #42 with gates R and S passed; Initiative Tracker received HP, AC and XP from written encounters. Every 0.1 feature now merges cleanly on doyled-it/integration-0.1 (1,124 tests). D, U and the merges wait for the owner.",
+      "children": [
+        {
+          "date": "2026-12-31",
+          "author": "level 1 orchestrator",
+          "title": "Character creator held",
+          "text": "srd-creator (#18) is not started. Its source issue records an owner decision from 2026-11-18 to keep the creator private, while the design agreed on 2026-12-24 puts an SRD-only creator on the public site. The owner settles which applies first."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "author": "level 1 orchestrator",
+      "title": "Site front page and guides ready for owner review",
+      "text": "site-hub #17 is on draft PR #11 in the site repo, stacked on publish (#10), with the spec and plan on draft PR #43 here. Gates R and S passed. D, M and U are open, and nothing is merged or deployed. No further issue can start until the owner decides on the open ones.",
+      "children": [
+        {
+          "date": "2026-12-31",
+          "author": "level 1 orchestrator",
+          "title": "Refresh the site copy before release",
+          "text": "The guides are pinned to plugin branches still in review, and the front page says the encounter screen is not finished, which encounter-builder (#22) has since built. Point the guides at main and update that line once the plugin PRs merge."
         }
       ]
     }
