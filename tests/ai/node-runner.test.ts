@@ -188,4 +188,11 @@ d("node runner", () => {
     expect(r.resolve("some/relative")).toBeNull();
     expect(r.resolve(path.join(bin, "x.cmd"))).toBeNull();
   });
+
+  it("never looks in a relative PATH folder", () => {
+    script("rel-tool", "");
+    const rel = path.relative(process.cwd(), dir);
+    const r = createNodeRunner(modules({ PATH: rel }), { timers: nodeTimers });
+    expect(r.resolve("rel-tool")).toBeNull();
+  });
 });

@@ -102,7 +102,12 @@ export function previewText(call: PreparedCall, hasKey: boolean): string {
   const lines = [s.program];
   for (const a of s.args) lines.push(a === "" ? '""' : a);
   for (const [k, v] of Object.entries(s.env)) lines.push(`${k}=${v}`);
-  lines.push("Also inherits Obsidian's environment.", "", s.stdin);
+  lines.push(
+    "Also inherits Obsidian's environment.",
+    "PATH also gets the program's folder and the usual install folders.",
+    "",
+    s.stdin,
+  );
   return lines.join("\n");
 }
 

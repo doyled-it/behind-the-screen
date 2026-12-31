@@ -40,6 +40,10 @@ export function createNodeRunner(node: NodeModules, limits: Limits = {}): Proces
   const win = node.platform === "win32";
   const sep = win ? ";" : ":";
 
+  // A relative PATH entry would depend on whatever folder Obsidian happens to run in.
+  const pathDirs = (): string[] =>
+    (node.env.PATH ?? "").split(sep).filter((d) => d !== "" && node.path.isAbsolute(d));
+
   const extraDirs = (): string[] => [
     node.path.join(node.os.homedir(), ".local", "bin"),
     ...EXTRA_DIRS,
@@ -62,7 +66,7 @@ export function createNodeRunner(node: NodeModules, limits: Limits = {}): Proces
     if (name === "" || programProblem(name) !== null) return null;
     if (isAbsolute(name)) return isExecutable(name) ? name : null;
     if (/[\\/]/.test(name)) return null;
-    const dirs = [...(node.env.PATH ?? "").split(sep).filter((d) => d !== ""), ...extraDirs()];
+    const dirs = [...pathDirs(), ...extraDirs()];
     const file = win ? `${name}.exe` : name;
     for (const dir of dirs) {
       const candidate = node.path.join(dir, file);
@@ -90,11 +94,7 @@ export function createNodeRunner(node: NodeModules, limits: Limits = {}): Proces
 
       const program = resolve(spec.program) ?? spec.program;
       const programDir = isAbsolute(program) ? node.path.dirname(program) : null;
-      const pathParts = [
-        ...(programDir ? [programDir] : []),
-        ...(node.env.PATH ?? "").split(sep).filter((d) => d !== ""),
-        ...extraDirs(),
-      ];
+      const pathParts = [...(programDir ? [programDir] : []), ...pathDirs(), ...extraDirs()];
       const env: Record<string, string> = {};
       for (const [k, v] of Object.entries(node.env)) if (v !== undefined) env[k] = v;
       env.PATH = [...new Set(pathParts)].join(sep);

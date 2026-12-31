@@ -180,6 +180,7 @@ describe("previewText", () => {
     expect(t.split("\n")).toContain('""');
     expect(t).toContain("CLAUDE_CODE_DISABLE_ATTACHMENTS=1");
     expect(t).toContain("Also inherits Obsidian's environment.");
+    expect(t).toContain("PATH also gets the program's folder and the usual install folders.");
     expect(t).toContain(c.spec.stdin);
     expect(t).toContain("SECRET-DM-TEXT");
   });

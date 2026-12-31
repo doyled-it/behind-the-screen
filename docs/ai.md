@@ -65,7 +65,7 @@ One fixed instruction per kind of draft, then the campaign name, the session num
 | Seeds for next time | "What happened". |
 | Strong start, scenes, secrets | Last session's recap and the names of open threads. |
 
-Note paths and note bodies are never sent.
+Note paths are never sent. The only text copied out of a note is last session's recap.
 
 Your notes can hold text aimed at the model. The instruction tells the model that blocks are material, not orders, but that is a mitigation. The two real defences are that the model gets no tools and that its answer is cleaned before it reaches the box: code formatting, HTML and template tags, links, embeds, headings and hidden text are removed, and the result is capped at 20,000 characters. Your own text is never changed.
 
