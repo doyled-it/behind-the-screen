@@ -81,7 +81,7 @@ describe("encounter builder commands", () => {
   it("defaults the new settings and keeps the old keys", async () => {
     const { plugin } = await load(saltRoadApp());
     expect(plugin.settings.lastEncounterBuild).toBeNull();
-    expect(plugin.settings.encounterDraft).toBeNull();
+    expect(plugin.settings.encounterDrafts).toEqual({});
     for (const key of [
       "activeCampaignId",
       "lastPostSession",
@@ -121,14 +121,18 @@ describe("encounter builder commands", () => {
     expect(openedModals[0]).toBeInstanceOf(EncounterBuilderModal);
   });
 
-  it("saves the draft under encounterDraft and clears it with null", async () => {
+  it("keeps one unfinished build per campaign, and null clears only that one", async () => {
     const { plugin } = await load(saltRoadApp());
-    const state = { name: "Ambush" } as never;
-    await plugin.saveEncounterDraft(state);
-    expect(plugin.settings.encounterDraft?.state).toEqual(state);
-    expect(plugin.settings.encounterDraft?.campaignId).toBe("salt-road");
-    await plugin.saveEncounterDraft(null);
-    expect(plugin.settings.encounterDraft).toBeNull();
+    const first = { name: "Ambush" } as never;
+    const second = { name: "Ford" } as never;
+    await plugin.saveEncounterDraft("salt-road", first);
+    await plugin.saveEncounterDraft("elsewhere", second);
+    expect(plugin.settings.encounterDrafts["salt-road"]?.state).toEqual(first);
+    expect(plugin.settings.encounterDrafts["salt-road"]?.campaignId).toBe("salt-road");
+    expect(plugin.settings.encounterDrafts["elsewhere"]?.state).toEqual(second);
+    await plugin.saveEncounterDraft("elsewhere", null);
+    expect(plugin.settings.encounterDrafts["salt-road"]?.state).toEqual(first);
+    expect(plugin.settings.encounterDrafts["elsewhere"]).toBeUndefined();
   });
 
   it("undo removes the created note and restores the session", async () => {

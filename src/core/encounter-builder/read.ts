@@ -20,8 +20,11 @@ import {
   type MonsterLine,
 } from "./state";
 
-/** Where a line's CR came from. A lair changes the XP, not where the CR came from. */
-export type XpFrom = "published" | "estimate" | "typed" | "unknown";
+/**
+ * Where a line's CR came from. A lair changes the XP, not where the CR came from. `lair-xp` is a
+ * line with no CR, counted from the lair XP the DM typed.
+ */
+export type XpFrom = "published" | "estimate" | "typed" | "lair-xp" | "unknown";
 
 export interface LineRead {
   name: string;
@@ -133,7 +136,7 @@ function resolveLine(m: MonsterLine, c: CatalogCreature | undefined, count: numb
   const withCr: CreatureInput = { ...input, xp: lairXp };
   if (cr !== undefined) withCr.cr = cr;
   delete withCr.estimate;
-  return { input: withCr, from: from === "unknown" ? "typed" : from, lair: true };
+  return { input: withCr, from: from === "unknown" ? "lair-xp" : from, lair: true };
 }
 
 function tiltDriver(conditions: readonly Condition[]): Driver[] {

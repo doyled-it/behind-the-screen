@@ -54,6 +54,8 @@ export class EncounterBuilderModal extends Modal {
   private ideas = { busy: false, lines: [] as string[] };
   private busy = false;
   private done = false;
+  /** A saved build was resumed, so emptying it has to clear the saved copy. */
+  private resumed = false;
   private readonly open_ = new OpenMemory();
   private readonly id = String(++uid);
   private parts: (ReadParts & { dials: HTMLElement; notices: HTMLElement }) | null = null;
@@ -112,11 +114,12 @@ export class EncounterBuilderModal extends Modal {
     return samePath(pathOf(name), taken) !== undefined;
   }
 
-  /** Keep the build for the next open, when it has anything in it. */
+  /** Keep the build for the next open. An emptied one clears what was saved before. */
   private async persist(mode: BuilderMode): Promise<void> {
-    if (!hasContent(this.state)) return;
-    if (mode.kind === "write") await mode.onDraft(structuredClone(this.state));
-    else mode.onDraft?.(structuredClone(this.state));
+    const state = hasContent(this.state) ? structuredClone(this.state) : null;
+    if (state === null && !this.resumed) return;
+    if (mode.kind === "write") await mode.onDraft(state);
+    else mode.onDraft?.(state);
   }
 
   private clearDraft(): void {
@@ -233,6 +236,7 @@ export class EncounterBuilderModal extends Modal {
   }
 
   private resume(saved: BuilderState): void {
+    this.resumed = true;
     const next = structuredClone(saved);
     // Levels and who is in the campaign come from the notes now. Ticks and guests stay.
     next.party = refreshParty(next.party, partyFromContext(this.opts.ctx));

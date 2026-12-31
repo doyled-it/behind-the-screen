@@ -7,6 +7,8 @@ const fileName = (path: string) => path.slice(path.lastIndexOf("/") + 1).replace
 export interface Review {
   set: ChangeSet;
   included: Set<string>;
+  /** Set when unticking the new note also unticked the session link, so re-ticking restores it. */
+  unlinked?: boolean;
 }
 
 /**
@@ -51,8 +53,8 @@ export async function applyReview(
 }
 
 /**
- * Tick or untick a file in the review. The new note and the session link go together: leaving the
- * note out leaves the link out, so nothing points at a note that is not written.
+ * The session change only adds the link to the new note, so it is never ticked without the note.
+ * Unticking the note takes the link with it, and ticking the note again restores what it took.
  */
 export function toggleIncluded(
   review: Review,
@@ -61,10 +63,19 @@ export function toggleIncluded(
   sessionPath: string | null,
 ): void {
   const created = review.set.changes.find((c) => c.kind === "create")?.path;
-  const paths = path === created && sessionPath !== null ? [path, sessionPath] : [path];
-  for (const p of paths) {
-    if (!review.set.changes.some((c) => c.path === p)) continue;
-    if (on) review.included.add(p);
+  const set = (p: string, value: boolean) => {
+    if (!review.set.changes.some((c) => c.path === p)) return;
+    if (value) review.included.add(p);
     else review.included.delete(p);
+  };
+  set(path, on);
+  if (created === undefined || sessionPath === null) return;
+  if (path === created) {
+    if (!on) {
+      review.unlinked = review.included.has(sessionPath);
+      set(sessionPath, false);
+    } else if (review.unlinked) set(sessionPath, true);
+  } else if (path === sessionPath && on) {
+    set(created, true);
   }
 }

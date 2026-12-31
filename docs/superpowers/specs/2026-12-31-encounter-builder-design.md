@@ -151,7 +151,7 @@ src/core/encounter-builder/   state, catalog, read, dials, output, tracker-sync,
 src/ui/encounter-builder/     modal, sections, the EncounterBuilder implementation
 ```
 
-Shared files touched: `src/main.ts` (two commands `build-encounter` and `encounter-builder-undo`, settings `lastEncounterBuild` and `encounterDraft`, two plugin fields), `styles.css` (one `.bts-enc` block), and the pre-session files named above.
+Shared files touched: `src/main.ts` (two commands `build-encounter` and `encounter-builder-undo`, settings `lastEncounterBuild` and `encounterDrafts`, two plugin fields), `styles.css` (one `.bts-enc` block), and the pre-session files named above.
 
 ## Level 1 defaults, owner to confirm
 
@@ -162,7 +162,7 @@ Shared files touched: `src/main.ts` (two commands `build-encounter` and `encount
 5. With any creature's XP unknown, `bts-xp` and `bts-difficulty` are not written.
 6. In pre-session, hand-typed encounters are rated too, and a difficulty the DM picked wins.
 7. One screen, not a wizard.
-8. New command ids `build-encounter` and `encounter-builder-undo`; new settings keys `lastEncounterBuild` and `encounterDraft`.
+8. New command ids `build-encounter` and `encounter-builder-undo`; new settings keys `lastEncounterBuild` and `encounterDrafts`, which keeps one unfinished build per campaign.
 9. The party leaves out characters with `bts-status` dead or retired, by the rule `partyFromIndex` uses.
 10. F6: while a saved build waits, the screen shows only the header, notices and the banner with Resume and "Discard and start new". No form until the DM picks, so nothing overwrites the saved build, and closing leaves it untouched.
 11. F7: `createEncounterBuilder` keeps a closed or cancelled build in memory, keyed by campaign and session, and offers it in the same banner on the next open. Using the build clears it.

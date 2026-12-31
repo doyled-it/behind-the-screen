@@ -36,7 +36,8 @@ export interface BehindTheScreenSettings {
   /** The last applied encounter build, kept so it can be undone. */
   lastEncounterBuild: Journal | null;
   /** An unfinished encounter build, kept so a dismissed builder can resume. */
-  encounterDraft: SavedBuild | null;
+  /** Unfinished encounter builds, one per campaign id. */
+  encounterDrafts: Partial<Record<string, SavedBuild>>;
 }
 
 export const DEFAULT_SETTINGS: BehindTheScreenSettings = {
@@ -46,7 +47,7 @@ export const DEFAULT_SETTINGS: BehindTheScreenSettings = {
   lastPreSession: null,
   preSessionDraft: null,
   lastEncounterBuild: null,
-  encounterDraft: null,
+  encounterDrafts: {},
 };
 
 export default class BehindTheScreenPlugin extends Plugin {
@@ -227,8 +228,8 @@ export default class BehindTheScreenPlugin extends Plugin {
       mode: {
         kind: "write",
         vault: new ObsidianWritableVault(this.app),
-        savedDraft: this.settings.encounterDraft,
-        onDraft: (state) => this.saveEncounterDraft(state),
+        savedDraft: this.settings.encounterDrafts[campaign.id] ?? null,
+        onDraft: (state) => this.saveEncounterDraft(campaign.id, state),
         onApplied: async (journal) => {
           this.settings.lastEncounterBuild = journal;
           await this.saveSettings();
@@ -237,13 +238,12 @@ export default class BehindTheScreenPlugin extends Plugin {
     }).open();
   }
 
-  /** Keep the unfinished build for resuming, or clear it with null. */
-  async saveEncounterDraft(state: BuilderState | null): Promise<void> {
-    const campaign = this.activeCampaign;
-    this.settings.encounterDraft =
-      state && campaign
-        ? { campaignId: campaign.id, state, savedAt: new Date().toISOString() }
-        : null;
+  /** Keep a campaign's unfinished build for resuming, or clear it with null. */
+  async saveEncounterDraft(campaignId: string, state: BuilderState | null): Promise<void> {
+    const drafts = { ...this.settings.encounterDrafts };
+    if (state) drafts[campaignId] = { campaignId, state, savedAt: new Date().toISOString() };
+    else delete drafts[campaignId];
+    this.settings.encounterDrafts = drafts;
     await this.saveSettings();
   }
 

@@ -618,6 +618,37 @@ describe("review fixes on the screen", () => {
     expect(h.el.allText()).not.toContain("Lands on target");
   });
 
+  it("N2 clears the saved build when a resumed one is emptied and closed", async () => {
+    const h = await open({ saved: saved(named("Old")) });
+    await click(h.el.find("bts-enc-resume-btn"));
+    name(h, "");
+    await click(byLabel(h.el, "Remove Bandit"));
+    h.modal.close();
+    await settle();
+    expect(h.drafts.at(-1)).toBeNull();
+  });
+
+  it("N3 does not claim a typed CR when only the lair XP was typed", async () => {
+    const f = files();
+    f["camp/creatures/Shade.md"] = fm({
+      statblock: true,
+      "bts-type": "creature",
+      lair_actions: [{ name: "Dark", desc: "It gets dark." }],
+    });
+    const h = await open({
+      files: f,
+      saved: saved({
+        ...named("Lair"),
+        monsters: [{ name: "Shade", count: 1, inLair: true, lairXp: 500 }],
+      }),
+    });
+    await click(h.el.find("bts-enc-resume-btn"));
+    const text = row(h, "Shade")!.allText();
+    expect(text).toContain("Your XP, lair");
+    expect(text).toContain("500 XP each");
+    expect(text).not.toContain("Your CR");
+  });
+
   it("M3 leaves the session link out when the new note is unticked", async () => {
     const h = await open();
     await bandits(h);

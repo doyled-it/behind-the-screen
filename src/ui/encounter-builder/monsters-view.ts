@@ -19,6 +19,7 @@ const ORIGIN: Record<LineRead["from"], string> = {
   published: "",
   estimate: "Estimate",
   typed: "Your CR",
+  "lair-xp": "Your XP",
   unknown: "",
 };
 
