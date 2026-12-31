@@ -450,3 +450,420 @@ No custom fonts.
 .is-mobile .bts-prep .bts-prep-creature-count {
   width: 100%;
 }
+
+/* Encounter builder. Reuses .bts-walk for the shell; Obsidian variables only. */
+.bts-enc.modal {
+  width: min(960px, 100%);
+}
+
+.bts-enc-body {
+  container: bts-enc / inline-size;
+  overflow-x: hidden;
+}
+
+.bts-enc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--size-4-3);
+}
+
+.bts-enc-main,
+.bts-enc-side {
+  min-width: 0;
+}
+
+.bts-enc-section {
+  margin-bottom: var(--size-4-4);
+}
+
+.bts-enc-heading {
+  margin: var(--size-4-3) 0 var(--size-4-1);
+  font-size: var(--font-ui-medium);
+}
+
+.bts-enc-heading:focus-visible,
+.bts-enc summary:focus-visible {
+  outline: 2px solid var(--background-modifier-border-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-s);
+}
+
+.bts-enc-subhead {
+  margin: var(--size-4-3) 0 var(--size-4-1);
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+}
+
+/* The read: pinned at the top of the scrolling body on a phone. */
+.bts-enc-read-top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: var(--size-4-2) 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+}
+
+.bts-enc-status {
+  font-size: var(--font-ui-large);
+  font-weight: var(--font-semibold);
+  overflow-wrap: anywhere;
+}
+
+.bts-enc-status.is-past {
+  color: var(--text-warning, var(--color-orange));
+}
+
+.bts-enc-scale {
+  position: relative;
+  height: var(--size-4-2);
+  margin: var(--size-4-3) var(--size-4-2) var(--size-4-2);
+  border-radius: var(--radius-s);
+  background: var(--background-modifier-border);
+}
+
+.bts-enc-scale-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--bts-from);
+  right: calc(100% - var(--bts-to));
+  background: var(--interactive-accent);
+  opacity: 0.45;
+}
+
+.bts-enc-scale-tick {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: var(--bts-at);
+  width: 2px;
+  background: var(--text-muted);
+}
+
+.bts-enc-scale-mark {
+  position: absolute;
+  top: 50%;
+  left: var(--bts-at);
+  width: var(--size-4-4);
+  height: var(--size-4-4);
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--background-primary);
+  border-radius: 50%;
+  background: var(--text-normal);
+}
+
+.bts-enc-scale-mark.is-past {
+  background: var(--text-warning, var(--color-orange));
+}
+
+.bts-enc-budgets,
+.bts-enc-target,
+.bts-enc-counts,
+.bts-enc-own,
+.bts-enc-meaning,
+.bts-enc-hint-text,
+.bts-enc-footer-hint {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  overflow-wrap: anywhere;
+}
+
+.bts-enc-target,
+.bts-enc-counts {
+  color: var(--text-normal);
+}
+
+.bts-enc-meaning {
+  margin: var(--size-4-2) 0;
+}
+
+.bts-enc-warn {
+  display: flex;
+  gap: var(--size-4-2);
+  margin: var(--size-4-1) 0;
+  font-size: var(--font-ui-small);
+}
+
+.bts-enc-driver {
+  margin: var(--size-4-1) 0;
+  padding: 0 var(--size-4-2);
+  border-left: 3px solid var(--background-modifier-border);
+}
+
+.bts-enc-driver.is-caution {
+  border-left-color: var(--text-warning, var(--color-orange));
+}
+
+.bts-enc-driver.is-warning {
+  border-left-color: var(--text-error);
+}
+
+.bts-enc summary {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  min-height: var(--input-height);
+  cursor: pointer;
+}
+
+.bts-enc-driver-word {
+  font-weight: var(--font-semibold);
+}
+
+.bts-enc-driver-reason,
+.bts-enc-why-body,
+.bts-enc-about > div {
+  padding: 0 0 var(--size-4-2);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  overflow-wrap: anywhere;
+}
+
+.bts-enc-weak {
+  margin-top: var(--size-4-2);
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Fields */
+.bts-enc-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2-1);
+  margin: var(--size-4-2) 0;
+  min-width: 0;
+}
+
+.bts-enc-label {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.bts-enc-field input,
+.bts-enc-field select,
+.bts-enc-field textarea {
+  width: 100%;
+  max-width: 100%;
+}
+
+.bts-enc-add,
+.bts-enc-condition,
+.bts-enc-monster {
+  display: flex;
+  flex-direction: column;
+  margin: var(--size-4-2) 0;
+  padding: var(--size-4-2) var(--size-4-3);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+.bts-enc-add {
+  align-items: stretch;
+}
+
+.bts-enc-monster-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+
+.bts-enc-monster-name {
+  flex: 1 1 8em;
+  min-width: 0;
+  font-weight: var(--font-semibold);
+  overflow-wrap: anywhere;
+}
+
+.bts-enc-stepper {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--size-4-1);
+}
+
+.bts-enc-stepper .bts-enc-field {
+  margin: 0;
+}
+
+.bts-enc-stepper .bts-enc-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.bts-enc-count {
+  width: 4.5em;
+  text-align: center;
+}
+
+.bts-enc-xp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-4-2);
+  margin-top: var(--size-4-1);
+  font-size: var(--font-ui-small);
+}
+
+.bts-enc-badge {
+  padding: 0 var(--size-4-2);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.bts-enc-badge.is-hidden {
+  display: none;
+}
+
+.bts-enc-badge.is-good {
+  border-color: var(--interactive-accent);
+  color: var(--text-normal);
+}
+
+.bts-enc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-4-1);
+}
+
+.bts-enc-btn-icon {
+  display: inline-flex;
+}
+
+.bts-enc-btn-icon .svg-icon {
+  width: var(--icon-s);
+  height: var(--icon-s);
+}
+
+.bts-enc-footer-hint {
+  flex: 0 1 auto;
+}
+
+/* Dials */
+.bts-enc-dial {
+  margin: var(--size-4-2) 0;
+  padding: var(--size-4-2) var(--size-4-3);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+.bts-enc-dial-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+
+.bts-enc-dial-title {
+  margin: 0;
+  font-size: var(--font-ui-medium);
+}
+
+.bts-enc-dial-change,
+.bts-enc-ba,
+.bts-enc-ba-drivers {
+  margin-top: var(--size-4-1);
+  font-size: var(--font-ui-small);
+  overflow-wrap: anywhere;
+}
+
+.bts-enc-ba {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4-2);
+}
+
+.bts-enc-ba-label {
+  min-width: 3.5em;
+  color: var(--text-muted);
+}
+
+.bts-enc-dial-apply {
+  margin-top: var(--size-4-2);
+}
+
+.bts-enc-undo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-4-2);
+  margin: var(--size-4-2) 0;
+  padding: var(--size-4-2) var(--size-4-3);
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+}
+
+.bts-enc-ideas {
+  margin: var(--size-4-2) 0;
+  padding-left: var(--size-4-5);
+}
+
+.bts-enc-party-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--size-4-3);
+}
+
+.bts-enc-party-row .bts-walk-check {
+  flex: 1 1 8em;
+  min-width: 0;
+}
+
+.bts-enc-level,
+.bts-enc-guest-level {
+  width: 5em;
+}
+
+/* Two columns once the modal is wide enough. The read stays in view. */
+@container bts-enc (min-width: 720px) {
+  .bts-enc-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+    align-items: start;
+  }
+
+  .bts-enc-main {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .bts-enc-side {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 0;
+    max-height: 100%;
+    overflow-y: auto;
+  }
+
+  .bts-enc-read-top {
+    position: static;
+  }
+}
+
+.is-mobile .bts-enc.modal {
+  width: 100%;
+}
+
+.is-mobile .bts-enc button,
+.is-mobile .bts-enc select,
+.is-mobile .bts-enc input[type="text"],
+.is-mobile .bts-enc input[type="number"],
+.is-mobile .bts-enc summary {
+  min-height: max(var(--input-height), 44px);
+}
+
+.is-mobile .bts-enc input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+}
+
+.is-mobile .bts-enc-btn {
+  min-width: 44px;
+}

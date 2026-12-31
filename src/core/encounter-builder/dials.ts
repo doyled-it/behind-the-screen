@@ -65,7 +65,7 @@ const replaceLine = (s: BuilderState, i: number, line: MonsterLine): BuilderStat
 
 const copyLines = (s: BuilderState): MonsterLine[] => s.monsters.map((m) => ({ ...m }));
 
-function nextCrXp(cr: number): number | undefined {
+export function nextCrXp(cr: number): number | undefined {
   const next = XP_BY_CR.filter(([c]) => c > cr).sort((a, b) => a[0] - b[0])[0];
   return next?.[1];
 }

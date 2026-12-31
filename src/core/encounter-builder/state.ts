@@ -1,4 +1,5 @@
 import type { PartyMemberInput } from "../encounters";
+import type { CampaignContext } from "../post-session/context";
 
 export type Aim = "low" | "moderate" | "high";
 
@@ -79,4 +80,9 @@ export function addMonster(s: BuilderState, name: string, count = 1): BuilderSta
     i === at ? { ...m, count: clampCount(m.count + clampCount(count)) } : m,
   );
   return { ...s, monsters };
+}
+
+/** The campaign's characters, read from their notes' `level`. */
+export function partyFromContext(ctx: CampaignContext): PartyPick[] {
+  return partyPicks(ctx.pcs.map((pc) => ({ name: pc.name, level: pc.fm["level"] })));
 }
