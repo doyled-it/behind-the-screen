@@ -1,5 +1,5 @@
 import { checkRow, heading, note, textArea } from "../../post-session/steps/form-kit";
-import { splitLines, type PrepStepRender } from "./types";
+import { priorContext, splitLines, type PrepStepRender } from "./types";
 
 export const renderScenes: PrepStepRender = (el, env) => {
   const { prep } = env;
@@ -43,6 +43,7 @@ export const renderScenes: PrepStepRender = (el, env) => {
     desc: "One beat per line. Added under Scenes in your GM notes.",
     value: typed.text,
     kind: "scene-ideas",
+    context: priorContext(prep),
     rows: 5,
     onChange: (v) => {
       typed.text = v;

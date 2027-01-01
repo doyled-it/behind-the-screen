@@ -14,13 +14,16 @@ function app(
   extra: ConstructorParameters<typeof MockApp>[0] = {},
   id = "the-dungeon-games",
 ): MockApp {
-  return new MockApp({
+  const mockApp = new MockApp({
     [CAMPAIGN_PATH]: {
       text: "---\nbts-type: campaign\n---\n",
       frontmatter: { "bts-type": "campaign", "bts-id": id },
     },
     ...extra,
   });
+  // An older Obsidian without SecretStorage. Tests that need it set their own.
+  Object.assign(mockApp, { secretStorage: undefined });
+  return mockApp;
 }
 
 interface Fake {

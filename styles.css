@@ -970,3 +970,88 @@ No custom fonts.
   font-family: var(--font-monospace);
   font-size: var(--font-smaller);
 }
+
+/* Optional AI: the send screen and settings. */
+.modal.bts-ai {
+  width: min(44rem, 94vw);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.bts-ai .modal-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.bts-ai .bts-ai-preview {
+  max-height: 40vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  background: var(--background-secondary);
+  border-radius: var(--radius-s);
+  padding: var(--size-4-2);
+  font-size: var(--font-smaller);
+}
+
+.bts-ai .bts-ai-draft {
+  width: 100%;
+  max-height: 40vh;
+  resize: vertical;
+}
+
+.bts-ai .bts-ai-hint,
+.bts-ai-note {
+  color: var(--text-muted);
+  font-size: var(--font-smaller);
+}
+
+.bts-ai .bts-ai-warning {
+  color: var(--text-warning);
+}
+
+.bts-ai .bts-ai-error {
+  color: var(--text-error);
+}
+
+.bts-ai .bts-ai-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--size-4-2);
+  margin-top: var(--size-4-3);
+}
+
+.bts-ai .bts-ai-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-4-1);
+}
+
+.bts-ai .bts-ai-icon {
+  display: inline-flex;
+}
+
+.bts-ai .bts-ai-btn:focus-visible,
+.bts-ai .bts-ai-draft:focus-visible,
+.bts-ai .bts-ai-preview:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+}
+
+.is-mobile .bts-ai .bts-ai-btn {
+  min-height: var(--input-height);
+}
+
+.is-mobile .bts-ai .bts-ai-buttons {
+  justify-content: stretch;
+}
+
+.is-mobile .bts-ai .bts-ai-buttons .bts-ai-btn {
+  flex: 1 1 auto;
+  justify-content: center;
+}

@@ -1,4 +1,4 @@
-import { textArea } from "./form-kit";
+import { happened, textArea } from "./form-kit";
 import type { StepRender } from "./types";
 
 export const renderLog: StepRender = (el, env) => {
@@ -20,6 +20,7 @@ export const renderLog: StepRender = (el, env) => {
     desc: "What the table can be told. It is written in the open.",
     value: state.recap,
     kind: "recap",
+    context: () => happened(state.gm),
     onChange: (v) => {
       state.recap = v;
       commit();

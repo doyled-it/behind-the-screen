@@ -1,5 +1,5 @@
 import { button, heading, note, textArea } from "../../post-session/steps/form-kit";
-import { splitLines, type PrepStepRender } from "./types";
+import { priorContext, splitLines, type PrepStepRender } from "./types";
 
 export const renderStrongStart: PrepStepRender = (el, env) => {
   const { prep } = env;
@@ -14,9 +14,7 @@ export const renderStrongStart: PrepStepRender = (el, env) => {
     desc: "How the session starts. Written under Strong start in your GM notes.",
     value: current.text,
     kind: "strong-start",
-    context: prep.recap
-      ? [{ label: "Recap", path: prep.previous?.path ?? "", text: prep.recap }]
-      : [],
+    context: priorContext(prep),
     onChange: (v) => {
       current.text = v;
       commit();
