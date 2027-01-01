@@ -482,7 +482,7 @@
       "title": "SRD character creator",
       "detail": "Character builder on SRD 5.2 (CC-BY-4.0) plus homebrew peoples, public on dnd.doyled-it.com, attribution included, output as a PC note and intake submission; closes intake issue #5.",
       "epic": "creator",
-      "status": "in_progress",
+      "status": "in_review",
       "depends_on": [
         "intake-sync"
       ],
@@ -494,11 +494,13 @@
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/dungeon-games-intake/pull/12"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/dungeon-games-intake/pull/12"
         },
         {
           "gate": "M",
@@ -510,14 +512,15 @@
         }
       ],
       "ref": "doyled-it/behind-the-screen#18",
-      "url": "https://github.com/doyled-it/behind-the-screen/issues/18"
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/18",
+      "merge_request": "https://github.com/doyled-it/dungeon-games-intake/pull/12"
     },
     {
       "id": "private-catalog",
       "title": "Private option sets by invite link",
       "detail": "A link with a revocable token unlocks extra option sets in the character creator for players the owner invites. The owner supplies the data. It is stored outside both repos and the public build, and served only to a valid token.",
       "epic": "creator",
-      "status": "to_do",
+      "status": "in_progress",
       "depends_on": [
         "srd-creator"
       ],
@@ -929,6 +932,20 @@
       "author": "level 1 orchestrator",
       "title": "Private option sets added to the plan",
       "text": "The owner asked for an invite link with a token that opens a larger catalog in the character creator. It is a new item after srd-creator (#18), which keeps its public scope and gains a seam for loading more than one option set. The program does not copy or scrape book text; the owner supplies the data."
+    },
+    {
+      "date": "2026-12-31",
+      "author": "level 1 orchestrator",
+      "title": "Character creator ready for owner review",
+      "text": "srd-creator #18 is on draft PR #12 in the site repo, stacked on intake-sync (#9), with the spec and plan on draft PR #47 here. Levels 1 to 5 and all 12 SRD classes. Gates R and S passed; D, M and U wait for the owner. private-catalog started on top of it.",
+      "children": [
+        {
+          "date": "2026-12-31",
+          "author": "level 1 orchestrator",
+          "title": "Intake form note fixed",
+          "text": "The form's copy-paste character note still used the old vault keys, which the plugin rejects. It now uses the plugin's keys (site PR #9), so it suits the vault after migrate-dungeon (#9) lands."
+        }
+      ]
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
