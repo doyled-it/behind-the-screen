@@ -52,13 +52,20 @@ describe("ObsidianVaultAdapter", () => {
 });
 
 describe("plugin load", () => {
-  it("registers the select and export commands with no default hotkey and one status bar item", async () => {
+  it("registers every command with no default hotkey and one status bar item", async () => {
     const { mock } = await load(vaultWith(["alpha", "beta"]));
-    expect(mock.commands).toHaveLength(2);
-    expect(mock.commands[1]).toMatchObject({
-      id: "export-publish-bundle",
-      name: "Export active campaign for the site",
-    });
+    expect(mock.commands.map((c) => c.id)).toEqual([
+      "select-campaign",
+      "import-strong-start",
+      "post-session",
+      "post-session-undo",
+      "pre-session",
+      "pre-session-undo",
+      "build-encounter",
+      "encounter-builder-undo",
+      "export-publish-bundle",
+    ]);
+    expect(mock.commands[1]).toMatchObject({ name: "Import from Strong Start" });
     expect(mock.commands[1]).not.toHaveProperty("hotkeys");
     expect(mock.commands[0]).toMatchObject({
       id: "select-campaign",
@@ -163,7 +170,7 @@ describe("select active campaign", () => {
     if (!beta) throw new Error("no item");
     await modal.chooseCampaign(beta);
     expect(plugin.settings.activeCampaignId).toBe("beta");
-    expect(await mock.loadData()).toEqual({ activeCampaignId: "beta" });
+    expect(await mock.loadData()).toMatchObject({ activeCampaignId: "beta" });
     expect(statusText(bar)).toBe("Beta");
   });
 
@@ -181,5 +188,69 @@ describe("select active campaign", () => {
     };
     expect(render(0)).toBe("Alpha campaigns/alpha");
     expect(render(1)).toBe("Beta Current campaigns/beta");
+  });
+});
+
+describe("import from Strong Start", () => {
+  const session = [
+    "---",
+    "lazyCampaign:",
+    "  type: session",
+    '  campaign: "[[Alpha]]"',
+    "  session: 1",
+    "---",
+    "Body line.",
+    "",
+  ].join("\n");
+
+  function importVault(): MockApp {
+    return new MockApp({
+      "campaigns/alpha/Alpha.md": {
+        frontmatter: campaign("alpha"),
+        text: "---\nbts-type: campaign\nbts-id: alpha\nbts-standard: 1\n---\n",
+      },
+      "campaigns/alpha/Session 1.md": {
+        frontmatter: { lazyCampaign: { type: "session" } },
+        text: session,
+      },
+    });
+  }
+
+  async function run(app: MockApp) {
+    const { mock } = await load(app);
+    const command = mock.commands.find((c) => c.id === "import-strong-start");
+    command?.callback?.();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  }
+
+  it("shows a notice and no modal when there are no Strong Start notes", async () => {
+    await run(vaultWith(["alpha"]));
+    expect(notices).toEqual(["No Strong Start notes found"]);
+    expect(openedModals).toHaveLength(0);
+  });
+
+  it("opens the dry run and writes nothing until Apply", async () => {
+    const app = importVault();
+    await run(app);
+    expect(openedModals).toHaveLength(1);
+    expect(app.files["campaigns/alpha/Session 1.md"]?.text).toBe(session);
+    const modal = openedModals[0] as unknown as {
+      contentEl: MockEl;
+    };
+    const apply = modal.contentEl.children
+      .flatMap((c) => c.children)
+      .find((c) => c.tag === "button" && c.classes.has("mod-cta"));
+    apply?.dispatch("click");
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    const after = app.files["campaigns/alpha/Session 1.md"]?.text ?? "";
+    expect(after).toContain("bts-type: session");
+    expect(after.startsWith(session.slice(0, session.indexOf("---\nBody")))).toBe(true);
+    expect(after).toContain("Body line.");
+
+    openedModals.length = 0;
+    app.files["campaigns/alpha/Session 1.md"] = { frontmatter: {}, text: after };
+    await run(app);
+    const second = openedModals[0] as unknown as { contentEl: MockEl };
+    expect(second.contentEl.allText()).toContain("Nothing to import.");
   });
 });

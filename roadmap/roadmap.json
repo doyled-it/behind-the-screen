@@ -1,6 +1,6 @@
 {
   "title": "Behind the Screen roadmap",
-  "version": "4",
+  "version": "5",
   "date": "2026-12-24",
   "agreed": true,
   "goal": "Guided pre-session and post-session walkthroughs for DMs in Obsidian, on a standard vault structure that works with the D&D plugins, with optional AI, plus dnd.doyled-it.com as showcase, guides and spoiler-controlled campaign pages.",
@@ -21,34 +21,35 @@
   "orchestration": {
     "levels": {
       "program": {
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "effort": "high"
       },
       "epic": {
-        "model": "claude-sonnet-5-5",
+        "model": "claude-sonnet-5-6",
         "effort": "high"
       },
       "worker": {
         "implementer": {
           "model": "claude-sonnet-5-5",
-          "effort": "medium"
+          "effort": "medium",
+          "note": "BLOCKED or fix round 4 escalates to claude-opus-5-6 at medium effort"
         },
         "mechanical": {
           "model": "claude-haiku-5-5",
           "note": "exact or same-shape edits"
         },
         "reviewer": {
-          "model": "claude-opus-4-8",
+          "model": "claude-opus-5-6",
           "effort": "medium",
-          "note": "prepared diff package; claude -p or an Orca worker, never the Agent opus alias"
+          "note": "prepared diff package; a nested Orca worker, never the Agent opus alias"
         },
         "security_reviewer": {
-          "model": "claude-opus-4-8",
+          "model": "claude-opus-5-6",
           "effort": "high",
           "note": "tokens, keys, the intake endpoint and anything published"
         },
         "final_reviewer": {
-          "model": "claude-opus-4-8",
+          "model": "claude-opus-5-6",
           "effort": "high"
         },
         "rereviewer": {
@@ -62,7 +63,7 @@
     },
     "rules": [
       "Fresh lead per issue: level 1 starts a new Sonnet lead session for each issue and closes it when that issue is done. Never re-brief one lead with issue after issue. Durable state stays in roadmap.json and report files, so the next lead starts from those. A lead that has already handled more than one issue is closed once its current issue is done.",
-      "Review cap: at most 2 Opus 4.8 review rounds per issue (the first review plus one re-review). Later rounds on that issue go to Sonnet, or Haiku for a one-file fix. Security, credential and privacy issues may take a third Opus 4.8 round.",
+      "Review cap: at most 2 Opus 5.6 review rounds per issue (the first review plus one re-review). Later rounds on that issue go to Sonnet, or Haiku for a one-file fix. Security, credential and privacy issues may take a third Opus 5.6 round.",
       "Sub-sessions are nested Orca workers: leads, implementers and reviewers start with `orca orchestration worker-start --environment local --worktree new-child --name <short-name> --agent claude --model <id> --effort <level>` from the starting session's checkout, not the Agent tool or claude -p (except a quick read-only lookup within one turn). Leads follow the same rule for their workers.",
       "Sidebar: start workers without --keep-open unless the owner asks to watch or talk to one, so finished workers close on their own. Before a lead reports worker_done, it closes every worker it kept open (orca terminal close --worktree <selector> --all) once that work is merged or handed on.",
       "Every lead brief and every handoff document carries these rules."
@@ -235,7 +236,7 @@
       "title": "Post-session walkthrough",
       "detail": "Guided steps that capture what happened and update sessions, NPCs, threads, loot and calendar; each step skippable; step list agreed with the owner first.",
       "epic": "walk",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "plugin-scaffold"
       ],
@@ -243,30 +244,37 @@
       "gates": [
         {
           "gate": "D",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner (Michael)",
+          "approved_on": "2026-12-31"
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/32"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/32"
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner (Michael)",
+          "approved_on": "2026-12-31"
         }
       ],
       "ref": "doyled-it/behind-the-screen#11",
-      "url": "https://github.com/doyled-it/behind-the-screen/issues/11"
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/11",
+      "merge_request": "https://github.com/doyled-it/behind-the-screen/pull/32"
     },
     {
       "id": "pre-session",
       "title": "Pre-session prep walkthrough",
       "detail": "Guided prep from open threads and last session: strong start, scenes, secrets and clues, NPCs, encounters linked to Initiative Tracker; step list agreed first. Encounters come from the encounter builder.",
       "epic": "walk",
-      "status": "to_do",
+      "status": "done",
       "depends_on": [
         "post-session"
       ],
@@ -274,30 +282,37 @@
       "gates": [
         {
           "gate": "D",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner (Michael)",
+          "approved_on": "2026-12-31"
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/37"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/37"
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner (Michael)",
+          "approved_on": "2026-12-31"
         }
       ],
       "ref": "doyled-it/behind-the-screen#12",
-      "url": "https://github.com/doyled-it/behind-the-screen/issues/12"
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/12",
+      "merge_request": "https://github.com/doyled-it/behind-the-screen/pull/37"
     },
     {
       "id": "ai-optional",
       "title": "Optional AI",
       "detail": "Model choice per DM: OpenAI-compatible or Anthropic key, local model, or a harness CLI (Claude Code, Codex, OpenCode, Pi) on desktop; drafts recaps, threads and NPC updates for the DM to accept; nothing sent without opt-in.",
       "epic": "walk",
-      "status": "to_do",
+      "status": "in_review",
       "depends_on": [
         "post-session"
       ],
@@ -309,11 +324,13 @@
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/40"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/40"
         },
         {
           "gate": "U",
@@ -321,7 +338,8 @@
         }
       ],
       "ref": "doyled-it/behind-the-screen#13",
-      "url": "https://github.com/doyled-it/behind-the-screen/issues/13"
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/13",
+      "merge_request": "https://github.com/doyled-it/behind-the-screen/pull/40"
     },
     {
       "id": "table-test",
@@ -353,7 +371,7 @@
       "title": "Intake to vault",
       "detail": "Site stores signed submissions; the plugin pulls them per campaign with a token and writes PC notes.",
       "epic": "site",
-      "status": "to_do",
+      "status": "in_review",
       "depends_on": [
         "plugin-scaffold"
       ],
@@ -365,11 +383,13 @@
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/34"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/34"
         },
         {
           "gate": "M",
@@ -377,14 +397,15 @@
         }
       ],
       "ref": "doyled-it/behind-the-screen#15",
-      "url": "https://github.com/doyled-it/behind-the-screen/issues/15"
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/15",
+      "merge_request": "https://github.com/doyled-it/behind-the-screen/pull/34"
     },
     {
       "id": "publish",
       "title": "Spoiler-controlled publishing",
       "detail": "Plugin exports player-visible notes to a bundle; site builds public campaign pages from it; private by default.",
       "epic": "site",
-      "status": "to_do",
+      "status": "in_review",
       "depends_on": [
         "vault-standard",
         "plugin-scaffold"
@@ -397,11 +418,13 @@
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/35"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/35"
         },
         {
           "gate": "M",
@@ -413,14 +436,15 @@
         }
       ],
       "ref": "doyled-it/behind-the-screen#16",
-      "url": "https://github.com/doyled-it/behind-the-screen/issues/16"
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/16",
+      "merge_request": "https://github.com/doyled-it/behind-the-screen/pull/35"
     },
     {
       "id": "site-hub",
       "title": "dnd.doyled-it.com hub and guides",
       "detail": "The intake site becomes the Behind the Screen showcase: tools, guides, the vault standard, and the owner's campaigns.",
       "epic": "site",
-      "status": "to_do",
+      "status": "in_review",
       "depends_on": [
         "publish"
       ],
@@ -432,11 +456,13 @@
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/dungeon-games-intake/pull/11"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/dungeon-games-intake/pull/11"
         },
         {
           "gate": "M",
@@ -448,16 +474,55 @@
         }
       ],
       "ref": "doyled-it/behind-the-screen#17",
-      "url": "https://github.com/doyled-it/behind-the-screen/issues/17"
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/17",
+      "merge_request": "https://github.com/doyled-it/dungeon-games-intake/pull/11"
     },
     {
       "id": "srd-creator",
       "title": "SRD character creator",
-      "detail": "Character builder on SRD 5.2 (CC-BY-4.0) plus homebrew peoples, attribution included, output as a PC note and intake submission; closes intake issue #5.",
+      "detail": "Character builder on SRD 5.2 (CC-BY-4.0) plus homebrew peoples, public on dnd.doyled-it.com, attribution included, output as a PC note and intake submission; closes intake issue #5.",
       "epic": "creator",
-      "status": "to_do",
+      "status": "in_review",
       "depends_on": [
         "intake-sync"
+      ],
+      "release": "0.3",
+      "gates": [
+        {
+          "gate": "D",
+          "passed": false
+        },
+        {
+          "gate": "R",
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/dungeon-games-intake/pull/12"
+        },
+        {
+          "gate": "S",
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/dungeon-games-intake/pull/12"
+        },
+        {
+          "gate": "M",
+          "passed": false
+        },
+        {
+          "gate": "U",
+          "passed": false
+        }
+      ],
+      "ref": "doyled-it/behind-the-screen#18",
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/18",
+      "merge_request": "https://github.com/doyled-it/dungeon-games-intake/pull/12"
+    },
+    {
+      "id": "private-catalog",
+      "title": "Private option sets by invite link",
+      "detail": "A link with a revocable token unlocks extra option sets in the character creator for players the owner invites. The owner supplies the data. It is stored outside both repos and the public build, and served only to a valid token.",
+      "epic": "creator",
+      "status": "in_progress",
+      "depends_on": [
+        "srd-creator"
       ],
       "release": "0.3",
       "gates": [
@@ -481,9 +546,7 @@
           "gate": "U",
           "passed": false
         }
-      ],
-      "ref": "doyled-it/behind-the-screen#18",
-      "url": "https://github.com/doyled-it/behind-the-screen/issues/18"
+      ]
     },
     {
       "id": "community",
@@ -518,7 +581,7 @@
       "title": "Encounter difficulty engine",
       "detail": "Difficulty from the 2024 encounter-building guidance (XP budget per character level, Low, Moderate, High), with what drives the rating; tested against published examples; compared with Initiative Tracker's current rating.",
       "epic": "encounters",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [
         "plugin-scaffold"
       ],
@@ -526,7 +589,9 @@
       "gates": [
         {
           "gate": "D",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner (Michael)",
+          "approved_on": "2026-12-31"
         },
         {
           "gate": "R",
@@ -548,7 +613,7 @@
       "title": "Homebrew challenge estimate",
       "detail": "Estimate challenge for homebrew stat blocks (Fantasy Statblocks format) from the published creation guidance: defensive and offensive estimates, legendary and lair actions, with its reasoning shown.",
       "epic": "encounters",
-      "status": "to_do",
+      "status": "done",
       "depends_on": [
         "encounter-rules"
       ],
@@ -556,22 +621,25 @@
       "gates": [
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/38"
         },
         {
           "gate": "G",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/38"
         }
       ],
       "ref": "doyled-it/behind-the-screen#21",
-      "url": "https://github.com/doyled-it/behind-the-screen/issues/21"
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/21",
+      "merge_request": "https://github.com/doyled-it/behind-the-screen/pull/38"
     },
     {
       "id": "encounter-builder",
       "title": "Encounter builder",
       "detail": "Builder in the plugin: party, monsters (including homebrew), environment and hazards; difficulty read plus suggested dials (numbers, HP, terrain, lair actions); writes an Initiative Tracker encounter; optional AI suggestions. Emits an Initiative Tracker encounter block with per-creature xp and warns when IT's sync with Fantasy Statblocks is off.",
       "epic": "encounters",
-      "status": "to_do",
+      "status": "done",
       "depends_on": [
         "homebrew-cr"
       ],
@@ -579,30 +647,37 @@
       "gates": [
         {
           "gate": "D",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner (Michael)",
+          "approved_on": "2026-12-31"
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/42"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/42"
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner (Michael)",
+          "approved_on": "2026-12-31"
         }
       ],
       "ref": "doyled-it/behind-the-screen#22",
-      "url": "https://github.com/doyled-it/behind-the-screen/issues/22"
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/22",
+      "merge_request": "https://github.com/doyled-it/behind-the-screen/pull/42"
     },
     {
       "id": "strong-start-import",
       "title": "Import from Strong Start",
       "detail": "One-time importer that reads Strong Start lazyCampaign notes (campaign, session, pc, npc, location, quest, monster) into the vault standard's bts- keys, leaving the originals untouched; dry run first.",
       "epic": "vault",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "vault-standard",
         "plugin-scaffold"
@@ -611,15 +686,18 @@
       "gates": [
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/33"
         },
         {
           "gate": "G",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/behind-the-screen/pull/33"
         }
       ],
       "ref": "doyled-it/behind-the-screen#30",
-      "url": "https://github.com/doyled-it/behind-the-screen/issues/30"
+      "url": "https://github.com/doyled-it/behind-the-screen/issues/30",
+      "merge_request": "https://github.com/doyled-it/behind-the-screen/pull/33"
     }
   ],
   "timeline": [
@@ -722,6 +800,152 @@
       "author": "level 1 orchestrator",
       "title": "Strong Start import started",
       "text": "strong-start-import was published as #30 and a lead started. It has only gates R and G, so it can merge under the standing authority once both pass."
+    },
+    {
+      "date": "2026-12-25",
+      "author": "level 1 orchestrator",
+      "title": "Post-session walkthrough ready for owner review",
+      "text": "post-session #11 is on draft PR #32 with gates R and S passed after a sandboxed screen check at desktop and phone widths. Gates D and U and the merge wait for the owner, which holds pre-session and ai-optional. The publish lead (#16) started on both repos, draft PRs only, no deploy."
+    },
+    {
+      "date": "2026-12-25",
+      "author": "level 1 orchestrator",
+      "title": "Strong Start import merged",
+      "text": "strong-start-import #30 merged in PR #33 after gates R (three low findings fixed) and G. Its writer is a minimal one that should move to the shared edit layer once post-session merges. The intake-sync lead (#15) started: design and local build only, no Cloudflare resources.",
+      "children": [
+        {
+          "date": "2026-12-25",
+          "author": "level 1 orchestrator",
+          "title": "Lead restarted",
+          "text": "The first lead was closed in Orca mid-task; a replacement resumed from the branch."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "author": "level 1 orchestrator",
+      "title": "Player intake built, waiting for owner",
+      "text": "intake-sync #15 is on draft PRs behind-the-screen#34 and the site repo #9, with gates R (Opus high, no high or medium findings) and S passed. Gate D, the redirect risk, provisioning, deploy and merge wait for the owner; srd-creator stays blocked."
+    },
+    {
+      "date": "2026-12-25",
+      "author": "level 1 orchestrator",
+      "title": "Publishing built with fail-closed comment check",
+      "text": "publish #16 is on draft PRs behind-the-screen#35 and the site repo #10 with gates R and S passed. Review found a critical %% comment leak, fixed; level 1 then had notes with unpaired %% excluded whole. D, U, M and the deploy wait for the owner; site-hub stays blocked."
+    },
+    {
+      "date": "2026-12-31",
+      "author": "level 1 orchestrator",
+      "title": "Work stacked on unapproved drafts",
+      "text": "With every remaining issue waiting on owner gates, the owner said to keep working. pre-session (#12) started on the post-session draft branch and homebrew-cr (#21) on the encounter-rules draft branch, as draft PRs based on their parents. Their dependencies are not Done; if the owner changes a parent at review, the stacked branch is rebased."
+    },
+    {
+      "date": "2026-12-31",
+      "author": "level 1 orchestrator",
+      "title": "Pre-session walkthrough ready for owner review",
+      "text": "pre-session #12 is on draft PR #37, stacked on post-session #32, with gates R and S passed. D, U and the merge wait for the owner. ai-optional (#13) started on top of it: stub providers only, no real model calls or credentials.",
+      "children": [
+        {
+          "date": "2026-12-31",
+          "author": "level 1 orchestrator",
+          "title": "Model tiers updated",
+          "text": "The owner moved level 1 to Opus 5.6 and epic leads to Sonnet 5.6 in their global instructions. New leads use them; the running homebrew-cr lead stays on Sonnet 5.5."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "author": "level 1 orchestrator",
+      "title": "Homebrew CR estimate ready to merge after #29",
+      "text": "homebrew-cr #21 is on draft PR #38, stacked on encounter-rules #29, with gates R and G passed. The SRD has no creation table, so the estimate is fitted from its 330 stat blocks: 91 percent land within one CR step out of sample. encounter-builder (#22) started on doyled-it/stack-0.1, a merge of the homebrew-cr and pre-session branches that passes the full check (619 tests)."
+    },
+    {
+      "date": "2026-12-31",
+      "author": "level 1 orchestrator",
+      "title": "Reviews move to Opus 5.6",
+      "text": "The owner retired Opus 4.8, which costs more per token. Task reviews use Opus 5.6 at medium effort; security, privacy and final reviews use it at high effort. The review cap is unchanged. Reviews already running on 4.8 may finish."
+    },
+    {
+      "date": "2026-12-31",
+      "author": "level 1 orchestrator",
+      "title": "Optional AI drafting ready for owner checks",
+      "text": "ai-optional #13 is on draft PR #40, stacked on pre-session #37, with gates R and S passed against stand-in providers. No real model was used, so the owner checks at least one before D and U. site-hub (#17) started on the publish draft in the site repo; no deploy.",
+      "children": [
+        {
+          "date": "2026-12-31",
+          "author": "level 1 orchestrator",
+          "title": "Fixes to parent work",
+          "text": "PR #40 also carries two fixes to the walkthroughs below it: the Draft button label (#11) and the missing recap and thread context in prep drafts (#12). Both only show when AI drafting is on."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "author": "level 1 orchestrator",
+      "title": "Encounter builder ready for owner review",
+      "text": "encounter-builder #22 is on draft PR #42 with gates R and S passed; Initiative Tracker received HP, AC and XP from written encounters. Every 0.1 feature now merges cleanly on doyled-it/integration-0.1 (1,124 tests). D, U and the merges wait for the owner.",
+      "children": [
+        {
+          "date": "2026-12-31",
+          "author": "level 1 orchestrator",
+          "title": "Character creator held",
+          "text": "srd-creator (#18) is not started. Its source issue records an owner decision from 2026-11-18 to keep the creator private, while the design agreed on 2026-12-24 puts an SRD-only creator on the public site. The owner settles which applies first."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "author": "level 1 orchestrator",
+      "title": "Site front page and guides ready for owner review",
+      "text": "site-hub #17 is on draft PR #11 in the site repo, stacked on publish (#10), with the spec and plan on draft PR #43 here. Gates R and S passed. D, M and U are open, and nothing is merged or deployed. No further issue can start until the owner decides on the open ones.",
+      "children": [
+        {
+          "date": "2026-12-31",
+          "author": "level 1 orchestrator",
+          "title": "Refresh the site copy before release",
+          "text": "The guides are pinned to plugin branches still in review, and the front page says the encounter screen is not finished, which encounter-builder (#22) has since built. Point the guides at main and update that line once the plugin PRs merge."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "author": "level 1 orchestrator",
+      "title": "Walkthroughs and encounter tools approved and merged",
+      "text": "The owner approved post-session (#11), pre-session (#12), encounter-rules (#20), homebrew-cr (#21) and encounter-builder (#22), including their listed defaults. PRs #32, #37, #29, #38 and #42 are on main. AI drafting (#13, PR #40) is the last 0.1 feature and waits for a check with a real provider. Nothing is released.",
+      "children": [
+        {
+          "date": "2026-12-31",
+          "author": "level 1 orchestrator",
+          "title": "Strong Start importer kept in the merge",
+          "text": "The feature branches began before the importer (#30) reached main and conflicted with it. Both sides were kept, and the checks passed on each merge (889 tests on main)."
+        },
+        {
+          "date": "2026-12-31",
+          "author": "level 1 orchestrator",
+          "title": "Character creator is public",
+          "text": "The owner chose a public creator with SRD content plus homebrew peoples, which replaces the 2026-11-18 decision to keep it private. srd-creator (#18) started on the intake-sync draft. The owner also asked about options beyond the SRD for their own players. That is not in scope until agreed."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "author": "level 1 orchestrator",
+      "title": "Private option sets added to the plan",
+      "text": "The owner asked for an invite link with a token that opens a larger catalog in the character creator. It is a new item after srd-creator (#18), which keeps its public scope and gains a seam for loading more than one option set. The program does not copy or scrape book text; the owner supplies the data."
+    },
+    {
+      "date": "2026-12-31",
+      "author": "level 1 orchestrator",
+      "title": "Character creator ready for owner review",
+      "text": "srd-creator #18 is on draft PR #12 in the site repo, stacked on intake-sync (#9), with the spec and plan on draft PR #47 here. Levels 1 to 5 and all 12 SRD classes. Gates R and S passed; D, M and U wait for the owner. private-catalog started on top of it.",
+      "children": [
+        {
+          "date": "2026-12-31",
+          "author": "level 1 orchestrator",
+          "title": "Intake form note fixed",
+          "text": "The form's copy-paste character note still used the old vault keys, which the plugin rejects. It now uses the plugin's keys (site PR #9), so it suits the vault after migrate-dungeon (#9) lands."
+        }
+      ]
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",

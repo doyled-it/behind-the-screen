@@ -29,6 +29,22 @@ Run lint, typecheck, test and build before claiming work is done.
 
 `src/core/campaigns.ts` finds campaign notes (`bts-type: campaign`) in a note index and resolves a note to its campaign by the standard's reader rule: `bts-campaign` link, else nearest ancestor folder, else the only campaign. `getActiveCampaign` picks the active one: the only campaign automatically, otherwise the stored `activeCampaignId`, and none when that id no longer exists (the stored id is kept, not cleared). The plugin indexes from `metadataCache` after `onLayoutReady` and refreshes on `resolved`, `changed`, `deleted` and rename (debounced). The command `select-campaign` and the status bar item share one `FuzzySuggestModal`. Keep logic in core; `src/ui/` only wires Obsidian.
 
+## Strong Start import
+
+`src/core/import/strong-start/` is the one-time importer for Strong Start `lazyCampaign` notes (design: `docs/superpowers/specs/2026-12-25-strong-start-import-design.md`). `planStrongStartImport(vault)` returns an `ImportPlan` (a dry run); `formatImportReport` renders it; `applyImportPlan` writes it through a `WritableVault` with a per-note guard and rollback. The command `import-strong-start` shows the report in `StrongStartImportModal` and writes only on Apply. The importer only adds lines: it inserts `bts-` frontmatter before the closing `---` and appends body sections, never deleting or rewriting anything, and a note with `bts-type` is left alone, so a second run changes nothing. Every planned note is re-parsed and run through `validateNote`; one that fails is skipped. Fixtures are in `fixtures/strong-start/` (`before/` and `after/`, invented content). `applyImportPlan` is a minimal writer; it should move to the shared edit layer when that is on main.
+
+## Post-session walkthrough
+
+`docs/post-session.md` is the user guide; the design is `docs/superpowers/specs/2026-12-25-post-session-design.md`. Answers collect into a serialisable `Draft` (`src/core/post-session/draft.ts`); `buildChangeSet` (`plan.ts`) turns it into a `ChangeSet` of per-file diffs; `applyChangeSet` writes it once through a `WritableVault` and returns a `Journal` that `undoJournal` reverses. Generic helpers live in `src/core/edit/`: `patchFrontmatter` (keeps untouched YAML as written), `callout.ts` (`bts-gm` sections and secret tasks), `linkFor`, `changes.ts`. Step ids are `post-when`, `post-log`, `post-secrets`, `post-npcs`, `post-threads`, `post-loot`, `post-places`, `post-next`. The modal in `src/ui/post-session/` only collects answers and shows the review. Commands: `post-session`, `post-session-undo`. The optional AI seam is `DraftProvider` in `draft-provider.ts` (`plugin.draftProvider`, `setDraftProvider`); the issue `ai-optional` supplies a provider.
+
+## Pre-session walkthrough
+
+`docs/pre-session.md` is the user guide; the design is `docs/superpowers/specs/2026-12-31-pre-session-design.md`. It is stacked on the post-session walkthrough and reuses its edit layer. Answers collect into a `PrepDraft` (`src/core/pre-session/draft.ts`); `loadPrepContext` (`context.ts`) reads last session's recap, the seeds and carried secrets already in the target session, open threads and last session's NPCs; `buildPrepChangeSet` (`plan.ts`) returns a `ChangeSet` applied with `applyChangeSet`. Step ids are `pre-brief`, `pre-strong-start`, `pre-threads`, `pre-scenes`, `pre-secrets`, `pre-npcs`, `pre-places`, `pre-encounters`. `Sheet` lives in `src/core/edit/sheet.ts`. Encounter notes come from `encounter-block.ts`. The seam for the encounter builder (#22) is `EncounterBuilder` in `encounter-builder.ts` (`plugin.encounterBuilder`, `setEncounterBuilder`); the `DraftProvider` seam is shared with post-session. Commands: `pre-session`, `pre-session-undo`. Settings keys `lastPreSession` and `preSessionDraft` are separate from the post-session ones. The modal in `src/ui/pre-session/` only collects answers and shows the review.
+
+## Encounter builder
+
+`docs/encounter-builder.md` is the user guide; the design is `docs/superpowers/specs/2026-12-31-encounter-builder-design.md`. The pure core is `src/core/encounter-builder/` (`state`, `catalog`, `read`, `dials`, `output`, `builder-rating`, `tracker-sync`, `advisor`). The screen is `src/ui/encounter-builder/`: `EncounterBuilderModal` has a write mode (own command, review, `applyChangeSet`) and a return mode (resolves an `EncounterSpec` for the pre-session step). `createEncounterBuilder` is the `EncounterBuilder` the plugin sets in `onload`. Commands: `build-encounter`, `encounter-builder-undo`. Settings keys `lastEncounterBuild` and `encounterDrafts` (one unfinished build per campaign id). The AI seam is `EncounterAdvisor` (`plugin.encounterAdvisor`, `setEncounterAdvisor`). Initiative Tracker's `data.json` is read through the vault adapter and never written. Styles live in one `.bts-enc` block in `styles.css`.
+
 ## Rules
 
 - Code in `src/core/` never imports `obsidian`. Read the vault through `VaultAdapter`.
@@ -38,6 +54,14 @@ Run lint, typecheck, test and build before claiming work is done.
 - The repo is public: no private paths, private vault content or credentials.
 - Use Conventional Commits.
 - Do not push or merge without explicit authorisation.
+
+## Encounter rules
+
+`src/core/encounters/` rates an encounter: `rateEncounter(input, options)` returns budget, XP, band, drivers and warnings and never throws. Numbers come only from the SRD 5.2.1 (CC-BY-4.0, attribution in `srd.ts`); never copy DMG numbers or prose. The band is a ceiling reading. See `docs/encounter-rules.md`.
+
+## Homebrew estimate
+
+`src/core/encounters/estimate/` estimates a CR for a creature note without one: `estimateHomebrewCr(frontmatter)` and `creatureWithEstimate(entry)`. The SRD has no creation table, so `tables.ts` is generated by `scripts/srd-fit/fit.ts` from the numbers in `docs/research/data/srd-5.2.1-numbers.json`. Never paste a DMG table into it. Change the parser or the fit, then regenerate (`scripts/srd-fit/README.md`) and update `docs/research/2026-12-31-homebrew-cr-evidence.md`. The estimate is always flagged "Estimated, not published". See `docs/encounter-rules.md`.
 
 ## Validator
 
