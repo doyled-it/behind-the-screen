@@ -33,9 +33,9 @@ export class MockEl {
   listeners = new Map<string, Handler[]>();
   textContent = "";
   icon: string | null = null;
+  disabled = false;
   value = "";
   checked = false;
-  disabled = false;
   type = "";
   placeholder = "";
   title = "";
@@ -130,9 +130,15 @@ export class MockEl {
       el.addClass(...names);
     }
     if (options.text) el.textContent = options.text;
-    if (options.type) el.type = options.type;
+    if (options.type) {
+      el.type = options.type;
+      el.attrs.set("type", options.type);
+    }
     if (options.value !== undefined) el.value = options.value;
-    if (options.placeholder) el.placeholder = options.placeholder;
+    if (options.placeholder) {
+      el.placeholder = options.placeholder;
+      el.attrs.set("placeholder", options.placeholder);
+    }
     if (options.title) el.title = options.title;
     for (const [k, v] of Object.entries(options.attr ?? {})) {
       if (v !== null) el.attrs.set(k, String(v));
@@ -173,6 +179,11 @@ export class TFile {
 
 export class TFolder {
   constructor(public path: string) {}
+}
+
+/** Stand-in for `requestUrl`. Tests that need the network inject an `Http` instead. */
+export function requestUrl(_request: unknown): Promise<{ status: number; text: string }> {
+  return Promise.reject(new Error("requestUrl is not available in tests"));
 }
 
 export const Platform = { isMobile: false };
@@ -439,9 +450,14 @@ export class MockApp {
   layoutReady = true;
   private pendingLayout: (() => void)[] = [];
 
+  folders = new Set<string>();
+  /** Set to an object with `setSecret` and `getSecret` to model Obsidian's SecretStorage. */
+  secretStorage:
+    { setSecret(id: string, v: string): void; getSecret(id: string): string | null } | undefined =
+    undefined;
+
   constructor(public files: Record<string, { text?: string; frontmatter?: Frontmatter }>) {}
 
-  folders = new Set<string>();
   /** Every adapter write, so a test can prove nothing was written. */
   adapterWrites: string[] = [];
 
@@ -473,6 +489,10 @@ export class MockApp {
     },
     createFolder: (path: string): Promise<void> => {
       this.folders.add(path);
+      return Promise.resolve();
+    },
+    delete: (file: TFile): Promise<void> => {
+      delete this.files[file.path];
       return Promise.resolve();
     },
     trash: (file: TFile, _system: boolean): Promise<void> => {

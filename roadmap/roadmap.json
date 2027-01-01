@@ -520,7 +520,7 @@
       "title": "Private option sets by invite link",
       "detail": "A link with a revocable token unlocks extra option sets in the character creator for players the owner invites. The owner supplies the data. It is stored outside both repos and the public build, and served only to a valid token.",
       "epic": "creator",
-      "status": "in_progress",
+      "status": "in_review",
       "depends_on": [
         "srd-creator"
       ],
@@ -532,11 +532,13 @@
         },
         {
           "gate": "R",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/dungeon-games-intake/pull/13"
         },
         {
           "gate": "S",
-          "passed": false
+          "passed": true,
+          "evidence": "https://github.com/doyled-it/dungeon-games-intake/pull/13"
         },
         {
           "gate": "M",
@@ -546,7 +548,8 @@
           "gate": "U",
           "passed": false
         }
-      ]
+      ],
+      "merge_request": "https://github.com/doyled-it/dungeon-games-intake/pull/13"
     },
     {
       "id": "community",
@@ -944,6 +947,20 @@
           "author": "level 1 orchestrator",
           "title": "Intake form note fixed",
           "text": "The form's copy-paste character note still used the old vault keys, which the plugin rejects. It now uses the plugin's keys (site PR #9), so it suits the vault after migrate-dungeon (#9) lands."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "author": "level 1 orchestrator",
+      "title": "Private option sets ready for owner review",
+      "text": "private-catalog is on draft PR #13 in the site repo, stacked on the creator (#12), with the spec and plan on draft PR #49 here. Gates R and S passed, including a security review. D, M and U wait for the owner, and no other issue can start until the owner decides on the open ones.",
+      "children": [
+        {
+          "date": "2026-12-31",
+          "author": "level 1 orchestrator",
+          "title": "Waiting plugin PRs brought up to date",
+          "text": "intake-sync (PR #34) and publish (PR #35) conflicted with main after the walkthroughs merged. Both now include main and pass the checks."
         }
       ]
     }

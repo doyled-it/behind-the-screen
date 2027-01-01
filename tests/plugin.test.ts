@@ -64,6 +64,8 @@ describe("plugin load", () => {
       "build-encounter",
       "encounter-builder-undo",
       "export-publish-bundle",
+      "set-up-intake",
+      "pull-intake",
     ]);
     expect(mock.commands[1]).toMatchObject({ name: "Import from Strong Start" });
     expect(mock.commands[1]).not.toHaveProperty("hotkeys");
