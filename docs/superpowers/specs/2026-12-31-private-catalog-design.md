@@ -80,18 +80,28 @@ a private option shows "See <source title>, page N."
 - Each token has a unique label (letters, digits, spaces, `._-`, at most 40), an optional expiry
   date, and a revocation time. One token per player or per group is the owner's choice. Default: no
   expiry.
+- The token script refuses an unknown, repeated or valueless argument, so a mistyped expiry cannot
+  make a link that never ends. It prints the expiry it used above the link. The revoke command
+  returns the row it changed, and no row means nothing was revoked.
 - The link is `<creator url>#invite=<token>`. A fragment is not sent to the server, to referrers or
   to link previewers.
 - A short script in the page head, ahead of any third-party script, moves the token out of the
   address bar with `history.replaceState` before anything else reads it. The browser may still
   record the first URL in its own history.
+- The browser's navigation timing entry keeps the first URL. So the bot check (a third-party
+  script) is not loaded in a document that was opened with a token. After a successful check the
+  page reloads once, and the reloaded document, which never held the token, loads it. If the
+  address could not be cleared the page does not reload. With no usable `localStorage` there is no
+  reload either, and the bot check loads beside the token. Accepted: the same company hosts the
+  site and sees the request already.
 - The same applies when a link is pasted into a tab that already shows the creator.
 
 ## The gate
 
 One Pages Function, `POST creator/api/catalog`.
 
-- Same-origin `Origin` header and a JSON content type are required.
+- Same-origin `Origin` header and a JSON content type are required. A body over 200 bytes is
+  refused without being read in full.
 - The token comes from `Authorization: Bearer` (first visit) or from the cookie (later visits).
 - Valid: reply `200` with `{ "sets": [...] }` and set
   `bts_catalog=<token>; HttpOnly; Secure; SameSite=Strict; Path=<the api folder>` for 90 days from
@@ -115,8 +125,11 @@ One Pages Function, `POST creator/api/catalog`.
 - With access, the page merges the SRD set and the fetched sets with `mergeSets`, then loads the
   saved draft. A line says extra options are on, with a button that turns them off on this device.
 - `401`: "That link is not valid. You can still build a character here." The marker is removed.
-- Network fault, `429` or `5xx`: "Your link could not be checked. Reload to try again." The marker
-  and cookie stay.
+- Network fault, `429` or `5xx` on a later visit: "Your link could not be checked. Reload to try
+  again." The marker and cookie stay. On a first visit the token is already gone from the address,
+  so the message is "Your link could not be checked. Open your link again."
+- "Turn them off" removes the marker only when the server confirms it cleared the cookie.
+  Otherwise the page says "Could not turn them off. Try again."
 - Fetched sets live in memory only. They are never written to web storage or a service worker.
 
 Revoking a token ends access at the next page load. A page already open keeps what it has until it
@@ -156,8 +169,8 @@ The gate reads all sets with one query. Failure counts reuse the `auth_failures`
 
 `--remove <set id>` prints the command that deletes a set.
 
-Rules: every id is `<set id>:<slug>`; every option and feature has a source and a page; unknown
-keys are errors; names are at most 60 characters on one line, with no control or markup
+Rules: every id is `<set id>:<slug>` (the compiler also prefixes source ids with the set id, so two
+sets may cite one book); every option and feature has a source and a page; unknown keys are errors; names are at most 60 characters on one line, with no control or markup
 characters (`< > [ ] | \` `); numbers have ranges; a file is at most 1 MB and 1,000 entries, and
 the compiled set is at most 1 MB, which keeps the gate's reply small (it passes stored text through
 without parsing it).
@@ -174,6 +187,7 @@ text (the page builds text nodes, and the character note escapes it).
 | Backgrounds: three abilities, origin feat, two skills, tool | ids |
 | Feats: category, minimum level, prerequisite, numeric effects, ability increase | numbers |
 | Spells: level, school, class lists, concentration, ritual; casting time, range, components and duration as short facts | numbers and short strings |
+| A new class's spell list: SRD spells by id (`spellcasting.list`), plus the file's own spells that name the class | ids |
 | Weapons and armor | numbers |
 | Numeric effects on any feature or option: hp, hp per level, AC, speed, initiative, darkvision, passive perception | added to the sheet |
 
@@ -182,20 +196,26 @@ with a page reference. Rules tied by name to SRD classes do not carry to new cla
 gives a token item instead of equipment, so armor has no effect today and weapons appear only in
 weapon mastery picks.
 
+A new class starts with no spells, because the SRD's spells name only SRD classes. Its list adds the
+class to a copy of each named spell when the sets are merged; the SRD set is not changed, and a set
+may list spells only for its own classes. The importer refuses a class that asks for more picks than
+its list holds.
+
 What the owner writes, roughly:
 
 | Entry | Needs | Length |
 | --- | --- | --- |
-| Species | id, name, page, size, speed, darkvision, one line per trait | 10 to 25 lines |
-| Subclass | id, name, class, page, one line per feature to level 5, spell ids if any | 8 to 20 lines |
-| Full class | hit die, saves, primary, training, skill picks, features to level 5, choices, cantrip and prepared numbers, resources, one subclass (required) | 50 to 120 lines |
-| Spell | id, name, page, level, school, classes, flags | 1 to 3 lines |
+| Species | id, name, page, size, speed, darkvision, one line per trait, any lineages | 10 to 25 lines |
+| Subclass | id, name, class, page, one line per feature to level 5, spell ids if any | 5 to 10 lines |
+| Full class | hit die, saves, primary, training, skill picks, features to level 5, choices, cantrip and prepared numbers, spell list, resources, one subclass (required) | 30 to 60 lines |
+| Spell | id, name, page, level, school, classes, flags | 3 to 5 lines |
 
 ## Characters
 
 - A saved draft records ids and the set's id, name and version, as the parent design does.
 - Without access, a draft that needs a private set opens on the existing "content that is not
-  loaded" screen and is not changed.
+  loaded" screen and is not changed. That screen names the missing set and its version, which the
+  draft on that device already records.
 - A printed sheet or downloaded note carries names, numbers and the page references. No
   descriptive text exists to carry.
 - Submitting goes through the unchanged intake form, so a private species or background name
@@ -213,7 +233,9 @@ What the owner writes, roughly:
 - The import SQL run against a local D1.
 - Screen checks: valid, invalid and revoked links, and a full character from the fixture set, at
   desktop and phone widths, by keyboard.
-- One independent security review before the pull request.
+- One independent security review before the pull request, and a second round on the fixes. The
+  first found two important and six minor points, all fixed. The second closed them and found three
+  minor ones: two fixed, and the `localStorage` case above accepted.
 
 ## Decisions
 
