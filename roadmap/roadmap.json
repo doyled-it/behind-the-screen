@@ -189,7 +189,7 @@
       "title": "Move the-dungeon-games onto the standard",
       "detail": "Migrate the owner's private vault to the standard structure without losing content; a checklist the owner approves. Includes updating the vault's Initiative Tracker and Fantasy Statblocks to the pinned versions, as part of the checklist the owner approves.",
       "epic": "vault",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [
         "vault-standard"
       ],
@@ -201,7 +201,9 @@
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner (Michael)",
+          "approved_on": "2026-12-31"
         }
       ],
       "ref": "doyled-it/behind-the-screen#9",
@@ -995,6 +997,12 @@
           "text": "The owner kept the one-token rule, so the creator offers no armour and the Build page no longer tells players to pick gear (site PR #14)."
         }
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "author": "level 1 orchestrator",
+      "title": "Campaign vault moved to the standard",
+      "text": "The owner approved migrate-dungeon (#9) and it is in the live vault. All 794 original files are accounted for, and the validator checked 339 notes with no errors. table-test (#14) can start once the owner has looked it over and the plugin is installed there. The calendar is still a placeholder."
     }
   ],
   "agreed_by": "the owner (Michael), 2026-12-24",
