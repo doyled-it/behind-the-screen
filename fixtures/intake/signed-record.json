@@ -1,0 +1,15 @@
+{
+  "publicKey": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "YnCL3vDbX7zeEhCqanhFJ-v98BZ2k-oNlOPcYHUV-KM",
+    "y": "l76mCjWKNMcIVYEWrCTWJn_ko1f62MF-5SxY9lc2hnk"
+  },
+  "record": {
+    "id": "0f8a1c2e4b6d4a7e9c3b5d7f1a2b3c4d",
+    "campaign": "the-dungeon-games",
+    "created": 1766620800,
+    "payload": "{\"v\":1,\"character\":\"Wren Ash\",\"player\":\"Sam Example\",\"class\":\"Fighter\",\"species\":\"Human\",\"level\":1,\"hp\":12,\"ac\":16,\"modifier\":2,\"district\":\"District 3\",\"pronouns\":\"she/her\",\"age\":16,\"background\":\"Soldier\",\"bond\":\"My sister Tamsin\",\"want\":\"Bread for all\",\"connection\":\"\"}",
+    "sig": "UQ2S181jvZPrWtM9aabN_E_5IZx0oIyjMra-gfUC5xlArQhvi_dRna_wU6kN6Ufl7vqS9xAsNetyXzOhFPpOIQ"
+  }
+}

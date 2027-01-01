@@ -9,7 +9,8 @@ export interface ParsedNote {
   parseError?: string;
 }
 
-const BLOCK = /^---[ \t]*\r?\n([\s\S]*?)(?:\r?\n)?---[ \t]*(?:\r?\n|$)/;
+/** Matches the frontmatter block at the start of a note. Group 1 is the YAML text. */
+export const FRONTMATTER_BLOCK = /^---[ \t]*\r?\n([\s\S]*?)(?:\r?\n)?---[ \t]*(?:\r?\n|$)/;
 
 /**
  * Split a note into frontmatter and body. YAML is read as version 1.1 so that an unquoted
@@ -18,7 +19,7 @@ const BLOCK = /^---[ \t]*\r?\n([\s\S]*?)(?:\r?\n)?---[ \t]*(?:\r?\n|$)/;
  * Never throws: a bad block yields `frontmatter: null` and a `parseError`.
  */
 export function parseNote(text: string): ParsedNote {
-  const match = BLOCK.exec(text);
+  const match = FRONTMATTER_BLOCK.exec(text);
   if (!match) return { frontmatter: null, body: text };
   const body = text.slice(match[0].length);
   try {
