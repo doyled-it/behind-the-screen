@@ -38,13 +38,19 @@ describe("sanitizeBody never throws on a large note", () => {
   });
 });
 
+/**
+ * These guard against time that grows with the square of the note size, which would take minutes at
+ * 1 MB. Linear growth takes 2 to 11 s depending on the machine, so the limit leaves room for a slow one.
+ */
+const SPEED_LIMIT_MS = 20_000;
+
 describe("sanitizeBody speed on a 1 MB note", () => {
   it("handles an adversarial fenced note", () => {
     const body = "```js\ncode %% here\n```\n".repeat(Math.ceil(1_000_000 / 23));
     const t0 = performance.now();
     sanitizeBody(body);
-    expect(performance.now() - t0).toBeLessThan(6000);
-  });
+    expect(performance.now() - t0).toBeLessThan(SPEED_LIMIT_MS);
+  }, 60_000);
 
   it("handles a note that uses every switch", () => {
     const parts = [
@@ -66,6 +72,6 @@ describe("sanitizeBody speed on a 1 MB note", () => {
     for (let i = 0; body.length < 1_000_000; i++) body += parts[(i * 7) % parts.length];
     const t0 = performance.now();
     sanitizeBody(body);
-    expect(performance.now() - t0).toBeLessThan(6000);
-  });
+    expect(performance.now() - t0).toBeLessThan(SPEED_LIMIT_MS);
+  }, 60_000);
 });
