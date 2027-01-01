@@ -379,7 +379,9 @@
       "gates": [
         {
           "gate": "D",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner (Michael)",
+          "approved_on": "2026-12-31"
         },
         {
           "gate": "R",
@@ -414,7 +416,9 @@
       "gates": [
         {
           "gate": "D",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner (Michael)",
+          "approved_on": "2026-12-31"
         },
         {
           "gate": "R",
@@ -432,7 +436,9 @@
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner (Michael)",
+          "approved_on": "2026-12-31"
         }
       ],
       "ref": "doyled-it/behind-the-screen#16",
@@ -452,7 +458,9 @@
       "gates": [
         {
           "gate": "D",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner (Michael)",
+          "approved_on": "2026-12-31"
         },
         {
           "gate": "R",
@@ -470,7 +478,9 @@
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner (Michael)",
+          "approved_on": "2026-12-31"
         }
       ],
       "ref": "doyled-it/behind-the-screen#17",
@@ -490,7 +500,9 @@
       "gates": [
         {
           "gate": "D",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner (Michael)",
+          "approved_on": "2026-12-31"
         },
         {
           "gate": "R",
@@ -508,7 +520,9 @@
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner (Michael)",
+          "approved_on": "2026-12-31"
         }
       ],
       "ref": "doyled-it/behind-the-screen#18",
@@ -528,7 +542,9 @@
       "gates": [
         {
           "gate": "D",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner (Michael)",
+          "approved_on": "2026-12-31"
         },
         {
           "gate": "R",
@@ -546,7 +562,9 @@
         },
         {
           "gate": "U",
-          "passed": false
+          "passed": true,
+          "approved_by": "the owner (Michael)",
+          "approved_on": "2026-12-31"
         }
       ],
       "merge_request": "https://github.com/doyled-it/dungeon-games-intake/pull/13"
@@ -961,6 +979,20 @@
           "author": "level 1 orchestrator",
           "title": "Waiting plugin PRs brought up to date",
           "text": "intake-sync (PR #34) and publish (PR #35) conflicted with main after the walkthroughs merged. Both now include main and pass the checks."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "author": "level 1 orchestrator",
+      "title": "Site features approved and merged, not yet live",
+      "text": "The owner approved intake-sync (#15), publish (#16), site-hub (#17), srd-creator (#18) and private-catalog with their defaults. Plugin PRs #34, #35, #43, #47 and #49 and site PRs #9 to #14 are merged. Gate M stays open on all five until the owner provisions Cloudflare and approves a deploy.",
+      "children": [
+        {
+          "date": "2026-12-31",
+          "author": "level 1 orchestrator",
+          "title": "Token only, no armour",
+          "text": "The owner kept the one-token rule, so the creator offers no armour and the Build page no longer tells players to pick gear (site PR #14)."
         }
       ]
     }
