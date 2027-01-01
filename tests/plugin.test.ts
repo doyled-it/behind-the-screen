@@ -54,17 +54,19 @@ describe("ObsidianVaultAdapter", () => {
 describe("plugin load", () => {
   it("registers the select, import and intake commands with no default hotkey and one status bar item", async () => {
     const { mock } = await load(vaultWith(["alpha", "beta"]));
-    expect(mock.commands).toHaveLength(4);
     expect(mock.commands.map((c) => c.id)).toEqual([
       "select-campaign",
       "import-strong-start",
+      "post-session",
+      "post-session-undo",
+      "pre-session",
+      "pre-session-undo",
+      "build-encounter",
+      "encounter-builder-undo",
       "set-up-intake",
       "pull-intake",
     ]);
-    expect(mock.commands[1]).toMatchObject({
-      id: "import-strong-start",
-      name: "Import from Strong Start",
-    });
+    expect(mock.commands[1]).toMatchObject({ name: "Import from Strong Start" });
     expect(mock.commands[1]).not.toHaveProperty("hotkeys");
     expect(mock.commands[0]).toMatchObject({
       id: "select-campaign",

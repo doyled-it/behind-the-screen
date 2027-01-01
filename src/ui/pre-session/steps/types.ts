@@ -1,0 +1,26 @@
+import type { CampaignContext, SessionRef } from "../../../core/post-session/context";
+import type { DraftProvider } from "../../../core/post-session/draft-provider";
+import type { PrepContext } from "../../../core/pre-session/context";
+import type { PrepDraft, PrepDraftKey } from "../../../core/pre-session/draft";
+import type { EncounterBuilder } from "../../../core/pre-session/encounter-builder";
+
+export interface PrepStepEnv {
+  prep: PrepContext;
+  ctx: CampaignContext;
+  provider: DraftProvider;
+  builder: EncounterBuilder;
+  draft: PrepDraft;
+  session: SessionRef | null;
+  /** Store a step's answers, or pass undefined to leave the key absent. */
+  set<K extends PrepDraftKey>(key: K, value: PrepDraft[K] | undefined): void;
+}
+
+export type PrepStepRender = (el: HTMLElement, env: PrepStepEnv) => void;
+
+/** Non-blank trimmed lines of a text box. */
+export function splitLines(text: string): string[] {
+  return text
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter((l) => l !== "");
+}
