@@ -34,7 +34,7 @@ The creator fails if it shows a wrong number, shows rules text that is not the S
 ## Source and licence
 
 - Source: System Reference Document 5.2.1, the official PDF at `https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf`, SHA-256 `8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87`, licensed CC-BY-4.0.
-- The creator page and the printed sheet show the SRD's attribution statement, a note that text is reformatted, and "fifth edition compatible". No other mention of the publisher, and nothing that implies endorsement.
+- The creator page, the printed sheet and the PC note show the SRD's attribution statement, a note that text is reformatted, and "fifth edition compatible". No other mention of the publisher, and nothing that implies endorsement.
 - The SRD data files carry their own licence notice. The site repository's licence does not apply to them.
 - Every option set records a `source` and `licence`. A test fails on any option without one. Another set can be added later as more data with its own source; the engine reads options, not books.
 
@@ -77,7 +77,7 @@ With token gear the sheet's AC is unarmoured (including Unarmored Defense and Dr
 One step per screen with a progress count, Back and Next: class and level, background, people and species, abilities, skills and features, spells (casters only), character details, sheet, send to the DM.
 
 - A step explains what is missing in words next to the control. Players can move between steps freely; the sheet lists what is still unfinished.
-- Changing an earlier choice (class, level, species) drops only the later choices that are no longer allowed, and says so.
+- Changing an earlier choice (class, level, species) drops only the later choices that are no longer allowed, and says so. Reopening a saved character says the same about anything that no longer fits.
 - The current step is in the URL. Choices are saved on the device. The spark origin and the secret from the group are kept only for the browser tab and cleared after sending.
 - "Start over" clears the saved character, after a confirmation.
 
