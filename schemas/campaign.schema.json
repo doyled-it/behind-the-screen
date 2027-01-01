@@ -50,10 +50,14 @@
     "bts-calendar": {
       "type": "string",
       "description": "Name of the Calendarium calendar this campaign uses."
+    },
+    "bts-publish": {
+      "type": "boolean",
+      "description": "Opt in to publishing. Only the YAML boolean true lets the publisher export this campaign. Absent, false or any other value exports nothing. Never copied into a bundle."
     }
   },
   "patternProperties": {
-    "^bts-(?!(?:type|campaign|visibility|id|standard|system|status|calendar)$)": false
+    "^bts-(?!(?:type|campaign|visibility|id|standard|system|status|calendar|publish)$)": false
   },
   "allOf": [
     {

@@ -12,6 +12,18 @@ The [vault standard](docs/vault-standard.md) defines the folder layout and front
 
 Players can submit characters on your intake site, and the plugin collects them into PC notes. Run **Set up intake connection** once, then **Pull new characters from the intake site**. You get a dry run first, and nothing is written until you press Apply. See [intake sync](docs/intake.md).
 
+## Publishing
+
+The command "Export active campaign for the site" turns the active campaign into one JSON file for the static site. Nothing leaves your vault until you opt in and confirm.
+
+- Opt in by setting `bts-publish: true` (a plain boolean) in the campaign note's frontmatter.
+- A note is published only if its `bts-visibility` is exactly `players` and it belongs to the campaign by `bts-campaign` or by folder. Session zero is never published.
+- Write every `%%` comment as a closed pair. A note with a lone `%%`, an unclosed comment, or a `%%` inside code, math or an HTML comment is left out whole and listed in the report; close or remove the markers to publish it.
+- Wrap anything for the DM alone in a `bts-gm` callout. Those callouts are removed.
+- Also removed: `%%` comments, HTML comments, code blocks, Dataview, DataviewJS and Templater text, links to private notes, attachments and frontmatter keys outside the allowlist.
+- A window shows a report first: what is exported, what each note lost, and which notes were left out and why. It names notes by path and never repeats removed text. Choose Export or Cancel; Escape cancels.
+- Export saves `<campaign-id>.bundle.json` through your browser's download, so it lands in your downloads folder. The plugin never writes into the vault.
+
 ## Build and test
 
 Use the Node version in `.nvmrc` (22). Then:

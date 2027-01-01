@@ -34,6 +34,7 @@ import { clearConnection, loadConnection, saveConnection } from "./ui/intake-con
 import { IntakePullModal } from "./ui/intake-pull-modal";
 import { StrongStartImportModal } from "./ui/strong-start-import-modal";
 import { PrepModal } from "./ui/pre-session/prep-modal";
+import { runPublishExport } from "./ui/publish-command";
 import { renderStatus } from "./ui/status-bar";
 
 export interface BehindTheScreenSettings {
@@ -142,6 +143,11 @@ export default class BehindTheScreenPlugin extends Plugin {
       name: "Undo last encounter build",
       callback: () => void this.undoLastEncounterBuild(),
     });
+    this.addCommand({
+      id: "export-publish-bundle",
+      name: "Export active campaign for the site",
+      callback: () => void this.exportPublishBundle(),
+    });
 
     this.addCommand({
       id: "set-up-intake",
@@ -199,6 +205,10 @@ export default class BehindTheScreenPlugin extends Plugin {
 
   private openSelectorIfSeveral(): void {
     if (this.campaigns.length > 1) this.openSelector();
+  }
+
+  exportPublishBundle(): Promise<void> {
+    return runPublishExport(this.app, this.activeCampaign);
   }
 
   openSelector(): void {

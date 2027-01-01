@@ -52,7 +52,7 @@ describe("ObsidianVaultAdapter", () => {
 });
 
 describe("plugin load", () => {
-  it("registers the select, import and intake commands with no default hotkey and one status bar item", async () => {
+  it("registers every command with no default hotkey and one status bar item", async () => {
     const { mock } = await load(vaultWith(["alpha", "beta"]));
     expect(mock.commands.map((c) => c.id)).toEqual([
       "select-campaign",
@@ -63,6 +63,7 @@ describe("plugin load", () => {
       "pre-session-undo",
       "build-encounter",
       "encounter-builder-undo",
+      "export-publish-bundle",
       "set-up-intake",
       "pull-intake",
     ]);

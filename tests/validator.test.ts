@@ -174,6 +174,16 @@ describe("validateNote rules", () => {
     expect(validateNote("x.md", "# Hello").schema).toBeNull();
   });
 
+  it("accepts bts-publish on a campaign and still rejects other unknown bts keys", () => {
+    const base = "---\nbts-type: campaign\nbts-id: demo\nbts-standard: 1\n";
+    expect(validateNote("c.md", `${base}bts-publish: true\n---\n`).issues).toEqual([]);
+    expect(validateNote("c.md", `${base}bts-publish: false\n---\n`).issues).toEqual([]);
+    for (const key of ["bts-publsh", "bts-published", "bts-export"]) {
+      const bad = validateNote("c.md", `${base}${key}: true\n---\n`);
+      expect(bad.issues.map((i) => i.code)).toEqual(["unknown-bts-key"]);
+    }
+  });
+
   it("allows a non-bts key but rejects an unknown bts- key", () => {
     const base = `---\nbts-type: npc\nbts-campaign: ${campaignLink}\n`;
     expect(validateNote("a.md", `${base}cssclasses: [wide]\n---\n`).issues).toEqual([]);

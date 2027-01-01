@@ -962,3 +962,11 @@ No custom fonts.
   margin-top: var(--size-4-3);
   color: var(--text-normal);
 }
+
+.bts-publish-report {
+  max-height: 50vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  font-family: var(--font-monospace);
+  font-size: var(--font-smaller);
+}

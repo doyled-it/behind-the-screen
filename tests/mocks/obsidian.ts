@@ -157,6 +157,12 @@ export class MockEl {
   allText(): string {
     return [this.textContent, ...this.children.map((c) => c.allText())].filter(Boolean).join(" ");
   }
+  allButtons(): MockEl[] {
+    return [
+      ...(this.tag === "button" ? [this] : []),
+      ...this.children.flatMap((c) => c.allButtons()),
+    ];
+  }
   find(cls: string): MockEl | undefined {
     if (this.classes.has(cls)) return this;
     for (const child of this.children) {
